@@ -48,22 +48,6 @@ O ADVPL considera apenas os **10 primeiros caracteres** de um símbolo. Com o pr
 
 (`JURRPAD018` manteve o nome original.)
 
-## Relatórios presentes em duas pastas — compile apenas uma cópia
-
-Alguns relatórios pertencem a dois módulos e o fonte existe (idêntico) nas duas pastas. **Compilar as duas cópias gera erro de função duplicada no RPO** — escolha uma:
-
-| Relatório(s) | Pastas |
-|---|---|
-| AGRR105, AGRR255 | AGRO e MATERIAIS |
-| CDAR010, CDAR011, CDAR015, CDAR020, CDAR030, CDAR031 | CONTROLADORIA e FINANCEIRO |
-| FATR010, FATR020, FATR030, FATR040, FATR050, FATR060, FATR320, FATR600 | MATERIAIS e VENDAS |
-| MDTR940 | MEDICINA_DO_TRABALHO e QUALIDADE |
-
 ## Estrutura
 
 Uma pasta por segmento/módulo (AGRO, CONTROLADORIA, FINANCEIRO, MATERIAIS, RH, VENDAS…), cada uma com os fontes `.prw`/`.prx`, os includes `.ch` e os recursos de tradução `.tres` dos relatórios daquele módulo.
-
-## Observações
-
-- Alguns fontes chamam funções do repositório padrão que continuam existindo no RPO (ex.: `CTBR462`, funções de framework) — nada a fazer nesses casos.
-- Se um relatório for chamado por customização sua, ajuste a chamada para `U_NOME(...)`.
