@@ -16,7 +16,7 @@ Impressão de Romaneios
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFEA052()
+User Function GFEA052()
 	Local wnRel      := Nil
 	Local cString    := "GWM"
 	Local cModelo    := "1"
@@ -122,7 +122,7 @@ Static Function PreparaImp(wnRel,cString,titulo,NomeProg,Tamanho,cModelo)
 	EndIf
 
 	If cModelo == "2"
-		GFER067()
+		U_GFER067()
 		Return .F.
 	EndIf
 
@@ -152,7 +152,7 @@ Validação da filial para o Pergunte
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFEA052FIL(cFil)
+Static Function GFEA052FIL(cFil)
 
 	If Empty(cFil)
 		Help( ,, 'HELP',, "É necessário informar a filial.", 1, 0,)
@@ -185,7 +185,7 @@ Função que busca os Romaneios
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFEA052RE(lEnd,WnRel,cString,Tamanho,NomeProg)
+Static Function GFEA052RE(lEnd,WnRel,cString,Tamanho,NomeProg)
 	Local nCntImpr	 := 0
 	Local nCOntGW1	 := 0
 	Local nContGWU   := 0
@@ -295,7 +295,7 @@ Function GFEA052RE(lEnd,WnRel,cString,Tamanho,NomeProg)
 		
 		// Impressão Oficial
 		If cTipoImp == '2'		
-			aRet := GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlacaM)
+			aRet := U_GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlacaM)
 			If aRet[1] == .F.
 				GFELogImp:AddErro(Replicate("-", 50))
 				GFELogImp:AddErro("Romaneio: " + GWN->GWN_NRROM + ", Filial: " + GWN->GWN_FILIAL  )
@@ -712,7 +712,7 @@ GFEA052VPL()
 @since 06/02/2013
 @version 1.0
 /*///------------------------------------------------------------------------------------------------
-Function GFEA052VPL(cPlacaD, cPlacaT, cPlacaM, cTpPlc, lPerg, cRomaneio)
+Static Function GFEA052VPL(cPlacaD, cPlacaT, cPlacaM, cTpPlc, lPerg, cRomaneio)
 	Local cPlaca := ""
 
 	If !GFEA50PLC(cPlacaD, cPlacaT, cPlacaM, cTpPlc, lPerg, cRomaneio)		
@@ -757,7 +757,7 @@ GFE52VLDMT()
 @since 06/02/2013
 @version 1.0
 /*///------------------------------------------------------------------------------------------------
-Function GFE52VLDMT(cCdMtr, cCdMtr2, cNumMt, lPerg, cRomaneio)
+Static Function GFE52VLDMT(cCdMtr, cCdMtr2, cNumMt, lPerg, cRomaneio)
 	Local cMotora := ""
 	
 	If !GFEA50RLMT(cCdMtr, cCdMtr2, cNumMt, lPerg)
@@ -784,7 +784,7 @@ Function GFE52VLDMT(cCdMtr, cCdMtr2, cNumMt, lPerg, cRomaneio)
 	EndIf           
 Return .T.
 
-Function GFE52RETVL(cCdDest,cEntEnd)
+Static Function GFE52RETVL(cCdDest,cEntEnd)
 	Local nQtVols  := 0
 	Local aAreaDoc := (cDOCAlias)->(GetArea())
 		
@@ -815,7 +815,7 @@ GFE52IMPOF()
 @since  11/03/2016
 @version 1.0
 /*///------------------------------------------------------------------------------------------------
-Function GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlacaM)
+User Function GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlacaM)
 	Local cMsg
 	Local aRet := {.T.,""}
 		
@@ -831,7 +831,7 @@ Function GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlaca
 			Return aRet
 		EndIf
 	
-		If !IsInCallStack("GFER067") .And. !GFEA050LIB(.T., @cMsg,dDataSaida,cHoraSaida)
+		If !IsInCallStack("U_GFER067") .And. !GFEA050LIB(.T., @cMsg,dDataSaida,cHoraSaida)
 			aRet[1] := .F.
 			aRet[2] := cMsg
 			Return aRet

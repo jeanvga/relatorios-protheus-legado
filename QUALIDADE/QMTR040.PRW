@@ -18,7 +18,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QMTR040()
+User Function QMTR040()
 Local oReport       
 Private cAliasQM2 := "QM2"
 Private aConta		:= Array(12)  
@@ -31,7 +31,7 @@ If TRepInUse()
 	oReport := ReportDef()
  	oReport:PrintDialog()
 Else
-	QMTR040R3()
+	U_QMTR040R3()
 EndIf
 
 Return
@@ -176,7 +176,7 @@ Local aLegR := {}
 
 Pergunte(cPerg,.F.)           
 
-Private dDataLim := AddMes( mv_par03, 11 )  // Mes atual + 11 = 12 meses
+Private dDataLim := U_AddMes( mv_par03, 11 )  // Mes atual + 11 = 12 meses
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Transforma parametros Range em expressao SQL                            ³
@@ -334,7 +334,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][2,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][2,2]),1,5)
 		EndIf
-		oSection1:Cell("M02"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,1)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,1)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M02"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,1)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,1)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M02"):SetValue((cVar))
 
 		cVar := ""      
@@ -342,7 +342,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][3,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][3,2]),1,5)
 		EndIf
-		oSection1:Cell("M03"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,2)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,2)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M03"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,2)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,2)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M03"):SetValue((cVar))  
 		
 		cVar := ""      
@@ -350,7 +350,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][4,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][4,2]),1,5)
 		EndIf   
-		oSection1:Cell("M04"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,3)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,3)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M04"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,3)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,3)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M04"):SetValue(cVar)
 		
 
@@ -359,7 +359,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][5,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][5,2]),1,5)
 		EndIf
-		oSection1:Cell("M05"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,4)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,4)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M05"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,4)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,4)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M05"):SetValue(cVar)
 		
 		cVar := ""      
@@ -367,7 +367,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][6,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][6,2]),1,5)
 		EndIf
-		oSection1:Cell("M06"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,5)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,5)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M06"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,5)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,5)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M06"):SetValue(cVar)
 
 		cVar := ""      
@@ -375,7 +375,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][7,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][7,2]),1,5)
 		EndIf
-		oSection1:Cell("M07"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,6)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,6)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M07"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,6)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,6)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M07"):SetValue(cVar)
 
 		cVar := ""      
@@ -383,7 +383,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][8,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][8,2]),1,5)
 		EndIf
-		oSection1:Cell("M08"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,7)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,7)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M08"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,7)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,7)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M08"):SetValue(cVar)
 		
 		cVar := ""      
@@ -391,7 +391,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][9,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][9,2]),1,5)
 		EndIf
-		oSection1:Cell("M09"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,8)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,8)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M09"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,8)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,8)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M09"):SetValue(cVar)
 		
 		cVar := ""      
@@ -399,7 +399,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][10,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][10,2]),1,5)
 		EndIf
-		oSection1:Cell("M10"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,9)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,9)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M10"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,9)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,9)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M10"):SetValue(cVar)
 		
 		cVar := ""      
@@ -407,7 +407,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][11,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][11,2]),1,5)
 		EndIf
-		oSection1:Cell("M11"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,10)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,10)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M11"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,10)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,10)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M11"):SetValue(cVar)
 
 		cVar := ""      
@@ -415,7 +415,7 @@ While !&(cAliasQM2)->(Eof()) .and. lHaRegistros
 		If ! Empty(aPrevRea[nX][12,2])
 			cVar += " "+SubStr(DtoC(aPrevRea[nX][12,2]),1,5)
 		EndIf
-		oSection1:Cell("M12"):cTitle := aMeses[Val(SubStr(DTOC(AddMes(MV_PAR03,11)),4,2))] + "/" + SubStr(Str(Year(AddMes(MV_PAR03,11)),4),3,2)  + CRLF + STR0027
+		oSection1:Cell("M12"):cTitle := aMeses[Val(SubStr(DTOC(U_AddMes(MV_PAR03,11)),4,2))] + "/" + SubStr(Str(Year(U_AddMes(MV_PAR03,11)),4),3,2)  + CRLF + STR0027
 		oSection1:Cell("M12"):SetValue(cVar)
 		If nX > 1
 			oSection1:Cell("QM2_TIPO"):Hide()
@@ -534,7 +534,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMTR040R3()
+User Function QMTR040R3()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis											 ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -671,7 +671,7 @@ Private	TRB_Local 	:= ""
 Private	TRB_STATUS	:= ""
 Private	TRB_SQUARD	:= ""
 Private cIndice		:= ""
-Private dDataLim	:= AddMes( mv_par03, 11 )
+Private dDataLim	:= U_AddMes( mv_par03, 11 )
 Private nRecQM2		:= 0
 Private aRetorno  := {}
 Private aPrevRea 	:= {}
@@ -1362,7 +1362,7 @@ Return lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AddMes( dData, nMeses )
+User Function AddMes( dData, nMeses )
 
 
 Return(MonthSum(dData,nMeses))
@@ -1382,7 +1382,7 @@ Return(MonthSum(dData,nMeses))
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Tr040Fil()
+Static Function Tr040Fil()
 
 Local cExpr := ""
 
@@ -1416,7 +1416,7 @@ Return(cExpr)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-FUNCTION Tr040Monta()
+STATIC FUNCTION Tr040Monta()
 
 Local aMeses	:= {STR0011,STR0012,STR0013,STR0014,STR0015,STR0016,; // "Jan"###"Fev"###"Mar"###"Abr"###"Mai"###"Jun"
 STR0017,STR0018,STR0019,STR0020,STR0021,STR0022 } // "Jul"###"Ago"###"Set"###"Out"###"Nov"###"Dez"
@@ -1428,7 +1428,7 @@ Local nI
 For nI := 1 to 12
 	cCab1 += aMeses[Month(dData)] + "/" + SubStr(Str(Year(dData),4),3,2)
 	cCab1 += "  |"
-	dData := AddMes(dData,1)
+	dData := U_AddMes(dData,1)
 Next
 
 Return( cCab1 )

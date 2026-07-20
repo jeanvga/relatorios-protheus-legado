@@ -46,7 +46,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MATR993(alDados)
+User Function MATR993(alDados)
 
 	Local olReport
 	Local clNomProg		:= FunName()
@@ -132,7 +132,7 @@ Static Function FImpRetICA(olReport,alDados)
 			Endif
 		Endif
 
-		olReport:SayBitmap(olReport:Row()+50,olReport:Col()+1050,FLgEmp(),330,170)
+		olReport:SayBitmap(olReport:Row()+50,olReport:Col()+1050,U_FLgEmp(),330,170)
 
 	   	olReport:Box(olReport:Row()+0250,olReport:Col()+0350,olReport:Row()+0250,olReport:Col()+2125)
 	   	olReport:SkipLine(12)
@@ -356,7 +356,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
 
-Function FLgEmp()
+User Function FLgEmp()
 
 	Local cLogo			:= ""
 	Local cStartPath	:= GetSrvProfString("Startpath","")

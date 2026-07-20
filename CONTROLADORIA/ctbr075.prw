@@ -30,12 +30,12 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr075()
+User Function Ctbr075()
 PRIVATE titulo		:= ""
 Private nomeprog	:= "CTBR075"                            
 Private aFiltrosR4:=	{Nil,Nil,Nil,Nil} //CT1,CTT,CTD,CTH
 
-CTBR075R4()
+U_CTBR075R4()
 
 Return
 
@@ -54,7 +54,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR075R4()         
+User Function CTBR075R4()         
 Local cArqTmp	:= "CT7"
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Interface de impressao                                                  ³
@@ -245,7 +245,7 @@ If lAnalitico
 Endif
 
 MsgMeter({|	oMeter, oText, oDlg, lEnd | ;
-CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
+U_CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
 cMoeda,dDataIni,dDataFim,aSetOfBook,.F.,cSaldo,"2",lAnalitico,cLoteIni,cLoteFim,;
 cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,aFiltrosR4[FILTRO_CT1])},;
 STR0012,;		// "Criando Arquivo Tempor rio..."
@@ -391,7 +391,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr075Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,;
+User Function Ctbr075Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,;
 			lAnalitico,cLoteIni,cLoteFim,cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,cFiltroCT1)
 
 oMeter:nTotal := CT2->(RecCount())
@@ -497,12 +497,12 @@ While !Eof() .And. CT2->CT2_FILIAL == xFilial() .And. ;
 		Endif
 */         
 		If CT2->CT2_DC == "1"
-			Ctbr420Grv(cMoeda,cSaldo,"1","2",lAnalitico)
+			U_Ctbr420Grv(cMoeda,cSaldo,"1","2",lAnalitico)
 		ElseIf CT2->CT2_DC == "2"
-			Ctbr420Grv(cMoeda,cSaldo,"2","2",lAnalitico)
+			U_Ctbr420Grv(cMoeda,cSaldo,"2","2",lAnalitico)
 		ElseIf CT2->CT2_DC == "3"     
-			Ctbr420Grv(cMoeda,cSaldo,"1","2",lAnalitico)
-			Ctbr420Grv(cMoeda,cSaldo,"2","2",lAnalitico)		
+			U_Ctbr420Grv(cMoeda,cSaldo,"1","2",lAnalitico)
+			U_Ctbr420Grv(cMoeda,cSaldo,"2","2",lAnalitico)		
 		EndIf
 		dbSelectArea("CT2")
 		dbSetOrder(1)

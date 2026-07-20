@@ -16,7 +16,7 @@ Imprimir Programacao.
 
 /*/
 //-----------------------------------------------------------------------------------------
-Function MNTR996( c990TRB3, c990TRBE, aList2 )
+User Function MNTR996( c990TRB3, c990TRBE, aList2 )
 
 	Local nX
 	Local aArea    := GetArea()

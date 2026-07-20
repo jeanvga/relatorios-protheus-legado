@@ -32,7 +32,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function GPER562()
+User Function GPER562()
 
 Private NomeProg 	:= "GPER562"
 Private WnRel		:=	"GPER562"    //Nome Default do relatorio em Disco
@@ -74,7 +74,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function Gper562Imp(lEnd,wnRel,cAlias)
+Static Function Gper562Imp(lEnd,wnRel,cAlias)
 
 Local	cFilDe    	:= mv_par01
 Local cFilAte   	:= mv_par02
@@ -513,7 +513,7 @@ EndIf
 
 aDetTot[04] := aDetTot[01] + aDetTot[02] + aDetTot[03] //Total de remuneraciones en el periodo 
 
-aIRSel	:= GperLoadIR(cPeriodo,Substr(cPeriodo,1,4))//Valores de impuestos
+aIRSel	:= U_GperLoadIR(cPeriodo,Substr(cPeriodo,1,4))//Valores de impuestos
 
 If (aDetTot[04]*12) > aIrSel[1] 
 	aDetTot[05]	:= aDetTot[04] 

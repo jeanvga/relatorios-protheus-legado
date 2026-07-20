@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR032()
+User Function ATFR032()
 
 Local cPerg		:= "ATR032"
 Local olReport
@@ -143,7 +143,7 @@ aFill( aTotais, 0 )
 //cQuery := "SELECT DISTINCT N1_CBASE, N1_ITEM, N1_MARCA, N1_MODELO, N3_CCONTAB, substring( N1_DESCRIC, 1, 12 ) N1_DESCRIC, N1_CHAPA " //, N3_QUANTD, N3_VORIG1, N1_AQUISIC, N3_DINDEPR, N3_TPDEPR, N3_AUTDEPR, N3_TXDEPR1 "
 
 cQuery := "SELECT DISTINCT "
-cQuery += "N1_CBASE, 
+cQuery += "N1_CBASE,
 cQuery += "N1_ITEM, "
 cQuery += "N1_MARCA, "
 cQuery += "N1_MODELO, "

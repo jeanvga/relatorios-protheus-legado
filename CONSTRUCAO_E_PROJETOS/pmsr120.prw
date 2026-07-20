@@ -5,7 +5,7 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //---------------------------RELEASE 4-------------------------------------------//
-Function PMSR120()
+User Function PMSR120()
 	Local oReport
 
 	If PMSBLKINT()
@@ -375,7 +375,7 @@ Next //x
 
 Return
 
-Function Pmr120_Imp(oReport, aAuxImp)
+Static Function Pmr120_Imp(oReport, aAuxImp)
 Local oProjeto 		:= oReport:Section(1)
 Local oTarefa	 	:= oReport:Section(2)
 

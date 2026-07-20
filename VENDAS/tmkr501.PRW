@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR501()
+User Function TMKR501()
 
 Local oReport	//Objeto relatorio TReport (Release 4)
 
@@ -158,7 +158,7 @@ Local cHavingESql:= ""						//Predicados utilizados na query Embedded SQL
 Local aSintetic	:= {}
 Local nPos		:= 0						//Indica a posicao do array encontrado
 Local cEndSQL	:= "" 
-Local cListSU0  := FormatIn( Tkr501SelGp(Mv_Par04, Mv_Par05), ",")
+Local cListSU0  := FormatIn( U_Tkr501SelGp(Mv_Par04, Mv_Par05), ",")
 Local cListSU0E := "%" + cListSU0 + "%"
 
 #IFDEF TOP 
@@ -507,7 +507,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */              
-Function Tkr501SelGp(cCodSU0Ini, cCodSU0Fim)
+User Function Tkr501SelGp(cCodSU0Ini, cCodSU0Fim)
 Local aAreaSU0 	:= SU0->(GetArea()) 
 Local cQuery 	:= ""   
 Local cAliasAux := GetNextAlias()		// Alias auxiliar para recuperar os itens do indicador             

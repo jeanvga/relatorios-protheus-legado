@@ -18,7 +18,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QMTR130()
+User Function QMTR130()
 Local oReport
 
 If TRepInUse()
@@ -26,7 +26,7 @@ If TRepInUse()
 	oReport := ReportDef()
  	oReport:PrintDialog()
 Else
-	QMTR130R3()
+	U_QMTR130R3()
 EndIf
 
 Return
@@ -427,7 +427,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QMTR130R3()
+User Function QMTR130R3()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -941,7 +941,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-FUNCTION R130Cab1(aCab1)
+STATIC FUNCTION R130Cab1(aCab1)
 
 Local aMeses	:= {STR0009,STR0010,STR0011,STR0012,STR0013,STR0014,; // "Jan"###"Fev"###"Mar"###"Abr"###"Mai"###"Jun"
 STR0015,STR0016,STR0017,STR0018,STR0019,STR0020 } // "Jul"###"Ago"###"Set"###"Out"###"Nov"###"Dez"

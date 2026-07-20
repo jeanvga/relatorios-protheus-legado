@@ -18,7 +18,7 @@ Static oTempTable := Nil	//Objeto tabela temporaria
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function LOJR800A()
+User Function LOJR800A()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Declaracion de Variables                                            ³
@@ -49,8 +49,8 @@ Private wnrel       := "LOJR800A"
 Private cString     := "SLO"
 Private cPerg       := "LJ800A"
   
-If cPaisLoc == "MEX" .AND. lR5 .AND. FindFunction("Lojr800N")
-  Lojr800N()
+If cPaisLoc == "MEX" .AND. lR5 .AND. FindFunction("U_Lojr800N")
+  U_Lojr800N()
 Else
 
 	If !Pergunte("LJ800A",.T.)
@@ -532,7 +532,7 @@ Return Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function Lj800aTmp(aStruTmp, cAliasTmp, cAlias)
+Static Function Lj800aTmp(aStruTmp, cAliasTmp, cAlias)
 	Local nI, nF
 	nF := (cAlias)->(Fcount())
     oTempTable := LjCrTmpTbl(cAliasTmp, aStruTmp)
@@ -564,7 +564,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function Lojr800N()
+User Function Lojr800N()
 	Local cPerg  := "LJ800A"
 	Local cAlias := ""
 	Local oSLO                //Objeto para armazenar a secao pai
@@ -786,7 +786,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Lj800TotA(lGravado,cNumLay)
+Static Function Lj800TotA(lGravado,cNumLay)
 
 Local nValor	:= 0
 Local nX        := 0

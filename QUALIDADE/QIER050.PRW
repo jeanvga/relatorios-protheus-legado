@@ -35,7 +35,7 @@ Static lQLTDispSVR := NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Qier050(lGerTXT,aDados)
+User Function Qier050(lGerTXT,aDados)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Salva a Integridade dos dados de Entrada                     ³
@@ -423,7 +423,7 @@ Local cLojFor  :=""
 Local dDat     :=Ctod("  /  /  ")
 Local cLote    :=""
 Local cLaborat :=""
-Local cAcentos := "€ú‡úŽúú…ú†úƒú úúˆú‚ú¡ú“ú”ú¢ú™ú£ú",cAcSubst := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
+Local cAcentos := "€ú‡úŽúúú†úƒú úúˆú‚ú¡ú“ú”ú¢ú™ú£ú",cAcSubst := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'
 Local aTexto   :={}
 Local aTxtRes  :={}
 Local aLinha   :={}

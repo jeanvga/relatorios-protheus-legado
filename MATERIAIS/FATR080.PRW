@@ -17,7 +17,7 @@ Necessário CRMXFUNGEN com data igual ou superior a 24/05/2017 12.1.16
 @since   11/03/2015  
 /*/
 //-------------------------------------------------------------------
-Function FATR080()
+User Function FATR080()
 	Local oReport := Nil
 	Local aPDFields	:= {"A1_NOME"}
 
@@ -768,7 +768,7 @@ Definição da regra de negócio do relatório.
 @since   09/04/2015
 /*/
 //-------------------------------------------------------------------
-Function FATR080QRY(cNFSDe, cNFSAte, dNFSDe, dNFSAte, cNFEDe, cNFEAte, dNFEDe, dNFEAte)
+Static Function FATR080QRY(cNFSDe, cNFSAte, dNFSDe, dNFSAte, cNFEDe, cNFEAte, dNFEDe, dNFEAte)
 	Local cResultSet 	:= GetNextAlias()
 	Local cSeries 	 	:= SuperGetMv( "MV_FATSCAN" , .F. , "" )
 	Local cSerieFilter	:= ""
@@ -1002,7 +1002,7 @@ Consulta específica para agrupadores.
 @since   23/04/2015
 /*/
 //-------------------------------------------------------------------
-Function FATR080E()
+User Function FATR080E()
 	Local lFound 	:= .F. 
 
 	//-------------------------------------------------------------------

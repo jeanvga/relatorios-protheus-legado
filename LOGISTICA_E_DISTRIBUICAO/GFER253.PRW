@@ -14,7 +14,7 @@ Apresenta os Romaneios e as informações de vale pedágio
 
 -------------------------------------------------------------*/
 
-Function GFER253()
+User Function GFER253()
 	Local oReport
 	Local aArea := GetArea()
 	

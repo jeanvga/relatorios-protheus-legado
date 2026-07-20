@@ -11,7 +11,7 @@ GFER059()
 @since 07/06/13 
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER059()
+User Function GFER059()
 	Local oReport
 	Local aArea := GetArea()
 	
@@ -286,7 +286,7 @@ Return nRet
 //
 // Retorna a data de entrega do último trecho pago de um doc carga
 //
-Function GFER059DTE(cChave)	
+Static Function GFER059DTE(cChave)	
 	Local aArea
 	Local dData
 	

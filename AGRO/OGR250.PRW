@@ -9,7 +9,7 @@
 | Descri | Imprime romaneio de carga e ou descarga em formulario.       |
 +--------+--------------------------------------------------------------+
 */
-Function OGR250( cAlias, nReg, nAcao )
+User Function OGR250( cAlias, nReg, nAcao )
 	Local cDesc1			:= STR0001 //"Este programa tem como objetivo imprimir relatorio "
 	Local cDesc2			:= STR0002 //"de acordo com os parametros informados pelo usuario."
 	Local cDesc3			:= STR0003 //" -Romaneio- "

@@ -26,7 +26,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Qmtr280(aImpCer)
+User Function Qmtr280(aImpCer)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define variaveis                                             ³
@@ -290,7 +290,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280IMP(aImpCer)
+Static Function R280IMP(aImpCer)
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -458,7 +458,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Mtr280Imp(	lEnd, wnRel, cString, nTxtFin,nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer)
+Static Function Mtr280Imp(	lEnd, wnRel, cString, nTxtFin,nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer)
 
 ProcessaDoc({||Mtr280ImpCer(@lEnd, wnRel, cString, nTxtFin,nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer)})
 
@@ -492,7 +492,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Mtr280ImpCer(	lEnd, wnRel, cString, nTxtFin,nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer)
+Static Function Mtr280ImpCer(	lEnd, wnRel, cString, nTxtFin,nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer)
 
 Local cEscala		:= ""
 Local cPadraoQMA	:= ""		
@@ -2315,7 +2315,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR280Carg(aRelResu,aImpCer)
+Static Function MTR280Carg(aRelResu,aImpCer)
 Local 	nRelResu
 Local	aArea := GetArea()
 Local   nCntFor2 := 1
@@ -2464,11 +2464,11 @@ Return(aResult)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280IMPTXT(cArq,nTipo)
+Static Function R280IMPTXT(cArq,nTipo)
 
 Local nCntFor
 Local nCount    
-Local cAcentos  := "€ú‡úŽú"+chr(65533)+"ú…ú†úƒú ú"+chr(65533)+"úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+Local cAcentos  := "€ú‡úŽú"+chr(65533)+"úú†úƒú ú"+chr(65533)+"úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 Local cImpLinha :=""
 Local cTexto	:= ""
@@ -2540,7 +2540,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280CM()
+Static Function R280CM()
 
 /*
    ================================================================================================================
@@ -2699,7 +2699,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR280CInc(cText,nLin)
+Static Function MTR280CInc(cText,nLin)
 
 Local nOrd := 0
 Local nRec := 0
@@ -2754,7 +2754,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MTR280CEsp(nLin,nCntForM)
+Static Function MTR280CEsp(nLin,nCntForM)
 
 //          1         2         3         4         5         6         7         8         9         0         1         2         3
 //0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012
@@ -2827,7 +2827,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280Min(nLin)
+Static Function R280Min(nLin)
 
 Local nVal := 0
 
@@ -2876,7 +2876,7 @@ Return(nVal)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280Max(nLin)
+Static Function R280Max(nLin)
 
 Local nVal := 0
 
@@ -2926,7 +2926,7 @@ Return(nVal)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280Dif(nVal,nLin,nMin,nMax)
+Static Function R280Dif(nVal,nLin,nMin,nMax)
 
 Local nValor    := 0
 Local nRegistro := QM9->(recno())
@@ -2981,7 +2981,7 @@ return(nValor)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280PerDif(nVal,nLin,nMin,nMax)
+Static Function R280PerDif(nVal,nLin,nMin,nMax)
 
 Local nValor := 0
 Local nOrdem := QM9->(Indexord())
@@ -3035,7 +3035,7 @@ return(nValor)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280NumCol(nCntFor)
+Static Function R280NumCol(nCntFor)
 
 Local nTotCol := 1
 
@@ -3074,7 +3074,7 @@ Return(nTotCol)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280AnaUP()
+Static Function R280AnaUP()
 
 Local cArqTxt := "R304"+cEmpAnt+cFilAnt+".TXT"
 Local cTitulo := TITULO
@@ -3276,7 +3276,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R280InsEsc(cInstr,cEscala)
+Static Function R280InsEsc(cInstr,cEscala)
 Local cOldAlias := Select()
 Local nOrdem := IndexOrd()
 Local nRegistro := Recno()
@@ -3317,7 +3317,7 @@ Return(cInsEsc)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR280REsc(aRelResu,cEscala,nCntFor)
+Static Function MTR280REsc(aRelResu,cEscala,nCntFor)
 Local nIndice
 Local cFe
 Local cfges
@@ -3379,7 +3379,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR280REsP(aRelResu,cEscala,nCntFor)
+Static Function MTR280REsP(aRelResu,cEscala,nCntFor)
 Local nIndice
 
 If !EMPTY(cEscala)
@@ -3415,7 +3415,7 @@ Return(Nil)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QMR280ICabec1()
+Static Function QMR280ICabec1()
 	OLE_SetDocumentVar( oWord, "Adv_Instr"		,Alltrim(QM2->QM2_INSTR)+" - "+Alltrim(QM2->QM2_REVINS) ) 
 	OLE_SetDocumentVar( oWord, "Adv_VCal"		,QM2->QM2_VALDAF) 
 	OLE_SetDocumentVar( oWord, "Adv_Emissor"	,QM2->QM2_RESP) 

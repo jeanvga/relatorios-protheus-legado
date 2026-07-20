@@ -70,7 +70,7 @@ Static aSumTOtro:={{"I",0},{"N",0},{"V",0},{"S",0},{"M",0},{"E",0},{"X",0},{"",0
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MatrAr1B()
+User Function MatrAr1B()
 Local   I:=0
 Local   lError  :=.T.
 Local   nLoop := 0
@@ -2413,7 +2413,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function Mat1BAut(oReport,cAliasA,cAliasA2,oSection,oTotal1,oTotal2,oTotal3,oTotal4,oTotal5,oTotal6,oTotal7,oTotal8,oSectionP)
+Static Function Mat1BAut(oReport,cAliasA,cAliasA2,oSection,oTotal1,oTotal2,oTotal3,oTotal4,oTotal5,oTotal6,oTotal7,oTotal8,oSectionP)
 	Local cReport := "MATRAR1B"
 	Local cTitulo	:= STR0001 //"Emissao do Livro Fiscal de Vendas"
 	Local cDesc		:= STR0004 //"El objetivo de este programa es imprimir el Libro Fiscal de Vendas."

@@ -15,7 +15,7 @@ Peso da carga, Volume da carga, Distancia percorrida e por quantidade de volumes
 
 -------------------------------------------------------------*/
 
-Function GFER052()
+User Function GFER052()
 	Local oReport
 	Local aArea := GetArea()
 
@@ -700,7 +700,7 @@ Static Function SQLTotCalc(lWhile, cFiltro)
 		cQuery += "SUM(GWI_VLFRET) GWI_VLFRET"
 		cQuery += "  FROM " + RetSQLName("GWF") 
 		cQuery += " INNER JOIN " + RetSQLName("GWI") + " ON GWF_FILIAL = GWI_FILIAL AND GWF_NRCALC = GWI_NRCALC"
-		cQuery += "   AND " + TabNDel("GWI") + " AND GWI_TOTFRE = '1'
+		cQuery += "   AND " + TabNDel("GWI") + " AND GWI_TOTFRE = '1
 		cQuery += " WHERE " + TabNDel("GWF") + " AND GWF_TPCALC != '8'" + cFiltro
 
 		If !lWhile
@@ -712,6 +712,6 @@ Return cQuery
 
 Static Function TabNDel(cTab)
 
-	cTab := RetSQLName(cTab) + ".D_E_L_E_T_ = ' '
+	cTab := RetSQLName(cTab) + ".D_E_L_E_T_ = ' 
 	 
 Return cTab

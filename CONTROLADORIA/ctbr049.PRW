@@ -40,7 +40,7 @@ STATIC _oCtbr0491
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr049()
+User Function Ctbr049()
 Local lImpBalR4		:= TRepInUse()
 
 Private titulo		:= ""
@@ -50,7 +50,7 @@ Private cPlanoRef	:= ""	//utilizado na consulta padrao CVN3 -> Função CtbFilVers
 Private cVersao		:= ""	//utilizado na consulta padrao CVN3 -> Função CtbFilVers()
 
 If lImpBalR4
-	CTBR049R4()
+	U_CTBR049R4()
 Else
 	MsgAlert(STR0001)//"Relatorio disponível apenas em TReport"
 EndIf
@@ -72,7 +72,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR049R4()
+User Function CTBR049R4()
 Local oReport := Nil
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -734,7 +734,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTR049OnPrint(  nMaxLin, nLinReport,oReport )
+Static Function CTR049OnPrint(  nMaxLin, nLinReport,oReport )
 
 Local lRet := .T.
 
@@ -808,7 +808,7 @@ RETURN CtCGCCabTR(,,,,,dDataFim,titulo,,,,,oReport)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VldPlanRef(cCodPlan)
+Static Function VldPlanRef(cCodPlan)
 Local lRet := .T.
 
 If !Empty( AllTrim(cCodPlan) )

@@ -12,7 +12,7 @@ Relatorio de Rejeicoes
 @since 24/04/12
 @version 1.0
 /*/
-Function PMSR390()
+User Function PMSR390()
 Local aArea	:= GetArea()
 Local oReport	:= Nil
 Local lValida	:= ValidaRel()

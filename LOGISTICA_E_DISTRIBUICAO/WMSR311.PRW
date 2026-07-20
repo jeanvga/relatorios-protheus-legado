@@ -11,11 +11,11 @@ Relatorio de monitoramento de servicos
 @param aMVPar, Record, (Array com os parametros do pergunte)
 /*/
 //---------------------------------------------------------------------------
-Function WMSR311()
+User Function WMSR311()
 Local oReport
 
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
-		Return WmsR310()
+		Return U_WmsR310()
 	EndIf
 	//  Interface de impressao
 	oReport:= ReportDef()
@@ -381,7 +381,7 @@ Local nLinBar   := 0
 					oSection3:Cell("NUMI"):SetValue(aQtdUni[1,1])
 					oSection3:Cell("CUNIT"):SetValue(aQtdUni[1,2])
 				ElseIf mv_par18 == 4 .And. WmsX312118("D12","D12_UNIDES",.T.)
-					W381DesUni((cAliasNew)->D12_LOCORI,(cAliasNew)->D12_ENDORI,(cAliasNew)->D12_PRODUT,@cCodUni,@cDesUni,.F.)
+					U_W381DesUni((cAliasNew)->D12_LOCORI,(cAliasNew)->D12_ENDORI,(cAliasNew)->D12_PRODUT,@cCodUni,@cDesUni,.F.)
 					oSection3:Cell("CUNIT"):SetValue(cDesUni)
 				EndIf
 

@@ -15,7 +15,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function AGRR100()
+User Function AGRR100()
 
 	Local cDesc1         := "Este programa tem como objetivo imprimir relatorio "
 	Local cDesc2         := "de acordo com os parametros informados pelo usuario."
@@ -555,7 +555,7 @@ Return(nLin)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AGRR100A()
+User Function AGRR100A()
 	Local cTitulo   := 'Itens do Compromisso'
 	Local cReadAtu  := &(Alltrim(ReadVar()))
 	Local cReadRet  := Alltrim(ReadVar())

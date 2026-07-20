@@ -23,7 +23,7 @@ Static lQLTDispSVR := Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                          
-Function QIPR040(cProg,cOrdProd,cLote,cNumSer)
+User Function QIPR040(cProg,cOrdProd,cLote,cNumSer)
 
 	Local oReport     := Nil
 
@@ -1116,7 +1116,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QprImpPl(cEnsaio,cTpCart,cPlamo,cDescPla,cProduto,cRevi,cRoteiro,cOperac,cTamAmo)
+Static Function QprImpPl(cEnsaio,cTpCart,cPlamo,cDescPla,cProduto,cRevi,cRoteiro,cOperac,cTamAmo)
 Local cPlAmEns	:= ""
 Local cIntNor	:= ""
 Local cCodAmo	:= ""

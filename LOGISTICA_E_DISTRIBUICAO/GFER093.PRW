@@ -12,7 +12,7 @@ GFER093()
 @since 17/12/12
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER093()
+User Function GFER093()
 	Local oReport
 	// Local aArea := GetArea()
 	Private cDados

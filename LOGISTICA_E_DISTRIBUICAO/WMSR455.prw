@@ -9,7 +9,7 @@ Saldo em Estoque.
 @version 1.0
 /*/
 //--------------------------------------------------------
-Function WMSR455()
+User Function WMSR455()
 Local oReport
 
 	// Permite efetuar validações, apresentar mensagem e abortar o programa quando desejado

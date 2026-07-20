@@ -21,7 +21,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function ATFR033()
+User Function ATFR033()
 
 Local oReport
 Local lTReport	:= TRepInUse()

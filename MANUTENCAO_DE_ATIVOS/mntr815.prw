@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR815()
+User Function MNTR815()
 
 	//+---------------------------------------------+
 	//| Guarda conteudo e declara variaveis padroes |
@@ -51,7 +51,7 @@ Function MNTR815()
 		oReport:SetPortrait()
 		oReport:PrintDialog()
 	Else
-		MNTR815R3()
+		U_MNTR815R3()
 	EndIf
 
 	MNT045TRB( .T., vFilTRB[1], vFilTRB[2])
@@ -344,7 +344,7 @@ Return .T.
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function MNTR815TRB()
+Static Function MNTR815TRB()
 
 	Local aDBF, cIndR001, cIndR002
 	Local nAlerta
@@ -581,7 +581,7 @@ Return .T.
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 */
-Function MNTR815R3()
+User Function MNTR815R3()
 
 	Local WNREL      := "MNTR815"
 	Local LIMITE     := 132

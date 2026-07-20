@@ -12,7 +12,7 @@ Relatório TReport para impressão de apurações
 @version	P12
 /*/
 //------------------------------------------------------------------------------
-Function TECR800A()
+User Function TECR800A()
 
 	Local oBreakTFV := Nil
 	Local oBreakTIP := Nil

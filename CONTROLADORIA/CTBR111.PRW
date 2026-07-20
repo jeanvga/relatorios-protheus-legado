@@ -23,7 +23,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR111()
+User Function CTBR111()
 
 Local WnRel
 Local aCtbMoeda:={}
@@ -467,7 +467,7 @@ If mv_par10 == 1
 	Pergunte( "CTR110", .F. )
 EndIf
 If mv_par11 == 1
-	Ctbr010(wnRel,mv_par02,mv_par03)
+	U_Ctbr010(wnRel,mv_par02,mv_par03)
 Endif
 
 If lImpTermos 							// Impressao dos Termos

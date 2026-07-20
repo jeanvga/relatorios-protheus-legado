@@ -30,7 +30,7 @@ Return "007398_1"
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR700()
+User Function OFIOR700()
 
 Local aObjects := {} , aPosObj := {} , aPosObjApon := {} , aInfo := {}
 Local aSizeAut := MsAdvSize(.t.)  // Tamanho Maximo da Janela (.t.=TOOLBAR,.f.=SEM TOOLBAR)
@@ -138,7 +138,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function COPRQ(cAlias,nReg,nOpc)
+User Function COPRQ(cAlias,nReg,nOpc)
 Local ialm := 0
 Private nCkPerg := 1
 
@@ -468,7 +468,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function F_GARANT( cChaInt , cTipTem , cGruIte , cCodIte , dDataGar , nKmGar , lTela )
+Static Function F_GARANT( cChaInt , cTipTem , cGruIte , cCodIte , dDataGar , nKmGar , lTela )
 
 Local nVar := 0 , dDataPesq := Ctod("  /  /  ") , nKmReq := 0
 Local aArea := {} , aVetGar := {} , lRetorno := .f. , cVerificacao := ""
@@ -812,6 +812,6 @@ Return(.t.)
 */
 Static Function MenuDef()
 Local aRotina := {  { STR0037,"AxPesqui", 0 , 1} ,;     // Pesquisar
-					{ STR0038,"COPRQ"   , 0 , 4},;   // Selecionar
+					{ STR0038,"U_COPRQ"   , 0 , 4},;   // Selecionar
 					{ STR0039,"OM010LEG", 0 , 2,0,.f.}} // Legenda
 Return aRotina

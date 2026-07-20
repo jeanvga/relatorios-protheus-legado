@@ -19,7 +19,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TRMR080()
+User Function TRMR080()
 
 Local oReport
 Local aArea := GetArea()
@@ -164,7 +164,7 @@ cFiltro += "RA8_PLANEJ <= '" + MV_PAR04 + "' .AND. "
 cFiltro += "Dtos(RA8_DATADE) >= '" + Dtos(MV_PAR05) + "' .AND. "
 cFiltro += "Dtos(RA8_DATADE) <= '" + Dtos(MV_PAR06) + "' .AND. "
 cFiltro += "RA8_CURSO >= '" + MV_PAR07 + "' .AND. "
-cFiltro += "RA8_CURSO <= '" + MV_PAR08 + "'    
+cFiltro += "RA8_CURSO <= '" + MV_PAR08 + "'   
  
 oSection1:SetFilter(cFiltro)
 oSection2:SetParentFilter({|cParam| RA8->RA8_FILIAL+RA8->RA8_PLANEJ == cParam},{|| RA8->RA8_FILIAL+RA8->RA8_PLANEJ})

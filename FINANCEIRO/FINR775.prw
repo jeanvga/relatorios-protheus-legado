@@ -11,7 +11,7 @@ Histórico de Movimentos
 @version 11.80
 /*/
 //-------------------------------------------------------------------
-Function FINR775()
+User Function FINR775()
 Local oReport		:= Nil
 Local lTReport		:= TRepInUse()
 Local lDefTop		:= IfDefTopCTB() // verificar se pode executar query (TOPCONN)
@@ -155,7 +155,7 @@ Recupera o texto do SX5 do erro de retorno do SERASA
 @version 12.1.6
 /*/
 //-------------------------------------------------------------------
-Function F775GetDes(cErro)
+Static Function F775GetDes(cErro)
 
 Local cDesc := ""
 

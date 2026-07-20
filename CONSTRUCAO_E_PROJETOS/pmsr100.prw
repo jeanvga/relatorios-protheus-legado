@@ -3,7 +3,7 @@
 #include "pmsicons.ch"
 
 //--------------------------RELEASE 4-------------------------------------------//
-Function PMSR100()
+User Function PMSR100()
 Local oReport := Nil
 
 If !PMSBLKINT()

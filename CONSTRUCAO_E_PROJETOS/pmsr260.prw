@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function PMSR260(cArquivo,aCampos,cCompTit)
+User Function PMSR260(cArquivo,aCampos,cCompTit)
 Local cDesc1         := STR0001 //"Este programa tem como objetivo imprimir relatorio "
 Local cDesc2         := STR0002 //"de acordo com os parametros informados pelo usuario."
 Local cDesc3         := cCompTit 
@@ -410,7 +410,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MaxLength(aItem)
+Static Function MaxLength(aItem)
 	Local nTamCampo := 0
 	Local nTamTit   := 0
 	Local nTamMax   := 0
@@ -448,7 +448,7 @@ Return nTamMax
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GetInicio(aPaginas, nPagina)
+Static Function GetInicio(aPaginas, nPagina)
 	Local i := 1
 	Local nOffset := 0
 	

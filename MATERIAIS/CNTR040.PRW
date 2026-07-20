@@ -30,7 +30,7 @@ Static _oQueries := Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CNTR040()
+User Function CNTR040()
 	Local oReport := NIL
 
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -432,7 +432,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CNR040VlRet(cNumMed,cContra,cRevisa,cPlanil,cFilCtr)
+Static Function CNR040VlRet(cNumMed,cContra,cRevisa,cPlanil,cFilCtr)
 	Local aArea  := GetArea()
 	Local cQuery := ""
 	Local cAlias := ""
@@ -492,7 +492,7 @@ Return nTot
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CNR040VlMt(cNumMed,lAcumulado,cContra,cRevisa,cNumPla,cTipo,cFilCtr)
+Static Function CNR040VlMt(cNumMed,lAcumulado,cContra,cRevisa,cNumPla,cTipo,cFilCtr)
 	Local aArea		:= GetArea()
 	Local cQuery	:= ""
 	Local cAlias	:= ""
@@ -570,7 +570,7 @@ Return nTot
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CNR040VlDc(cNumMed,lAcumulado,cContra,cRevisa,cPlanil,cFilCtr)
+Static Function CNR040VlDc(cNumMed,lAcumulado,cContra,cRevisa,cPlanil,cFilCtr)
 	Local aArea  := GetArea()
 	Local cQuery := ""
 	Local cAlias := GetNextAlias()
@@ -631,7 +631,7 @@ Return nTot
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CNR040ClFr(cTipo)
+Static Function CNR040ClFr(cTipo)
 	Local aSaveArea	:= GetArea()
 	Local nTamA2Cod := GetSx3Cache( 'A2_COD', 'X3_TAMANHO' )
 	Local nTamA1Cod := GetSx3Cache( 'A1_COD', 'X3_TAMANHO' )

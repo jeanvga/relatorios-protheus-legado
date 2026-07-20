@@ -16,7 +16,7 @@ Carta de Designação da Comissão Eleitoral CIPA
 @param   cLoja, Caractere, Parâmetro utilizado no modo de prestador
 /*/
 //-------------------------------------------------------------------
-Function MDTR921(cCodMandato,cCliente,cLoja)
+User Function MDTR921(cCodMandato,cCliente,cLoja)
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
@@ -441,7 +441,7 @@ Altera o filtro da tabela de componentes
 @return  Lógico, Sempre .T.
 /*/
 //-------------------------------------------------------------------
-Function MDT921MAND()
+Static Function MDT921MAND()
 	Local lUpdMdt70 := AliasInDic("TK8")
 
 	If lUpdMdt70

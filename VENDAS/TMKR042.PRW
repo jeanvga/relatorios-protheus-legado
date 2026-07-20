@@ -18,7 +18,7 @@ Static aOcorTot := {}			// Total de ocorrencias
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR042()
+User Function TMKR042()
 Local oReport
 Local aArea := GetArea()
 

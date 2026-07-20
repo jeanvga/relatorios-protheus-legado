@@ -12,7 +12,7 @@ Resumo de Frete.
 /*/
 //-------------------------------------------------------------------
 
-Function TMSR460()
+User Function TMSR460()
 
 Local oReport
 Local aArea := GetArea()

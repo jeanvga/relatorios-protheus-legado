@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GCPR003(cNumPro,cCodEdt)
+User Function GCPR003(cNumPro,cCodEdt)
 Local aDados	:= {}
 Local aRet		:= {}                               
 Local aItemEdt	:= {}                           

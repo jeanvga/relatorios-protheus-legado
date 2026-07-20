@@ -21,7 +21,7 @@ Impressao de cedulas para votacao CIPA
 @return Vazio
 /*/
 //---------------------------------------------------------------------
-Function MDTR925(cCodMandato, cCliente, cLoja)
+User Function MDTR925(cCodMandato, cCliente, cLoja)
 
 	Local aNGBEGINPRM := NGBEGINPRM() // Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 

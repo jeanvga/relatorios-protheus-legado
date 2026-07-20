@@ -22,7 +22,7 @@ Static lAvpAtf := If(FindFunction("AFAvpAtf"),AFAvpAtf(),.f.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR450()
+User Function ATFR450()
 Local oReport
 Local lTReport		:= FindFunction("TRepInUse") .And. TRepInUse()
 Local lDefTop		:= IIF( FindFunction("IfDefTopCTB"), IfDefTopCTB(), .F.) // verificar se pode executar query (TOPCONN)

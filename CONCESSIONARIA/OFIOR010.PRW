@@ -22,7 +22,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR010
+User Function OFIOR010
 
 Private aRotina := OR010006C_menudef()
 Private cCadastro := OemToAnsi(STR0004) //"Copia da Ordem de Servico"
@@ -54,7 +54,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR010N()
+User Function OFIOR10N()
 
 nFormul := 1
 FG_PEDORD(VO1->VO1_NUMOSV,"N","N")   // "  Formulario Normal  "
@@ -73,7 +73,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR010E(cAlias, nReg, nOpc)
+User Function OFIOR10E(cAlias, nReg, nOpc)
 
 //variaveis controle de janela
 Local aObjects := {} , aPosObj := {} , aPosObjApon := {} , aInfo := {}
@@ -212,7 +212,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION FS_LEVOSV010()
+STATIC FUNCTION FS_LEVOSV010()
 
 Local aPeca
 Local aSrvc
@@ -407,7 +407,7 @@ Opção do menu para chamar a nova tela de impressão das O.S. seleciondas
 @return lógico
 @type function
 /*/
-Function OR0100016_TelaImprimirOSSelecionadas()
+User Function OR0100016_TelaImprimirOSSelecionadas()
 Local aTELA := FWGetDialogSize(oMainWnd)
 Local oDlgImpOS
 
@@ -705,16 +705,16 @@ rotina que devolver array com menudef
 @since 2/15/2024
 @return array, aRotina - menudef
 /*/
-function OR010006C_menudef()
+Static function OR010006C_menudef()
 
 Local aRotina := {}
 
 aadd(aRotina,{ STR0001 , "AxPesqui" , 0, 1}) //"Pesquisar"
-aadd(aRotina,{ STR0002 , "OFIOR010N", 0, 2}) //"For. Normal"
-aadd(aRotina,{ STR0023 , "OR0100016_TelaImprimirOSSelecionadas", 0, 2}) // Imprimir O.S. selecionadas
+aadd(aRotina,{ STR0002 , "U_OFIOR10N", 0, 2}) //"For. Normal"
+aadd(aRotina,{ STR0023 , "U_OR0100016_TelaImprimirOSSelecionadas", 0, 2}) // Imprimir O.S. selecionadas
 
 If cPaisloc=='BRA'
-	aadd(aRotina,{ STR0003 , "OFIOR010E", 0, 2}) //"For. Espec."
+	aadd(aRotina,{ STR0003 , "U_OFIOR10E", 0, 2}) //"For. Espec."
 Endif
 
 return aRotina

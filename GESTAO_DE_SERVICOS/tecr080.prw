@@ -12,7 +12,7 @@ Relatório de Contrato de Servicos
 @since		14/04/2011
 /*/
 //--------------------------------------------------------------------------------------------------------------------
-Function TECR080()
+User Function TECR080()
 Private aPergs      := {}
 Private cRetSX1		:= ""
 Private titulo		:= STR0001 //"Relatório de Contrato de Serviços"

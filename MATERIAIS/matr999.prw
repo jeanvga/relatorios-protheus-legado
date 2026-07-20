@@ -26,7 +26,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION MATR999()
+USER FUNCTION MATR999()
 
 Local oReport
 
@@ -38,7 +38,7 @@ If FindFunction("TRepInUse") .And. TRepInUse()
 	oReport := ReportDef()
 	oReport:PrintDialog()
 Else
-	MATR999R3()
+	U_MATR999R3()
 EndIf
 
 Return
@@ -333,7 +333,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Matr999R3()
+User Function Matr999R3()
 Private cImposto, cEstado, dInicial, dFinal, lPagEst, nTipo, Limite, cCodCampo, cArqTmp
 Private aMeses	:= {}
 Private nTotMes	:= 0

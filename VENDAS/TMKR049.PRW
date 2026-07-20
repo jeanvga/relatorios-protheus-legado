@@ -19,7 +19,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR049()
+User Function TMKR049()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -124,9 +124,9 @@ Local cCodCont		:= ""					// Quebra do relatorio por codigo do contato
 Local cSUS			:= "SUS"				// Gerencia o alias entre top e dbf (Tabela de Prospects)
 Local cCampos		:= ""					// Campos do alias principal para select
 Local aSetField		:= {}					// Parametros para SetField do alias principal
-Local aUS_TIPO      := TkSx3Box("US_TIPO") 	// Le as opcoes do campo no dd SX3
-Local aUS_ORIGEM    := TkSx3Box("US_ORIGEM")// Le as opcoes do campo no Origem SX3
-Local aUS_STATUS    := TkSx3Box("US_STATUS")// Le as opcoes do campo no Status SX3
+Local aUS_TIPO      := U_TkSx3Box("US_TIPO") 	// Le as opcoes do campo no dd SX3
+Local aUS_ORIGEM    := U_TkSx3Box("US_ORIGEM")// Le as opcoes do campo no Origem SX3
+Local aUS_STATUS    := U_TkSx3Box("US_STATUS")// Le as opcoes do campo no Status SX3
 Local aTotOrigem    := {0,0,0,0,0}			// Totalizador por Origem (1=Mailing, 2=Campanha, 3=Web, 4=Indicacao, 5=Evento)
 Local aTotStatus    := {0,0,0,0,0,0} 		// Totalizador por Status (1=Classificado, 2=Desenvolvimento, 3=Gerente, 4=Stand By, 5=Cancelado, 6=Cliente)
 Local nI			:= 0					// Controle
@@ -140,7 +140,7 @@ SetRegua(RecCount())						// Total de Elementos da regua
 
 #IFDEF TOP
 
-	TkSelect(cString, @cCampos, @aSetField)
+	U_TkSelect(cString, @cCampos, @aSetField)
 	
 	cQuery :=	" SELECT	" + cCampos +;
 				" FROM 		" + RetSqlName("SUS") + " SUS " 
@@ -201,7 +201,7 @@ While	(!Eof()) 				     	    .AND.;
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 		If ((nLi+ 8) > nMax)
 		  nLi := (nMax+1) 
-  		  TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+  		  U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		Endif
 		
 		// Atualizo contador de Prospect 
@@ -209,13 +209,13 @@ While	(!Eof()) 				     	    .AND.;
 		//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 		//³Funcao que incrementa a linha e verifica a quebra de pagina³
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0008,25)+":" // "Prospect " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_COD+" "+(cSUS)->US_LOJA+"-"+(cSUS)->US_NOME,80)
 		@ nLi,Limite/2 	PSay PadR(STR0024,25)+":" // "Data Última Visita  " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_ULTVIS,80) 
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0011,25)+":" // "Nome Reduzido " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_NREDUZ,80)
 		@ nLi,Limite/2 	PSay PadR(STR0012,25)+":" // "TIPO " 
@@ -224,37 +224,37 @@ While	(!Eof()) 				     	    .AND.;
         	@ nLi,PCol()+1	PSay PadR(IIF(!Empty((cSUS)->US_TIPO), aUS_TIPO[nPos] ,"") ,80)
         Endif
         
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0013,25)+":" // "Endereço " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_END,80)    
 		@ nLi,Limite/2 	PSay PadR(STR0018,25)+":" // "DDI " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_DDI,80) Picture "@R (999)"
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
  		@ nLi,000		PSay PadR(STR0014,25)+":" // "Cidade " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_MUN,80)    
 		@ nLi,Limite/2	PSay PadR(STR0019,25)+":" // "DDD " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_DDD,80)  Picture "@R (999)"   
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0015,25)+":" // "Bairro " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_BAIRRO,80) 
 		@ nLi,Limite/2	PSay PadR(STR0020,25)+":" // "Telefone " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_TEL,80)  Picture "@R 9999-9999"
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0017,25)+":" // "Estado " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_EST,80)    
 		@ nLi,Limite/2	PSay PadR(STR0021,25)+":" // "FAX " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_FAX,80)  Picture "@R 9999-9999"  
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0016,25)+":" // "CEP " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_CEP,80)  Picture "@R 99999-999"  
 		@ nLi,Limite/2 	PSay PadR(STR0022,25)+":" // "E-mail " 
 		@ nLi,PCol()+1	PSay PadR((cSUS)->US_EMAIL,80)  
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0027,25)+":" // "ORIGEM " 
 		nPos := Ascan(aUS_ORIGEM,{|x| (cSUS)->US_ORIGEM+"=" $ x})
         If nPos > 0
@@ -283,19 +283,19 @@ While	(!Eof()) 				     	    .AND.;
 				//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 				If (nLi+ 8) > nMax
 				  nLi := nMax+1 
-		  		  TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		  		  U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 				Endif
 
-				TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+				U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
    				@ nLi,000		PSay __PrtThinLine()
-  				TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+  				U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
    				@ nLi,000		PSAY STR0026 //"CONTATO                                     DDD    FONE       CELULAR    FAX        FOME COM. 1  FOME COM. 2  ESTADO  E-MAIL"
-				TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+				U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 				@ nLi,000		PSay __PrtThinLine()
 				
     			While !EOF() .AND. cSUS + xFilial(cSUS)+ (cSUS)->US_COD+(cSUS)->US_LOJA == AC8->AC8_ENTIDA + AC8->AC8_FILENT + AllTrim(AC8->AC8_CODENT)  
   				    
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,000		PSay PadR(TkDadosContato(AC8->AC8_CODCON,6),40)					// NOME
 					@ nLi,PCol()+4	PSay TkDadosContato(AC8->AC8_CODCON,8) Picture "@R (999)"		// DDD   
 					@ nLi,PCol()+2	PSay TkDadosContato(AC8->AC8_CODCON,1) Picture "@R 9999-9999" 	// FONE
@@ -313,7 +313,7 @@ While	(!Eof()) 				     	    .AND.;
     	Endif
 	Endif
 
-    TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+    U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay __PrtFatLine()
 	DbSelectArea(cSUS)
 	DbSkip()
@@ -326,13 +326,13 @@ If nTotProspect > 0
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	If (nLi+ 15) > nMax
 	  nLi := nMax+1 
-	  TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	  U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	Endif
 	
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 	//³Totalizadores											  ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-	TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0030,40)+":" // "TOTAL DE PROSPECTS " 
 	@ nLi,PCol()+1	PSay PadR(nTotProspect,80)    
 	
@@ -341,56 +341,56 @@ If nTotProspect > 0
 	//³o parametro MV_PAR05 estiver como SIM. (Exibe detalhes do contato)³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	IF nTotRel > 0
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0031,40)+":" // "TOTAL DE PROSPECTS COM RELACIONAMENTO" 
 		@ nLi,PCol()+1	PSay PadR(nTotRel,80)   
 	Endif
 		
-	TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0042,25) // "ORIGEM " 
 	@ nLi,Limite/2	PSay PadR(STR0043,25) // "STATUS" 
 	                                      
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0032,25)+":" // "1=Mailing " 
 	@ nLi,PCol()+1	PSay PadR(aTotOrigem[1],80)    
 	@ nLi,Limite/2	PSay PadR(STR0037,25)+":" // "1=Classificado" 
 	@ nLi,PCol()+1	PSay PadR(aTotStatus[1],80)   
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0033,25)+":" // "2=Campanha " 
 	@ nLi,PCol()+1	PSay PadR(aTotOrigem[2],80)    
 	@ nLi,Limite/2	PSay PadR(STR0038,25)+":" // "2=Desenvolvimento" 
 	@ nLi,PCol()+1	PSay PadR(aTotStatus[2],80)   
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0034,25)+":" // "3=Web " 
 	@ nLi,PCol()+1	PSay PadR(aTotOrigem[3],80)    
 	@ nLi,Limite/2	PSay PadR(STR0039,25)+":" // "3=Gerente" 
 	@ nLi,PCol()+1	PSay PadR(aTotStatus[3],80)   
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0035,25)+":" // "4=Web " 
 	@ nLi,PCol()+1	PSay PadR(aTotOrigem[4],80)    
 	@ nLi,Limite/2	PSay PadR(STR0040,25)+":" // "4=Gerente" 
 	@ nLi,PCol()+1	PSay PadR(aTotStatus[4],80)   
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(STR0036,25)+":" // "5=Evento " 
 	@ nLi,PCol()+1	PSay PadR(aTotOrigem[5],80)    
 	@ nLi,Limite/2	PSay PadR(STR0041,25)+":" // "5=Cancelado" 
 	@ nLi,PCol()+1	PSay PadR(aTotStatus[5],80)   
 	                                             
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(" ",25)+" " // " " 
 	@ nLi,PCol()+1	PSay PadR(" ",80)    
 	@ nLi,Limite/2	PSay PadR(STR0060,25)+":" // "6=Cliente" 
 	@ nLi,PCol()+1	PSay PadR(aTotStatus[6],80)   
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay __PrtFatLine()
 Else
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi+1,000 PSay STR0044 //"Nao ha informacoes para imprimir este relatorio. Verifique os parametros informados."
 Endif
 

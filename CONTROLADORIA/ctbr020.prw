@@ -24,7 +24,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function CTBR020()
+User Function CTBR020()
 
 Local oReport
 
@@ -122,7 +122,7 @@ TRCell():New( oSecaoCTT, "CTT_BLOQ"		,"CTT",AllTrim(Right(STR0009,5))									,/
 *³Add por Icaro Queiroz em 24 de Agosto de 2010                  ³
 *³Caso seja chamado do CTBR015, imprime as calunas de tipificacao³
 *ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-If Upper( FunName() ) == 'CTBR015'
+If Upper( FunName() ) == 'U_CTBR015'
 	If 	CTT->( FieldPos( "CTT_TPO01" ) ) > 0 .And.;
 		CTT->( FieldPos( "CTT_TPO02" ) ) > 0 .And.;
 		CTT->( FieldPos( "CTT_TPO03" ) ) > 0 .And.;
@@ -175,7 +175,7 @@ Return oReport
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR020Imp( oReport,oSecaoCTT )
+Static Function CTBR020Imp( oReport,oSecaoCTT )
 
 Local lMoedaOk		:= .T.
 

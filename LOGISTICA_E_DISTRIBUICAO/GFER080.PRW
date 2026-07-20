@@ -12,7 +12,7 @@ GFER040()
 @since 21/12/11
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER080()
+User Function GFER080()
 	Local oReport   //objeto que contem o relatorio
 	Local aArea := GetArea()
 
@@ -255,7 +255,7 @@ GFE80DISPF(aParam)
 @since
 @version
 --------------------------------------------------------------------------------------------------*/
-Function GFE80DISPF(aParam,aParamGW1)
+Static Function GFE80DISPF(aParam,aParamGW1)
 	Local cMV_CriRat  	:= SuperGetMv("MV_CRIRAT", .F., "1")
 	Local cFilAux     	:= {}
 	Local cSQLCriRat  	:= ""
@@ -804,7 +804,7 @@ Return
 /*--------------------------------------------------------/
 Função que cria a Tamp-table da despesa de frete
 --------------------------------------------------------*/
-Function GFE80TtDF()
+Static Function GFE80TtDF()
 	Local aTT
 	Local cTTBIDisp
 

@@ -17,7 +17,7 @@ Static aRetPrazo := {}
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR504()
+User Function TMKR504()
 
 Local oReport	//Objeto relatorio TReport (Release 4) 
 
@@ -118,8 +118,8 @@ DEFINE CELL NAME "ADE_HORA" 	OF oSection2 ALIAS "ADE"
 DEFINE CELL NAME "ADE_DTEXPI" 	OF oSection2 ALIAS "ADE" 
 DEFINE CELL NAME "ADE_HREXPI" 	OF oSection2 ALIAS "ADE" 
 
-DEFINE CELL NAME "TKEQTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0009 	BLOCK {||TkUltIter(3, (cAlias1)->ADE_CODIGO, cTransfSQL, (cAlias1)->ADE_DATA)} AUTO SIZE // "Equipe que transferiu"
-DEFINE CELL NAME "TKDTTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0010	BLOCK {||TkUltIter(4, (cAlias1)->ADE_CODIGO, cTransfSQL)}  AUTO SIZE // "Dt transferência"
+DEFINE CELL NAME "TKEQTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0009 	BLOCK {||U_TkUltIter(3, (cAlias1)->ADE_CODIGO, cTransfSQL, (cAlias1)->ADE_DATA)} AUTO SIZE // "Equipe que transferiu"
+DEFINE CELL NAME "TKDTTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0010	BLOCK {||U_TkUltIter(4, (cAlias1)->ADE_CODIGO, cTransfSQL)}  AUTO SIZE // "Dt transferência"
 
 DEFINE CELL NAME "ADE_STATUS" 	OF oSection2 ALIAS "ADE" AUTO SIZE//SIZE 15	      
 DEFINE CELL NAME "ADE_OPERAD"	OF oSection2 ALIAS "ADE" TITLE STR0011 	BLOCK{||TRIM((cAlias1)->ADE_OPERAD + " - " + FATPDObfuscate(POSICIONE('SU7',1,XFILIAL('SU7') + (cAlias1)-> ADE_OPERAD, 'U7_NOME'),"U7_NOME",Nil,.T.))} AUTO SIZE  // "Analista"
@@ -178,7 +178,7 @@ Local cWhere	:= ""
 Local cWhereSQL := ""						//Armazena a query SQL Ansi
 Local nPos		:= 0
 Local cSQLCampos:= ""   
-Local cListSU0  := FormatIn( Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
+Local cListSU0  := FormatIn( U_Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
 Local cListSU0E := ""
 Private aHrsTurno := {}
 

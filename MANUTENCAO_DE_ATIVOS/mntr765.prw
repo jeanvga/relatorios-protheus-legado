@@ -10,7 +10,7 @@ Relatorio de Sinistralidade
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR765()  
+User Function MNTR765()  
 
 	Private nGR_TOTROB := 0
 	Private nGR_TOTACI := 0
@@ -69,7 +69,7 @@ Chamada do Relatório
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR765IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR765IMP(lEND,WNREL,TITULO,TAMANHO) 
 	Local	nPETOTPREa := 0
 	Local	nPETOTMNTa := 0
 	Local	nPETOTFILa := 0
@@ -228,7 +228,7 @@ Validação do parametro Filial
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNR765FL(nOpc)
+User Function MNR765FL(nOpc)
 
 	If Empty(mv_par04) .And. (mv_par05 == 'ZZ')
 		Return .T.
@@ -261,7 +261,7 @@ Validacao dos Parametros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR765VAL() 
+Static Function MNTR765VAL() 
 
 	If !Empty(MV_PAR03) .AND. !Empty(MV_PAR04)
 		If MV_PAR03 > MV_PAR04
@@ -279,7 +279,7 @@ Validacao dos Parametros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR765FIL() 
+Static Function MNTR765FIL() 
 
 	If !Empty(MV_PAR03) .AND. !Empty(MV_PAR04)
 		If MV_PAR03 > MV_PAR04
@@ -297,7 +297,7 @@ Geracao do arquivo temporario
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR765TMP()
+Static Function MNTR765TMP()
 	cAliasQry := GetNextAlias()
 
 	cQuery := " SELECT TRH.TRH_EVENTO, TRW.TRW_HUB, TRW.TRW_DESHUB, TRH.TRH_FILIAL, TRH.TRH_DTACID, TRH.TRH_NUMSIN, TRH.TRH_RECVEL, TRH_CODBEM"
@@ -398,7 +398,7 @@ Carrega os valores de prejuizos em roubos
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R765ROB(cCodSin,cCodFilial,cCodBem,cRecVel)
+Static Function R765ROB(cCodSin,cCodFilial,cCodBem,cRecVel)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cAliasFIL3 := GetNextAlias()
 	Local cQueryFIL
@@ -456,7 +456,7 @@ Carrega os valores de prejuizos em acidentes
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R765ACI(cCodSin,cCodFilial)
+Static Function R765ACI(cCodSin,cCodFilial)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cAliasFIL2 := GetNextAlias()
 	Local cAliasFIL3 := GetNextAlias()
@@ -673,7 +673,7 @@ Validacao dos Parametros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR765ANO()
+Static Function MNTR765ANO()
 
 	cAno := AllTrim(Str(MV_PAR01))
 	If Len(cAno) != 4

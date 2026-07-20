@@ -13,7 +13,7 @@ Implementação feita de acordo com a norma contábil CPC 20.
 /*/
 //-------------------------------------------------------------------
 
-Function ATFR471()
+User Function ATFR471()
 
 Local oReport		:= Nil
 Local lTReport	:= TRepInUse()

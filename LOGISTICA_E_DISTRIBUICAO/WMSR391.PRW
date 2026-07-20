@@ -8,6 +8,6 @@ e não ter um propósito claro dentro do produto padrão
 Jackson Patrick Werka - 25/15/2017
 /*/
 //-----------------------------------------------------------
-Function WMSR391()
+User Function WMSR391()
 	WmsMessage("Rotina descontinuada, devido não fazer parte da regra de negócio padrão do módulo SIGAWMS.")
 Return Nil

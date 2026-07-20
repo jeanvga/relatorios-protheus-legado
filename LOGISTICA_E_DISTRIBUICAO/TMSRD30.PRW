@@ -18,7 +18,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 */
-Function TMSRD30()
+User Function TMSRD30()
 Local titulo   		:= STR0001 //-- "Fornecedores X Periodo de Atividade/Inatividade"
 Local cString  		:= 'DD1'
 Local wnrel    		:= 'TMSRD30'

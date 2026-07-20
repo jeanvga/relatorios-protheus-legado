@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
 
-Function Cdar030()
+User Function Cdar030()
 
 SetPrvt("WNREL,NLASTKEY,LI,M_PAG,TAMANHO,TITULO")
 SetPrvt("CDESC1,CDESC2,CDESC3,CSTRING,ARETURN,CPERG")

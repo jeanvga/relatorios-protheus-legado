@@ -47,7 +47,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR680()
+User Function CTBR680()
 
 Local aCtbMoeda		:= {}
 Local cDesc1 		:= STR0001	 //"Este programa ira imprimir o relatorio de composicao dos lancamentos aglutinados."
@@ -415,7 +415,7 @@ MS_FLUSH()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr680Qry1()
+Static Function Ctr680Qry1()
 
 Local aSaveArea	:= GetArea()  
 Local aTamVlr		:= TAMSX3("CT2_VALOR")
@@ -481,7 +481,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr680Qry2()
+Static Function Ctr680Qry2()
 
 Local aSaveArea	:= GetArea()  
 Local aStruCTK	:= {}
@@ -557,7 +557,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR680Cabe(dData,cLote,cSubLote,cDoc)
+Static Function CTR680Cabe(dData,cLote,cSubLote,cDoc)
 
 /*
 DATA: 99/99/9999	LOTE: 999999	SUBLOTE: 999	DOCUMENTO: 999999

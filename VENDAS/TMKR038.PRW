@@ -19,7 +19,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR038()
+User Function TMKR038()
 Local oReport					// Objeto Report
 Local aArea := GetArea()		// Salva a area
 
@@ -28,7 +28,7 @@ If !TRepInUse()
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 	//³Executa versao anterior do fonte³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-	TMKR038R3()  
+	U_TMKR038R3()  
 Else
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 	//³ Variaveis utilizadas para parametros                          ³
@@ -74,7 +74,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR038R3()
+User Function TMKR038R3()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -195,8 +195,8 @@ Local nTAtend08	:= 0				// Totaliza o COFINS
 Local nTAtend09	:= 0				// Totaliza o PIS
 Local cACF		:= "ACF"			// Para comandar o alias valido na operacao, motivo >> diferenca entre TOP e DBF
 Local cACG		:= "ACG"			// Para comandar o alias valido na operacao, motivo >> diferenca entre TOP e DBF
-Local aACG_Status	:= TkSx3Box("ACG_STATUS")		// Pesquisa as opcoes do campo no DD SX3
-Local aACF_Opera	:= TkSx3Box("ACF_OPERA")		// Pesquisa as opcoes do campo no DD SX3
+Local aACG_Status	:= U_TkSx3Box("ACG_STATUS")		// Pesquisa as opcoes do campo no DD SX3
+Local aACF_Opera	:= U_TkSx3Box("ACF_OPERA")		// Pesquisa as opcoes do campo no DD SX3
 Local aLinhas	:= {}				// Guarda as linhas do campo memo
 Local cDesc		:= ""				// Manipula a descricao do resultado do seek
 Local nI		:= 0
@@ -314,16 +314,16 @@ While	(!Eof()) .AND.;
 	If cAtend <> (cACF)->ACF_CODIGO
 		cAtend := (cACF)->ACF_CODIGO
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtFatLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0008,25) //"Data do Atendimento"
 		@ nLi,PCol()+1	PSay PadR(DtoC((cACF)->ACF_DATA),80)
 		@ nLi,Limite/2	PSay PadR(STR0009,25) //"Codigo do Atendimento"
 		@ nLi,PCol()+1	PSay PadR((cACF)->ACF_CODIGO,80)
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0010,25) //"Tipo de Ligacao"
 		@ nLi,PCol()+1	PSay PadR(IIF(Val((cACF)->ACF_OPERA)>0,aACF_Opera[Val((cACF)->ACF_OPERA)],STR0011),80) //"Nao Informado"
 		@ nLi,Limite/2	PSay PadR(STR0012,25) //"Retornar em"
@@ -342,7 +342,7 @@ While	(!Eof()) .AND.;
         Else
 			cDesc := STR0015 //"Nao Informado no atendimento..."
 		Endif
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0016,25) //"Codigo Cliente/Loja"
 		@ nLi,PCol()+1	PSay PadR((cACF)->ACF_CLIENT + " / " + (cACF)->ACF_LOJA,80)
 		@ nLi,Limite/2	PSay PadR(STR0017,25) //"Razao Social"
@@ -359,7 +359,7 @@ While	(!Eof()) .AND.;
         Else
 			cDesc := STR0015 //"Nao Informado no atendimento..."
 		Endif
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0018,25) //"Codigo do Contato"
 		@ nLi,PCol()+1	PSay PadR((cACF)->ACF_CODCON,80)
 		@ nLi,Limite/2	PSay PadR(STR0019,25) //"Nome do Contato"
@@ -376,7 +376,7 @@ While	(!Eof()) .AND.;
         Else
 			cDesc := STR0015 //"Nao Informado no atendimento..."
 		Endif
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0020,25) //"Codigo do Operador"
 		@ nLi,PCol()+1	PSay PadR((cACF)->ACF_OPERAD,80)
 		@ nLi,Limite/2	PSay PadR(STR0021,25) //"Nome do Operador"
@@ -393,28 +393,28 @@ While	(!Eof()) .AND.;
         Else
 			cDesc := STR0015 //"Nao Informado no atendimento..."
 		Endif
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0022,25) //"Codigo da Ocorrencia"
 		@ nLi,PCol()+1	PSay PadR((cACF)->ACF_MOTIVO,80)
 		@ nLi,Limite/2	PSay PadR(STR0023,25) //"Descricao da Ocorrencia"
 		@ nLi,PCol()+1	PSay PadR(cDesc,80)
 		
-		aLinhas := TkMemo((cACF)->ACF_CODOBS, 195)
+		aLinhas := U_TkMemo((cACF)->ACF_CODOBS, 195)
 		For nI := 1 to Len(aLinhas)
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			If nI == 1
 				@ nLi,000 PSay PadR(STR0024,25) //"Observacao"
 			Endif
 			@ nLi,26 PSay aLinhas[nI]
 		Next nI
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtFatLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0025,Limite) //"Prf Título-P Tip Natureza   Vencto   V. Real         Valor   Acrésc  Decrésc Núm Banco       Historico                  %Per  Val Jur     IRRF      ISS     CSLL   COFINS      PIS Status          Resp.  Nome do Responsavel"
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtThinLine()
 		
 	Endif
@@ -429,7 +429,7 @@ While	(!Eof()) .AND.;
 	#ENDIF
 			
 			// Agora vamos imprimir todos os titulos
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			@ nLi,000		PSay (cACG)->ACG_PREFIX
 			@ nLi,PCol()+1	PSay (cACG)->ACG_TITULO + "-" + (cACG)->ACG_PARCEL
 			@ nLi,PCol()+1	PSay (cACG)->ACG_TIPO
@@ -482,10 +482,10 @@ While	(!Eof()) .AND.;
 	// rodape tem que ser depois do pulo
 	If cAtend <> (cACF)->ACF_Codigo
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtThinLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0026,45) //"TOTAIS DO ATENDIMENTO"
 		@ nLi,PCol()+1	PSay Transform(nTAtend01, '@E 9,999,999.99')
 		@ nLi,PCol()+1	PSay Transform(nTAtend02, '@E 9,999.99')
@@ -508,10 +508,10 @@ While	(!Eof()) .AND.;
 		nTAtend08 := 0
 		nTAtend09 := 0
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtThinLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay STR0027 //"TOTAIS POR STATUS"
 		@ nLi,045		PSay STR0028 + Transform(nTot01, '@E 9,999,999.99') //"PAGO: "
 		@ nLi,PCol()+10	PSay STR0029 + Transform(nTot02, '@E 9,999,999.99') //"NEGOCIADO: "
@@ -520,9 +520,9 @@ While	(!Eof()) .AND.;
 		nTot02 := 0
 		nTot03 := 0
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtThinLine()
-		TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		
 	Endif
 End
@@ -531,7 +531,7 @@ End
 //³Caso nada tenha sido impresso, entao imprime uma menssagem de aviso³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 If nLi == 0
-	TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000 PSay STR0031 //"Nao existem dados a serem impressos para este relatorio com os parametros informados"
 Endif
 
@@ -796,7 +796,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Tkr038PrtMemo(cDado)
+Static Function Tkr038PrtMemo(cDado)
 Local cLine := ""       //String contendo as linhas do campo memmo de observacao
 
 cLine := MSMM(cDado, 500)	

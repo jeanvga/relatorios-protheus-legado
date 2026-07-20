@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function LojR081()
+User Function LojR081()
 Local oDlgEtiq											// Objeto da janela para escolha do tipo de etiqueta
 Local aArqs	:= {}										// Array com os arquivos disponiveis para emissao de etiqueta
 Local nList := 1										// Escolha do tipo de arquivo, da listbox
@@ -48,7 +48,7 @@ DEFINE MSDIALOG oDlgEtiq FROM 39,85 TO 165,300 TITLE OemToAnsi(STR0001) PIXEL OF
 @ 003, 010 TO 45, 95 LABEL STR0006 OF oDlgEtiq PIXEL  														//"Arquivos"
 @ 013, 015 LISTBOX oList VAR nList ITEMS aArqs SIZE 75,30 OF oDlgEtiq PIXEL
 	
-DEFINE SBUTTON FROM 48,34 TYPE 1 ENABLE OF oDlgEtiq ACTION ( LjR081Perg( nList, @hWord ) )					// Botao de confirmacao
+DEFINE SBUTTON FROM 48,34 TYPE 1 ENABLE OF oDlgEtiq ACTION ( U_LjR081Perg( nList, @hWord ) )					// Botao de confirmacao
 DEFINE SBUTTON FROM 48,67 TYPE 2 ENABLE OF oDlgEtiq ACTION ( ( LOJR081Can( @hWord ), oDlgEtiq:End() ) )	// Botao para Cancelamento
 ACTIVATE MSDIALOG oDlgEtiq CENTERED
 
@@ -68,7 +68,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function LjR081Perg( nOpt, hWord )
+User Function LjR081Perg( nOpt, hWord )
 Local cFunction    	:= ""			    			//Funcao principal
 Local cPerg        	:= ""			  				//Perguntas relacionadas 
 Local cTitle       	:= ""							//Titulo
@@ -99,7 +99,7 @@ If lR1_1
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 	//³Alimentando as variaveis³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-	cFunction    := "LjR081Perg"
+	cFunction    := "U_LjR081Perg"
 	cTitle       := STR0007
 	cDescription := STR0002
 	bProcess     := { |ExpO1| LjR081Imp( nOpt, cString, @hWord, ExpO1 ) }
@@ -142,7 +142,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function LjR081Imp(nOpt, cString, hWord, ExpO1)
+Static Function LjR081Imp(nOpt, cString, hWord, ExpO1)
 Local cCampo 			:= ""										// Nome do campo para criar o DOCVARIABLE no documento word
 Local nColunas 			:= 5				 						// Numero de colunas da tabela
 Local nLabelWidth 		:= 5				 						// Comprimento da etiqueta (em centimetros)

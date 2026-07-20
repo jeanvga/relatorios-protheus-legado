@@ -17,7 +17,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function ATFR310(cApolIni,cApolFim,cSegIni,cSegFim)
+User Function ATFR310(cApolIni,cApolFim,cSegIni,cSegFim)
 Local oReport
 
 oReport:=ReportDef(cApolIni,cApolFim,cSegIni,cSegFim)

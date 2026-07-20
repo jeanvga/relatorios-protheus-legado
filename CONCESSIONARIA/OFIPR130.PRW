@@ -12,8 +12,8 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIPR130
-OFPR130R3() // Executa versão anterior do fonte
+User Function OFIPR130
+U_OFPR130R3() // Executa versão anterior do fonte
 Return
 
 /*
@@ -27,7 +27,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFPR130R3()
+User Function OFPR130R3()
 Private aReturn := { STR0001, 1, STR0002, 2, 2, 1, "", 1 } //"Zebrado"###"Administracao"{"Zebrado", 1,"Administracao", 2, 2, 1, "",1 } //"Zebrado"###"Administracao"
 Private cTitulo := STR0051 // Itens Bloqueados/Reservados/Requisitados
 Private cPerg   := "OPR1302"

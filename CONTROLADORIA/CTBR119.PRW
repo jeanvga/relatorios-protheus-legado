@@ -15,7 +15,7 @@ Diário do Plano Referencial
 @obs	 
 */
 //-------------------------------------------------------------------
-Function CTBR119()
+User Function CTBR119()
 
 Local oReport 
 Local lTReport	:= TRepInUse()
@@ -489,7 +489,7 @@ Else
 	cQuery	+= " AND CT2_TPSALD = '"+cTpSald+"' "+CRLF
 	cQuery	+= " AND CT2.D_E_L_E_T_ = ' ' "+CRLF
 	cQuery	+= " ) CT2DIA "+CRLF
-	cQuery	+= " WHERE ( CREFDEB <> '' OR CREFCRD <> '' )	
+	cQuery	+= " WHERE ( CREFDEB <> '' OR CREFCRD <> '' )
 	cQuery	+= " ORDER BY CT2_DATA, CT2_LOTE, CT2_SBLOTE, CT2_DOC, CT2_LINHA "
 	cQuery := ChangeQuery(cQuery)
 EndIf

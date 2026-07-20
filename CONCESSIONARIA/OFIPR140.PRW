@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIPR140
+User Function OFIPR140
    Private aVetCampos := {}
    Private aReturn    := {STR0002, 1, STR0003, 2, 2, 1, "", 1} // Zebrado / Administracao
    Private cPerg      := "OFP140"
@@ -25,7 +25,7 @@ Function OFIPR140
    // Mesmo passando a pergunte para o TReport
    // preciso carregar para as MV_PAR existirem
    PERGUNTE(cPerg, .F.)
-   OFPR140R3()
+   U_OFPR140R3()
 Return
 
 /*
@@ -39,7 +39,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFPR140R3()
+User Function OFPR140R3()
    Local oReport
 
    oReport := ReportDef() // Nesta função nós definimos a estrutura do relatório, por exemplo as seções, campos, totalizadores e etc.

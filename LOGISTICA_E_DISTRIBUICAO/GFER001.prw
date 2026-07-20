@@ -1,6 +1,6 @@
 #INCLUDE "PROTHEUS.CH"
 
-Function GFER001()
+User Function GFER001()
 	Local oReport := Nil // Objeto que contém o relatório
 	
 	Private cTabMov		:= ""
@@ -1381,7 +1381,7 @@ Static Function ReportPrint(oReport)
 	oSection1:Finish()
 Return
 
-Function RetSitGXE(cSit)
+Static Function RetSitGXE(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1404,7 +1404,7 @@ Function RetSitGXE(cSit)
 	EndCase
 Return cDescSit
 
-Function RetSitGXN(cSit)
+Static Function RetSitGXN(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1423,7 +1423,7 @@ Function RetSitGXN(cSit)
 	EndCase
 Return cDescSit
 
-Function RetPeri()
+Static Function RetPeri()
 	Local aPeriodo[3]
 
 	Local cMes := SubStr(MV_PAR02, 6, 2)
@@ -1437,7 +1437,7 @@ Function RetPeri()
 
 Return aPeriodo
 
-Function RetSitGW6(cSit)
+Static Function RetSitGW6(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1452,7 +1452,7 @@ Function RetSitGW6(cSit)
 	EndCase
 Return cDescSit
 
-Function RetFinGW6(cSit)
+Static Function RetFinGW6(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1469,7 +1469,7 @@ Function RetFinGW6(cSit)
 	EndCase
 Return cDescSit
 
-Function RetSitGW3(cSit)
+Static Function RetSitGW3(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1484,7 +1484,7 @@ Function RetSitGW3(cSit)
 	EndCase
 Return cDescSit
 
-Function RetTpGW3(cTp)
+Static Function RetTpGW3(cTp)
 	Local cDescTp := ""
 	
 	Do Case
@@ -1505,7 +1505,7 @@ Function RetTpGW3(cTp)
 	EndCase
 Return cDescTp
 
-Function RetFisGW3(cSit)
+Static Function RetFisGW3(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1524,7 +1524,7 @@ Function RetFisGW3(cSit)
 	EndCase
 Return cDescSit
 
-Function RetMotGXD(cSit)
+Static Function RetMotGXD(cSit)
 	Local cDescSit := ""
 	
 	Do Case
@@ -1535,14 +1535,14 @@ Function RetMotGXD(cSit)
 	EndCase
 Return cDescSit
 
-Function RetTpTrp(cAuton)
+Static Function RetTpTrp(cAuton)
 	Local cTpTrp := ""
 	
 	cTpTrp := IIF(cAuton == '1' ,'AUTÔNOMO','TRANSPORTADOR')
 
 Return cTpTrp
 
-Function RetTpTrb(cTp)
+Static Function RetTpTrb(cTp)
 	Local cDescTp := ""
 	
 		Do Case
@@ -1558,7 +1558,7 @@ Function RetTpTrb(cTp)
 
 Return cDescTp
 
-Function RetTpMod(cTp)
+Static Function RetTpMod(cTp)
 	Local cDescMod := ""
 	
 		Do Case
@@ -1580,7 +1580,7 @@ Function RetTpMod(cTp)
 
 Return cDescMod
 
-Function RetUso(cFilDc, cCdTpDc, cEmisDc, cSerDc, cNrDc)
+Static Function RetUso(cFilDc, cCdTpDc, cEmisDc, cSerDc, cNrDc)
 	
 	Local cDesc := ''
 	Local cUso  := ''
@@ -1598,7 +1598,7 @@ Function RetUso(cFilDc, cCdTpDc, cEmisDc, cSerDc, cNrDc)
 
 Return cDesc
 
-Function RetTpCtb(cCdTpDc)
+Static Function RetTpCtb(cCdTpDc)
 	
 	Local cDesc := ''
 	Local cTpDc := ''
@@ -1616,7 +1616,7 @@ Function RetTpCtb(cCdTpDc)
 
 Return cDesc
 
-Function RetTpGrp(cCod)
+Static Function RetTpGrp(cCod)
 	
 	Local cDesc := ''
 	Local cInt  := ''
@@ -1685,7 +1685,7 @@ Function RetTpGrp(cCod)
 	EndCase
 Return cDesc
 
-function GFER01VLD(nTipo)
+Static function GFER01VLD(nTipo)
 	Local lRet := .T.
 	Local cTmp
 	Local cMes := SubStr(MV_PAR02, 6, 2)
@@ -1732,7 +1732,7 @@ function GFER01VLD(nTipo)
 	EndCase
 Return lRet
 
-Function GFERInfCal(cGW3_FILIAL, cGW3_CDESP, cGW3_EMISDF, cGW3_SERDF, cGW3_NRDF, cGW3_DTEMIS, cGW1_NRDC)
+Static Function GFERInfCal(cGW3_FILIAL, cGW3_CDESP, cGW3_EMISDF, cGW3_SERDF, cGW3_NRDF, cGW3_DTEMIS, cGW1_NRDC)
 
 	Local cQuery := ""
 	Local cTabGWF := ""
@@ -1759,7 +1759,7 @@ Function GFERInfCal(cGW3_FILIAL, cGW3_CDESP, cGW3_EMISDF, cGW3_SERDF, cGW3_NRDF,
 	cQuery += "AND GW3.GW3_NRDF = '" + cGW3_NRDF + "' "
 	cQuery += "AND GW3.GW3_DTEMIS = '" + cGW3_DTEMIS + "' "
 	cQuery += "AND GWH.GWH_NRDC = '" + cGW1_NRDC + "' "
-	cQuery += "AND GWF.D_E_L_E_T_ = ''
+	cQuery += "AND GWF.D_E_L_E_T_ = '
 
 	cTabGWF := GetNextAlias()
 	cQuery  := ChangeQuery(cQuery)
@@ -1773,7 +1773,7 @@ Function GFERInfCal(cGW3_FILIAL, cGW3_CDESP, cGW3_EMISDF, cGW3_SERDF, cGW3_NRDF,
 	
 Return aRet
 
-Function GFERInfCid(cGW3_FILIAL, cGW3_CDESP, cGW3_EMISDF, cGW3_SERDF, cGW3_NRDF, cGW3_DTEMIS, cGW1_NRDC)
+Static Function GFERInfCid(cGW3_FILIAL, cGW3_CDESP, cGW3_EMISDF, cGW3_SERDF, cGW3_NRDF, cGW3_DTEMIS, cGW1_NRDC)
 	Local aRet[4]
 	Local cQuery  := ""
 	Local cTabGWF := GetNextAlias()

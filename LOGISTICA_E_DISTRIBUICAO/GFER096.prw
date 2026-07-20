@@ -9,7 +9,7 @@ Relatório de Contabilização de Fretes.
 @author Elynton Fellipe Bazzo
 @since 30/12/16
 --------------------------------------------------------------------------------------------------/*/
-Function GFER096()
+User Function GFER096()
 
 	Local oReport
 	
@@ -291,7 +291,7 @@ Static Function CarregaDado( oReport, cPeriodo, cFilialIni, cFilialFim )
 		cQuery := " SELECT SUM(GWM.GWM_VLFRET) AS VALOR, GWF.GWF_CRDICM, SUM(GWM.GWM_VLICMS) GWM_VLICMS, GWF.GWF_CRDPC, "
 		cQuery += " SUM(GWM.GWM_VLPIS) GWM_VLPIS, SUM(GWM.GWM_VLCOFI) GWM_VLCOFI "
 		cQuery += " FROM " + RetSQLName( "GWM" ) + " GWM "
-		cQuery += " INNER JOIN " + RetSQLName( "GWF" ) + " GWF ON GWF.GWF_FILIAL = GWM.GWM_FILIAL AND 
+		cQuery += " INNER JOIN " + RetSQLName( "GWF" ) + " GWF ON GWF.GWF_FILIAL = GWM.GWM_FILIAL AND
 		cQuery += " GWF.GWF_NRCALC = GWM.GWM_NRDOC AND GWM.GWM_TPDOC = '1' AND  GWF.D_E_L_E_T_ = ' ' "
 		cQuery += " WHERE EXISTS( SELECT GWA.GWA_NRDOC FROM " + RetSQLName( "GWA" ) + " GWA WHERE GWA.GWA_FILIAL = GWM.GWM_FILIAL AND "
 		cQuery += " GWA.GWA_NRDOC = GWM.GWM_NRDOC AND GWA.GWA_CODLOT != ' ' AND GWA.GWA_TPDOC = '1' AND GWA.GWA_DTMOV LIKE '"+ cAnoMes +"%'  AND  "
@@ -331,7 +331,7 @@ Static Function CarregaDado( oReport, cPeriodo, cFilialIni, cFilialFim )
 		cQuery := " SELECT SUM(GWM.GWM_VLFRET) AS VALOR, GWF.GWF_CRDICM, SUM(GWM.GWM_VLICMS) GWM_VLICMS, GWF.GWF_CRDPC, "
 		cQuery += " SUM(GWM.GWM_VLPIS) GWM_VLPIS, SUM(GWM.GWM_VLCOFI) GWM_VLCOFI "
 		cQuery += " FROM " + RetSQLName( "GWM" ) + " GWM "
-		cQuery += " INNER JOIN " + RetSQLName( "GWF" ) + " GWF ON GWF.GWF_FILIAL = GWM.GWM_FILIAL AND 
+		cQuery += " INNER JOIN " + RetSQLName( "GWF" ) + " GWF ON GWF.GWF_FILIAL = GWM.GWM_FILIAL AND
 		cQuery += " GWF.GWF_NRCALC = GWM.GWM_NRDOC AND GWM.GWM_TPDOC = '1' AND  GWF.D_E_L_E_T_ = ' ' "
 		cQuery += " WHERE EXISTS( SELECT GWA.GWA_NRDOC FROM " + RetSQLName( "GWA" ) + " GWA WHERE GWA.GWA_FILIAL = GWM.GWM_FILIAL AND "
 		cQuery += " GWA.GWA_NRDOC = GWM.GWM_NRDOC AND GWA.GWA_CODLOT != ' ' AND GWA.GWA_TPDOC = '1' AND GWA.GWA_DTMOV LIKE '"+ cAnoMes +"%'  AND  "

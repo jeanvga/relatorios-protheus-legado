@@ -1,7 +1,7 @@
 #include "protheus.ch"
 #include "report.ch"
 
-Function matr324()
+User Function matr324()
 Local oReport
 Local oDH0
 

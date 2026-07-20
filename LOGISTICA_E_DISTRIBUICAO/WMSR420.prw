@@ -10,7 +10,7 @@ Relatório Sintético e Analítico das Embalagens
 @since   29/06/06
 /*/
 //-----------------------------------------------------------
-Function WMSR420()
+User Function WMSR420()
 Local oReport
 	If !Pergunte('WMR420',.T.)
 		Return

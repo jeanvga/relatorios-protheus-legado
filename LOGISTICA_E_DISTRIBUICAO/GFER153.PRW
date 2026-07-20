@@ -12,7 +12,7 @@
 Relatório de Ocupação de Veículos por Tipo de Veículo,
 Mostra o aproveitamento da capacidade dos veículos por por Tipo de Veículo pela carga embarcada
 -------------------------------------------------------------*/
-Function GFER153()
+User Function GFER153()
 	Local oReport
 	Local aArea := GetArea()
 

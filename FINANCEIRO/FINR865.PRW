@@ -37,7 +37,7 @@ Static nVMinIr		:= SuperGetMv("MV_VLRETIR", .F., 0)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function FINR865()
+User Function FINR865()
 
 Local oReport                              
 Local aArea	:= GetArea()

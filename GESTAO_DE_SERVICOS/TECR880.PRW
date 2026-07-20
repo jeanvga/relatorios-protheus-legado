@@ -13,7 +13,7 @@ Relatorio de Efetivos - GESP
 @return Nil,Não Retorna Nada
 /*/ 
 //----------------------------------------------------------------------------------------------------------------------
-Function TECR880()
+User Function TECR880()
 Local cPerg  	:= "TECR880"
 Local cAlias 	:= ""
 Local oSA1		:= Nil                			//Objeto para armazenar a secao pai
@@ -186,7 +186,7 @@ Função responsavél pela filtro dos atendentes
 @return lRet, retorna .T. se o atendente não estiver igual ao anterior
 /*/ 
 //----------------------------------------------------------------------------------------------------------------------
-Function At880Func(cAlias)
+Static Function At880Func(cAlias)
 
 Default cAlias := ""
 

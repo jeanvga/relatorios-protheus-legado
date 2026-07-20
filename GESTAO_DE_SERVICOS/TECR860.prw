@@ -15,7 +15,7 @@ Relatorio de Demitidos - GESP
 @history 05/11/2020: Mário A. Cavenaghi - EthosX: Implementada a funcionalidade "Excel Formato Tabela"
 /*/
 //----------------------------------------------------------------------------------------------------------------------
-Function TECR860()
+User Function TECR860()
 Local cPerg := "TECR860"
 Local oReport
 Local oSection1
@@ -281,7 +281,7 @@ Retorna a função do atendente
 @return cFuncao,Descrição da função do atendente
 /*/
 //----------------------------------------------------------------------------------------------------------------------
-Function GetFuncao()
+Static Function GetFuncao()
 Local cFuncao := ""
 
 cFuncao := Posicione("SRJ",1,xFilial("SRJ") + (cAliasSRA)->RA_CODFUNC, "RJ_DESC")

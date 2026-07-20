@@ -3,7 +3,7 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //--------------------------RELEASE 4-------------------------------------------//
-Function PMSR090()
+User Function PMSR090()
 Local aArea		:= GetArea()
 
 Private nQtdIns := 0
@@ -181,7 +181,7 @@ TRCell():New(oEquipe,	"UMaxEquip"		,"",STR0016/*Titulo*/,/*Picture*/,10/*Tamanho
 
 oTarefa3:= TRSection():New(oEquipe, STR0030, {"AF9", "AF8", "AFA", "AE8", "AED", "SB1"},/*aOrdem*/,.F.,.F.) //"Tarefa + Aloca玢o de Equipe"
 TRCell():New(oTarefa3,	"AFA_PROJET"	,"AFA",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,{|| AFA->AFA_PROJET })
-TRCell():New(oTarefa3,	"AF8_DESCRI"	,"AF8",/*Titulo*/,/*Picture*/,20/*Tamanho*/,/*lPixel*/,{|| GetProjDesc(AFA->AFA_PROJET) })
+TRCell():New(oTarefa3,	"AF8_DESCRI"	,"AF8",/*Titulo*/,/*Picture*/,20/*Tamanho*/,/*lPixel*/,{|| U_GetProjDesc(AFA->AFA_PROJET) })
 TRCell():New(oTarefa3,	"AF9_TAREFA"	,"AF9",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,{|| AF9->AF9_TAREFA })
 TRCell():New(oTarefa3,	"AF9_DESCRI"	,"AF9",/*Titulo*/,/*Picture*/,20/*Tamanho*/,/*lPixel*/,{|| AF9->AF9_DESCRI })
 TRCell():New(oTarefa3,	"AFA_RECURS"	,"AFA",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,{|| AFA->AFA_RECURS })
@@ -1295,7 +1295,7 @@ Return
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function GetProjDesc(cCode)
+User Function GetProjDesc(cCode)
 Local aAreaAF8 := GetArea("AF8")
 Local cBuffer  := ""
 

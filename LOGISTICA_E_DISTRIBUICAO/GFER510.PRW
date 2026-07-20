@@ -13,7 +13,7 @@ Relátorio Tabela de Frete
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER510()
+User Function GFER510()
 Local oReport
 Local aArea := GetArea()     
 Private cPont

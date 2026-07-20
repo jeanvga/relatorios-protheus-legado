@@ -40,7 +40,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR500()
+User Function VEICR500()
 Private cPerg := "VCR500"
 Private cPRW  := "VEICR500"
 DbSelectArea("SX1")
@@ -56,7 +56,7 @@ If DbSeek(cPerg+(Space(Len(SX1->X1_GRUPO)-Len(cPerg)))+"12")
 	MsUnlock()
 EndIf               
 If Pergunte(cPerg,.t.)
-	Processa({|| FS_VEICR500()})
+	Processa({|| U_FS_VEICR500()})
 EndIf
 Return
 
@@ -71,7 +71,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_VEICR500(cPerg)
+User Function FS_VEICR500(cPerg)
 
 Local aOrd           := {}
 Local cDesc1         := STR0088
@@ -1311,7 +1311,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR500TP()
+User Function VEICR0TP()
 Local lRet := .f.
 If !Empty(MV_PAR01)
 	DbSelectArea("VC5")

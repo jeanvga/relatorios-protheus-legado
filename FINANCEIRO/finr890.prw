@@ -26,7 +26,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FINR890()
+User Function FINR890()
    Local cInd
    Local aOrd         := {}
    Local cDesc1       := OemToAnsi(STR0001) //"Este programa tiene como objetivo imprimir informe "

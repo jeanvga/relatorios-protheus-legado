@@ -10,7 +10,7 @@ GFER081()
 @since 21/12/11
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER082()
+User Function GFER082()
 	Local oReport                   //objeto que contem o relatorio
 	Local aArea := GetArea()
 

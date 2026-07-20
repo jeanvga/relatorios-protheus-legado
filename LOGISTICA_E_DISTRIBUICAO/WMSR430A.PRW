@@ -14,7 +14,7 @@ Impressao de Etiquetas de Volume
 @since   05/17/11
 /*/
 //-----------------------------------------------------------
-Function WMSR430A()          
+User Function WMSR430A()          
 Local cVolume := ''  
 Local nQtdEti := 000
 Local nX		  := 0

@@ -28,7 +28,7 @@ _F_U_N_C_ÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜ
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PCOR020(aPerg)
+User Function PCOR020(aPerg)
 Local aArea		:= GetArea()
 Local lOk		:= .F.
 Local nRecAK1
@@ -136,7 +136,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR020Imp(lEnd,oPrint)
+Static Function PCOR020Imp(lEnd,oPrint)
 Local cAlias           := Alias()
 Local aEstrutAK3       := {}, cArqConta
 Local aEstrutTOT       := {}, cArqTotal
@@ -240,7 +240,7 @@ dbSetOrder(3)
 If MsSeek(xFilial()+cOrcame+cRevisa+"001")
 	While !Eof() .And. 	AK3_FILIAL+AK3_ORCAME+AK3_VERSAO+AK3_NIVEL==;
 						xFilial("AK3")+cOrcame+cRevisa+"001"
-		PCOR020It(AK3_ORCAME,AK3_VERSAO,AK3_CO)
+		U_PCOR020It(AK3_ORCAME,AK3_VERSAO,AK3_CO)
 		dbSelectArea("AK3")
 		dbSkip()
 	End
@@ -313,7 +313,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR020It(cOrcame,cVersao,cCO)
+User Function PCOR020It(cOrcame,cVersao,cCO)
 Local aArea		:= GetArea()
 Local aAreaAK3	:= AK3->(GetArea())
                   
@@ -335,7 +335,7 @@ dbSetOrder(2)
 
 If MsSeek(xFilial()+cOrcame+cVersao+cCO)
    	While !Eof() .And. AK3->AK3_FILIAL+AK3->AK3_ORCAME+AK3->AK3_VERSAO+AK3->AK3_PAI==xFilial("AK3")+cOrcame+cVersao+cCO
-		PCOR020It(AK3_ORCAME,AK3_VERSAO,AK3_CO)
+		U_PCOR020It(AK3_ORCAME,AK3_VERSAO,AK3_CO)
 		dbSelectArea("AK3")
 		dbSkip()
 	End

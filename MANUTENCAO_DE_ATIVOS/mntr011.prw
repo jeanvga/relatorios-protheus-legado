@@ -17,7 +17,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR011()
+User Function MNTR011()
 
 	Local aNGBEGINPRM := NGBEGINPRM( _nVersao )
 
@@ -402,7 +402,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR11XB()
+User Function MNTR11XB()
 
 	Local i,j
 	Local nInd := 0
@@ -567,7 +567,7 @@ Função para validação do parâmetro 'Tipo de Acompanhamento.
 @return lReturn
 /*/
 //---------------------------------------------------------------------
-Function MNTR011VTA()
+Static Function MNTR011VTA()
 	Local lReturn := .T.
 
 	If !(MV_PAR03 $ "TCAPFSZ")

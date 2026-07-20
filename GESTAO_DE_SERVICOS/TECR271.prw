@@ -17,7 +17,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */    
 
-Function TECR271(oView)
+User Function TECR271(oView)
 
 Local aArea		:= GetArea()
 Local oReport 

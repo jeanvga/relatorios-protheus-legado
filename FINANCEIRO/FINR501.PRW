@@ -15,7 +15,7 @@ Relatório de Liquidações Financeiras (Contas a Receber)
 @since 04/02/2010
 /*/
 //-------------------------------------------------------------------
-Function FinR501()
+User Function FinR501()
 Local oReport
 Private cPerg := "FIN501"
 

@@ -116,7 +116,7 @@ Static lFWCodFil := FindFunction("FWCodFil")
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR402(	cContaIni, cContaFim, dDataIni, dDataFim, cMoeda, cSaldos,;
+User Function CTBR402(	cContaIni, cContaFim, dDataIni, dDataFim, cMoeda, cSaldos,;
 					cBook, lCusto, cCustoIni, cCustoFim, lItem, cItemIni, cItemFim,;
 					lNit, cNitIni, cNitFim,lSaltLin,cMoedaDesc,aSelFil )
 
@@ -1313,7 +1313,7 @@ DEFAULT cUFilter	:= ""
 DEFAULT lSldAnt		:= .F.
 DEFAULT aSelFil		:= {}
 
-	If  cTipo == "1" .And. FunName() == 'CTBR402' .And. TCGetDb() $ "MSSQL7/MSSQL"
+	If  cTipo == "1" .And. FunName() == 'U_CTBR402' .And. TCGetDb() $ "MSSQL7/MSSQL"
 		DEFAULT cUFilter	:= ".T."
 	Else
 		DEFAULT cUFilter	:= ""
@@ -1382,7 +1382,7 @@ DEFAULT aSelFil		:= {}
 	EndIf
 
 
-	If  cTipo == "1" .And. FunName() == 'CTBR402' .And. TCGetDb() $ "MSSQL7/MSSQL"
+	If  cTipo == "1" .And. FunName() == 'U_CTBR402' .And. TCGetDb() $ "MSSQL7/MSSQL"
 		CtbQryRNIT(oMeter,oText,oDlg,lEnd,cContaIni,cContaFim,cCustoIni,cCustoFim,;
 				cItemIni,cItemFim,cNitIni,cNitFim,cMoeda,dDataIni,dDataFim,;
 				aSetOfBook,lNoMov,cSaldo,lJunta,cTipo,c2Moeda,cUFilter,lSldAnt,aSelFil)

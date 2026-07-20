@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR434()
+User Function ATFR434()
 Local oReport
 Local lTReport	:= FindFunction("TRepInUse") .And. TRepInUse()
 Local lDefTop 	:= IIF( FindFunction("IfDefTopCTB"), IfDefTopCTB(), .F.) // verificar se pode executar query (TOPCONN)
@@ -230,7 +230,7 @@ cTpSLD		:= MV_PAR08
 lFilCtb		:= MV_PAR12 <> 1
 
 If lRevAtv
-	cCondRev := " ((FNB_STATUS = '1') OR (FNB_STATUS = 'A') OR  (FNB_STATUS = '2' AND FNB_DTENCR > '"+DTOS(MV_PAR05)+"')) 
+	cCondRev := " ((FNB_STATUS = '1') OR (FNB_STATUS = 'A') OR  (FNB_STATUS = '2' AND FNB_DTENCR > '"+DTOS(MV_PAR05)+"'))
 Else 
 	cCondRev := " FNB_REVIS = '"+cRevis+"' "
 EndIf

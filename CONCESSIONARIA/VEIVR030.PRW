@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEIVR030
+User Function VEIVR030
 
 Local   aIndVVF    := {}
 Private bFiltraBrw := {|| Nil}
@@ -69,7 +69,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION VR030COP()
+USER FUNCTION VR030COP()
 ////////////////////
 Local bCampo4           := { |nCPO| Field(nCPO) }
 Local nCntFor,_ni  		:= 0
@@ -193,5 +193,5 @@ Return
 */
 Static Function MenuDef()
 Local aRotina := {{OemToAnsi(STR0001),  "AxPesqui",0,1},; //Pesquisar
-{OemToAnsi(STR0002), "VR030COP",0,2}}   //Emitir Copia
+{OemToAnsi(STR0002), "U_VR030COP",0,2}}   //Emitir Copia
 Return aRotina

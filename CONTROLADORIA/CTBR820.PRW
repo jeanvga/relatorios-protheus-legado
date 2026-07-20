@@ -61,7 +61,7 @@ Static __Release  :=  Iif(GetRPORelease() >= "12.1.2210", .T., .F.)   //.and. CT
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR820()
+User Function CTBR820()
 
 	Private cTitulo		:= STR0001		//"Balance Patrimonial"
 	Private cNomeProg	:= "CTBR820"	//Nombre del programa
@@ -70,7 +70,7 @@ Function CTBR820()
 
 	Private oReport		:= Nil
 
-	CTBR820R4()
+	U_CTBR820R4()
 
 Return
 
@@ -89,7 +89,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR820R4()
+User Function CTBR820R4()
 
 	Local oReport := Nil
 

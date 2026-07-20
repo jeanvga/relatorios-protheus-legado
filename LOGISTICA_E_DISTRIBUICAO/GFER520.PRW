@@ -11,7 +11,7 @@ Relátorio de Indicadores por Operação
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER520()
+User Function GFER520()
 	Local oReport
 	Local aArea := GetArea()
 	Private cTabTotMD
@@ -351,7 +351,7 @@ Static Function CriaTabTemp()
 	
 Return {aStruOpTot}
 
-Function GFER520QRE()
+Static Function GFER520QRE()
 	
 	dbSelectArea("GX4")
 	GX4->(dbSetOrder(1))

@@ -14,7 +14,7 @@ Relatório de absenteísmo.
 @since 21/08/2023
 @see https://tdn.totvs.com/pages/viewpage.action?pageId=781854828
 /*/
-Function PONR210()
+User Function PONR210()
 	
 	Local oReport
 	

@@ -14,7 +14,7 @@ Mapa de Consumo Diario de Combustivel
 @return Nil
 /*/
 //---------------------------------------------------------------------
-Function MNTR040()
+User Function MNTR040()
 
 	Local cString    := "TQN"
 	Local cDesc1     := STR0001 //"Relatorio de apresentacao do Mapa de Consumo Diario de Combustivel."
@@ -448,7 +448,7 @@ Valida os parametros de/ate Data de Abastecimento
 @return Boolean
 /*/
 //---------------------------------------------------------------------
-Function MNTR040DT()
+User Function MNTR040DT()
 
 	If MV_PAR02 < MV_PAR01
 		MsgStop(STR0050) //"Data final não pode ser inferior à data inicial!"
@@ -474,7 +474,7 @@ cCodBem - Codigo do Veiculo/Bem do abastecimento
 @return nKmRod - Quantidade de KM Rodado entre os 2 abastecimentos
 /*/
 //---------------------------------------------------------------------
-Function M040KMANT(dData,cHora,cFilBem,cCodBem)
+Static Function M040KMANT(dData,cHora,cFilBem,cCodBem)
 
 	Local nKmRod := 0
 
@@ -510,7 +510,7 @@ cCodBem - Codigo do Veiculo/Bem do abastecimento
 @return nSomaLt - Quantidade de Litros Acumulados na vida do Bem
 /*/
 //---------------------------------------------------------------------
-Function M040LTACU(dData,cHora,cFilBem,cCodBem)
+Static Function M040LTACU(dData,cHora,cFilBem,cCodBem)
 
 	Local aArea   := GetArea()
 	Local nSomaLt := 0

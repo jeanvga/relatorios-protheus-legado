@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR400
+User Function OFIOR400
 //Local oReport
 Local aArea := GetArea()
 Private cImp := ""
@@ -64,7 +64,7 @@ EndIf
 
 PERGUNTE("OFR400",.f.)
 SetDefault(aReturn,cAlias)
-RptStatus( { |lEnd| ImpOR400(@lEnd,cNomeRel,cAlias) } , cTitulo )
+RptStatus( { |lEnd| U_ImpOR400(@lEnd,cNomeRel,cAlias) } , cTitulo )
 If aReturn[5] == 1
 	OurSpool( cNomeRel )
 EndIf
@@ -82,13 +82,13 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ImpOR400(lEnd,__wNRel,cAlias)
+User Function ImpOR400(lEnd,__wNRel,cAlias)
 Local nLin := 1
 Local nFor := 1
 LocaL cTitulo , cabec1 , cabec2 , nomeprog , tamanho , nCaracter
 Local cArqIndex1 , cArqIndex2 , cArqIndex3 , cArqIndex4 , cArqIndex5 , aVetCampos := {}
 Local aTotal := {}
-Local lOFIOR400  := ( FunName() == "OFIOR400" ) // Função ImpOR400 pode ser chamado de outra rotina para gravar somente TXT - Alteração Escandinavia (SCANIA)
+Local lOFIOR400  := ( FunName() == "U_OFIOR400" ) // Função ImpOR400 pode ser chamado de outra rotina para gravar somente TXT - Alteração Escandinavia (SCANIA)
 Private cbTxt    := Space(10)
 Private cbCont   := 0
 Private cString  := "VC1"
@@ -1045,7 +1045,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_VALR400(cPar01,cPar02)
+User Function FS_VALR400(cPar01,cPar02)
 Local lRet := .t.
 If cPar01 > cPar02
 	Help(" ",1,"DATA2MOATU")
@@ -1077,7 +1077,7 @@ aRegs:={}
 // Grupo/Ordem/Pergunta/Variavel/Tipo/Tamanho/Decimal/Presel/GSC/Valid/Var01/Def01/Cnt01/Var02/Def02/Cnt02/Var03/Def03/Cnt03/Var04/Def04/Cnt04/Var05/Def05/Cnt05/f3
 
 Aadd(aRegs,{cPerg,'01',STR0020,STR0020,STR0020,'mv_ch1','D',8,0,0,'G','','mv_par01',"","","","","","","","","","","","","","","","","","","","","","","","","",'S',"","","",""})
-Aadd(aRegs,{cPerg,'02',STR0021,STR0021,STR0021,'mv_ch2','D',8,0,0,'G','FS_VALR400(MV_PAR01,MV_PAR02)','mv_par02',"","","","","","","","","","","","","","","","","","","","","","","","","",'S',"","","",""})
+Aadd(aRegs,{cPerg,'02',STR0021,STR0021,STR0021,'mv_ch2','D',8,0,0,'G','U_FS_VALR400(MV_PAR01,MV_PAR02)','mv_par02',"","","","","","","","","","","","","","","","","","","","","","","","","",'S',"","","",""})
 Aadd(aRegs,{cPerg,'03',STR0022,STR0022,STR0022,'mv_ch3','C',9,0,0,'G','Vazio().or.FG_SEEK("CTT","mv_par03",1,.F.)','mv_par03',"","","","","","","","","","","","","","","","","","","","","","","","",'CTT','S',"","","",""})
 Aadd(aRegs,{cPerg,'04',STR0023,STR0023,STR0023,'mv_ch4','C',9,0,0,'G','Vazio().or.FG_SEEK("CTT","mv_par04",1,.F.)','mv_par04',"","","","","","","","","","","","","","","","","","","","","","","","",'CTT','S',"","","",""})
 Aadd(aRegs,{cPerg,'05',STR0024,STR0024,STR0024,'mv_ch5','C',6,0,0,'G','Vazio().or.FG_SEEK("SRJ","MV_PAR05",1,.F.)','mv_par05',"","","","","","","","","","","","","","","","","","","","","","","","",'SRJ','S',"","","",""})

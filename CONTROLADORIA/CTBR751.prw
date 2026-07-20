@@ -8,7 +8,7 @@ Relatório cadastros de apuração contábil.
 @since 12/02/2015
 @version 1.0
 /*/
-Function CTBR751()
+User Function CTBR751()
 	//MV_PAR01 - Apuração de?
 	//MV_PAR02 - Apuração até?
 	//MV_PAR03 - Tipo de Saldo.

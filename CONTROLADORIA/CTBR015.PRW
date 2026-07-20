@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR015()
+User Function CTBR015()
 Local oCBoxEnt
 Local cEntidade	:= Space(25)
 Local nX		:= 0
@@ -71,13 +71,13 @@ If CTR15CBox( cEntidade )
 		
 		Do Case
 			Case aTab[ Ascan( aTab, Left( cEntidade, 3 ) ) ] == 'CT1' // Entidade Plano de Contas
-				Ctbr010(lTReport)
+				U_Ctbr010(lTReport)
 			Case aTab[ Ascan( aTab, Left( cEntidade, 3 ) ) ] == 'CTT' // Entidade Centro de Custo
-				CTBR020(lTReport)
+				U_CTBR020(lTReport)
 			Case aTab[ Ascan( aTab, Left( cEntidade, 3 ) ) ] == 'CTD' // Entidade Item contabil
-				Ctbr030(lTReport)
+				U_Ctbr030(lTReport)
 			Case aTab[ Ascan( aTab, Left( cEntidade, 3 ) ) ] == 'CTH' // Entidade Classe de Valor
-				Ctbr090()
+				U_Ctbr090()
 		EndCase
 	EndIf
 EndIf

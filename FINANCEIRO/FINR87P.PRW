@@ -24,7 +24,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Finr87P(cCert,cSerieC,lDireto)
+User Function Finr87P(cCert,cSerieC,lDireto)
 
 Local cPerg := "FIN87P"
 Default lDireto := .F.

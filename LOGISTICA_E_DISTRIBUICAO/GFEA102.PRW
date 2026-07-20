@@ -11,7 +11,7 @@ Contrato com Autônomo
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFEA102()
+User Function GFEA102()
 	Local wnrel
 	Local cString  := "GW2"
 	Local titulo   := "IMPRESSÃO DE CONTRATOS / RPA"
@@ -89,7 +89,7 @@ Função que busca os registros para serem mostrados no Contrato
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFEA102RE(lEnd,WnRel,cString,Tamanho,NomeProg)
+Static Function GFEA102RE(lEnd,WnRel,cString,Tamanho,NomeProg)
 LOCAL cabec1,cabec2
 Local nCntImpr 
 Local nTipo   

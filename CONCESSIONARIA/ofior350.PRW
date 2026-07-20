@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR350()
+User Function OFIOR350()
 
 Local aOrd           := {}
 Local cDesc1         := STR0004 // //"Este programa tem como objetivo imprimir a tabela"
@@ -80,7 +80,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIR350IMP(lEnd,wnrel,cString)
+Static Function OFIR350IMP(lEnd,wnrel,cString)
 Local cChave   := ""
 Local nTotRevF := 0 // Total Revisao Fabrica
 Local nTotPlaF := 0 // Total Plano Fabrica

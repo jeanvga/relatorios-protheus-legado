@@ -12,7 +12,7 @@ Emissão do relatório de conferencia
 /*/
 
 //-------------------------------------------------------------------
-Function FINR915()
+User Function FINR915()
 
 Local oReport		:= Nil
 Local lTReport	:= TRepInUse()

@@ -25,7 +25,7 @@ Return "007577_1"
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR270
+User Function OFIOR270
 
 Local cDesc1	  := STR0001 //"Analise do Produtivo"
 Local cDesc2 	  := ""
@@ -80,7 +80,7 @@ PERGUNTE("OFR270",.f.)
 
 SetDefault(aReturn,cAlias)
 
-RptStatus( { |lEnd| ImpOR270(@lEnd,cNomeRel,cAlias) } , cTitulo )
+RptStatus( { |lEnd| U_ImpOR270(@lEnd,cNomeRel,cAlias) } , cTitulo )
 
 if mv_par12 <> 3 // Gerar em Excel
 	If aReturn[5] == 1
@@ -105,7 +105,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ImpOR270(lEnd,wNRel,cAlias)
+User Function ImpOR270(lEnd,wNRel,cAlias)
 
 Local nLin := 1, nPos := 0 , nTotTra := 0 , nTotpad := 0 , nTotVen := 0 , nPosC := 0, nPosL := 0, nPosN := 0
 Local cStatus   := ""
@@ -154,7 +154,7 @@ Set Printer On
 Set Device  to Printer
 
 && Inicio do levantamento e impressao
-If FunName() == "OFIOR270"
+If FunName() == "U_OFIOR270"
 	SetRegua( VAI->(RecCount()) * (MV_PAR03 - MV_PAR02) )
 Endif
 
@@ -545,7 +545,7 @@ For nCont := 1 to Len(aSM0)
 			(cAliasVO4)->(DbCloseArea())
 			DbSelectarea("VO4")
 		
-			If FunName() == "OFIOR270"
+			If FunName() == "U_OFIOR270"
 				IncRegua()
 			Endif
 		
@@ -621,7 +621,7 @@ For nCont := 1 to Len(aSM0)
 				nLin := FS_IMPVET( aDadosMec , nLin, aNumSer, nTotPad, nTotTra , aTotal )
 		EndIf
 	
-		If FunName() == "OFIOR270"
+		If FunName() == "U_OFIOR270"
 			IncRegua()
 		Endif
 	
@@ -641,7 +641,7 @@ If nLin > 55
 EndIf
 
 if mv_par12 == 1 // Analise do Mec.
-	If FunName() == "OFIOR270"
+	If FunName() == "U_OFIOR270"
 
 		nTotGLeg12 := ( aTotal[1,8] /  aTotal[1,5] )*100 
 		nTotGLeg13 := ( aTotal[1,8] / (aTotal[1,5] +   aTotal[1,6] ) ) * 100
@@ -713,7 +713,7 @@ If MV_PAR05 == 1
 	if nLin > 20
 		nLin := 1
 	Else
-		If FunName() == "OFIOR270"
+		If FunName() == "U_OFIOR270"
 			nLin ++
 			nLin ++
 			nLin ++
@@ -726,7 +726,7 @@ If MV_PAR05 == 1
 		Endif
 	EndIf
 	
-	If FunName() == "OFIOR270"
+	If FunName() == "U_OFIOR270"
 		@ nLin++ , 00 psay ""
 		@ nLin++ , 00 psay STR0005 //"Legenda -"
 		@ nLin++ , 00 psay ""
@@ -825,7 +825,7 @@ nCaracter:=15
 
 If nLin == 1
 	
-	If FunName() == "OFIOR270"
+	If FunName() == "U_OFIOR270"
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 		@ nLin++,00 psay Repl("*",220)
 	Else
@@ -846,7 +846,7 @@ if mv_par12 == 1 // Analise do Mec.
 		
 		If nLin == 1
 			
-			If FunName() == "OFIOR270"
+			If FunName() == "U_OFIOR270"
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				@ nLin++,00 psay Repl("*",220)
 			Else
@@ -914,7 +914,7 @@ if mv_par12 == 1 // Analise do Mec.
 
 			If MV_PAR01 > 1 .Or. nLin <= 7
 				
-				If FunName() == "OFIOR270"
+				If FunName() == "U_OFIOR270"
 					nLin++
 					nLin++
 					@ nLin++,00 psay Space(36)+STR0041
@@ -942,7 +942,7 @@ if mv_par12 == 1 // Analise do Mec.
 			EndIf
 			
 			If MV_PAR01 > 2
-				If FunName() == "OFIOR270"
+				If FunName() == "U_OFIOR270"
 					nLin++
 					@ nLin++ , 00 psay STR0030 //" Nro OS  S T Inicio Servico Term.  Servico Tipo de Registro--- Servico Executado----------------------- Padrao Aplic. Cobrad Vendid Ausenc"
 				Else
@@ -952,7 +952,7 @@ if mv_par12 == 1 // Analise do Mec.
 			EndIf
 		Else
 			If MV_PAR01 > 2
-				If FunName() == "OFIOR270"
+				If FunName() == "U_OFIOR270"
 					@ nLin++ , 00 psay ;
 						aImpVet[ni,3] + Space(1) + ;
 						aImpVet[ni,4] + Space(1) + ;
@@ -1089,7 +1089,7 @@ If MV_PAR06 == 1 .And. MV_PAR01 # 1 .And. MV_PAR12 == 1 // Analise do Mec.
 		
 		For ni := 1 to Len( aImpSer )
 			If ni == 1
-				If FunName() == "OFIOR270"
+				If FunName() == "U_OFIOR270"
 					@ nLin++ , 00 psay STR0033 //"TOTAL POR TIPO DE SERVICO"
 					nLin++
 					@ nLin++ , 00 psay STR0034 //"TP.  Descricao             Padrao  Trabalh"
@@ -1099,13 +1099,13 @@ If MV_PAR06 == 1 .And. MV_PAR01 # 1 .And. MV_PAR12 == 1 // Analise do Mec.
 					fwrite(outputfile,STR0034+CHR(13)+CHR(10)) //"TP.  Descricao             Padrao  Trabalh"
 				Endif
 			EndIf
-			If FunName() == "OFIOR270"
+			If FunName() == "U_OFIOR270"
 				@ nLin++ , 00 psay aImpSer[ni,01] +Space(2)+ aImpSer[ni,02] +Space(1)+ RetHora(aImpSer[ni,03],"@R 9999:99") +Space(2)+RetHora(aImpSer[ni,04],"@R 9999:99")
 			Else
 				fwrite(outputfile,aImpSer[ni,01] +Space(2)+ aImpSer[ni,02] +Space(1)+ RetHora(aImpSer[ni,03],"@R 9999:99") +Space(2)+RetHora(aImpSer[ni,04],"@R 9999:99")+CHR(13)+CHR(10))
 			Endif
 			If ni == Len ( aImpSer )
-				If FunName() == "OFIOR270"
+				If FunName() == "U_OFIOR270"
 					@ nLin++ , 00 psay STR0035 + RetHora(nTotPad,"@R 9999:99")+ Space(2) + RetHora(nTotTra,"@R 9999:99") //"T O T A L................ "
 				Else
 					fwrite(outputfile,STR0035 + RetHora(nTotPad,"@R 9999:99")+ Space(2) + RetHora(nTotTra,"@R 9999:99")+CHR(13)+CHR(10)) //"T O T A L................ "
@@ -1343,7 +1343,7 @@ Do Case
 		Endif
 		cQuery += "VO4.VO4_DATFEC = '        ' AND "
 		cQuery += "VO4.VO4_DATCAN = '        ' AND "
-		cQuery += "VO4.D_E_L_E_T_=' '
+		cQuery += "VO4.D_E_L_E_T_=' 
 		dbUseArea(.T.,"TOPCONN",TcGenQry(,,cQuery),cAliasVO4a,.T.,.T.)
 		
 		Do While !( cAliasVO4a )->( Eof() )
@@ -1389,7 +1389,7 @@ Return nRet
 ###############################################################################
 ===============================================================================
 */
-Function OF270XLS()
+Static Function OF270XLS()
 Local nCntFor
 Local oExcel := FWMSEXCEL():New()
 Local nCalcTot12 :=  ( nTmpPad /  nTmpTra )*100                            // 12 - % Eficiencia sobre Tempo Padrao ( Tempo Padrao / Tempo Aplicado ) * 100"

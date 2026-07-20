@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TMKR040()
+User Function TMKR040()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -264,11 +264,11 @@ EndIf
 For nI := 1 To Len(aResult)                         
 	
 	If cGrupo <> aResult [nI] [3]
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		
 		If nI > 1 // verifico se não é o primeiro registro
 		   // os totais serao impressos 
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			@ nLi, 000 PSay STR0011
 			@ nLi, 040 PSay nQtdIni    Picture '@E 999999'				// Qtd Saldo Inicial
 			@ nLi, 048 PSay nVlrIni    Picture '@E 999,999,999.99'	// Val Saldo Inicial
@@ -287,11 +287,11 @@ For nI := 1 To Len(aResult)
 			@ nLi, 202 PSay (	nQtdEnv / nVlrIni) * 100 Picture '@E 9999.99'
 			@ nLi, 210 PSay (nVlrRecup / nVlrEnv) * 100 Picture '@E 9999.99'
 			
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			
 			@ nLi,000 PSay __PrtFatLine()			
 			
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			     
 			nTQtdIni		+= nQtdIni 
 			nTVlrIni		+= nVlrIni		 
@@ -326,7 +326,7 @@ For nI := 1 To Len(aResult)
 
 	Endif
 
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	
 	@ nLi, 000 Psay aResult[nI][1] + "/" + aResult[nI][2] 	
 	@ nLi, 040 PSay aResult[nI][04] Picture '@E 999999'				// Qtd Saldo Inicial
@@ -360,8 +360,8 @@ For nI := 1 To Len(aResult)
 
 Next nI                                                          
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)  
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)   
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)  
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)   
 
 @ nLi, 000 PSay STR0011												// Totais do cobrador
 @ nLi, 040 PSay nQtdIni    Picture '@E 999999'				// Qtd Saldo Inicial
@@ -381,11 +381,11 @@ TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi, 202 PSay (	nQtdEnv / nVlrIni) * 100 Picture '@E 9999.99'
 @ nLi, 210 PSay (nVlrRecup / nVlrEnv) * 100 Picture '@E 9999.99'
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 
 @ nLi,000 PSay __PrtFatLine()			
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
      
 nTQtdIni		+= nQtdIni 
 nTVlrIni		+= nVlrIni		 
@@ -401,7 +401,7 @@ nTVlrCAncel	+= nVlrCAncel
 
 //Impressao do total geral
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 
 @ nLi, 000 PSay STR0012												// Total Geral
 @ nLi, 040 PSay nTQtdIni 	 Picture '@E 999999'				// Qtd Saldo Inicial
@@ -421,11 +421,11 @@ TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi, 202 PSay (	nTQtdEnv / nTVlrIni) * 100 Picture '@E 9999.99'
 @ nLi, 210 PSay (nTVlrRecup / nTVlrEnv) * 100 Picture '@E 9999.99'
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 
 @ nLi,000 PSay __PrtFatLine()			
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 
 nQtdIni		:= 0
 nVlrIni		:= 0 
@@ -489,7 +489,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Tk040SaldoIni(aResult, aFilial, aOperador)
+Static Function Tk040SaldoIni(aResult, aFilial, aOperador)
 
 Local cSE1		:= "SE1"
 Local cSU7		:= "SU7"
@@ -639,7 +639,7 @@ Return()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Tk040Cobrado(aResult, aFilial, aOperador)
+Static Function Tk040Cobrado(aResult, aFilial, aOperador)
 
 Local cSE1		:= "SE1"
 Local cSU7		:= "SU7"
@@ -790,7 +790,7 @@ Return()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Tk040RecCanc(aResult, aFilial, aOperador)
+Static Function Tk040RecCanc(aResult, aFilial, aOperador)
 
 
 Local nI	:= 0     
@@ -956,7 +956,7 @@ Return()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Tk040NRealiz(aResult, aFilial, aOperador)
+Static Function Tk040NRealiz(aResult, aFilial, aOperador)
 
 Local cSE1	:= "SE1"
 Local cSU7	:= "SU7"

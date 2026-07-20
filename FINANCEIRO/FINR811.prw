@@ -13,7 +13,7 @@ Relatório carta de cobrança sintético
 /*/ 
 /*--------------------------------------------------------------------------------------------------------------------*/
 
-Function FINR811(lProcesso As Logical,cComboVenc As Character) As Logical
+User Function FINR811(lProcesso As Logical,cComboVenc As Character) As Logical
 
 	Local oReport	As Object
 	Local aArea		As Array
@@ -423,7 +423,7 @@ FINR811.CH. Havendo a inclusão de mais status de envio, esses novos status devem
 @since 02/08/2016
 /*/
 /*--------------------------------------------------------------------------------------------------------------------*/
-Function FR811Descr() As Character
+Static Function FR811Descr() As Character
 
 	Local cRet As Character
 

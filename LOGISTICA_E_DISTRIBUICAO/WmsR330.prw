@@ -9,10 +9,10 @@ Relatorio de saldo na doca proveniente de enderecos de picking fixo
 @version 1.0
 /*/
 //---------------------------------------------------------------------------
-Function WmsR330()
+User Function WmsR330()
 Local oReport
 	If SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR331()
+		Return U_WMSR331()
 	EndIf
 
 	// Interface de impressao

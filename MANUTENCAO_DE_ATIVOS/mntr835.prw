@@ -10,7 +10,7 @@ Relatorio de OS Liberadas em Aberto
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR835() 
+User Function MNTR835() 
 
 	//Guarda conteudo e declara variaveis padroes 
 	Local aNGBEGINPRM := NGBEGINPRM()
@@ -46,7 +46,7 @@ Function MNTR835()
 		oReport:SetPortrait()
 		oReport:PrintDialog()
 	Else
-		MNTR835R3()
+		U_MNTR835R3()
 	EndIf
 
 	RestArea(aArea)  
@@ -233,7 +233,7 @@ GERACAO DE ARQUIVO TEMPORARIO
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR835TRB()
+Static Function MNTR835TRB()
 	Local aDBF
 	//TABELA TEMPORARIA	
 	
@@ -418,7 +418,7 @@ Impressão do Relatório.
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR835R3()
+User Function MNTR835R3()
 	Local WNREL      := "MNTR835"
 	Local LIMITE     := 132
 	Local cDESC1     := STR0013 //"OS Liberadas em Aberto"
@@ -550,7 +550,7 @@ Valida o parametro ate data
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR835DT()
+User Function MNTR835DT()
 	If  MV_PAR04 < MV_PAR03
 		MsgStop(STR0041) //"Data final não pode ser inferior à data inicial!"
 		Return .F.  

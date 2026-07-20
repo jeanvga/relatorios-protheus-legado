@@ -1,4 +1,4 @@
-#INCLUDE "JURRPAD031.CH"
+#INCLUDE "JURRP031.CH"
 #INCLUDE "PROTHEUS.CH"
 #INCLUDE 'FWPrintSetup.ch'
 #INCLUDE "RPTDEF.CH"
@@ -14,7 +14,7 @@ Função para gerar o relatório de WO (FWMsPrinter)
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function JURRPAD031(dDtIni, dDtFim, cSAtivos, cRelatorio, lAutomato, cNameAuto)
+User Function JURRP031(dDtIni, dDtFim, cSAtivos, cRelatorio, lAutomato, cNameAuto)
 	Local aArea := Getarea()
 
 	Local oFont14N := TFont():New("Times New Roman", 9, 14, .T., .T.)

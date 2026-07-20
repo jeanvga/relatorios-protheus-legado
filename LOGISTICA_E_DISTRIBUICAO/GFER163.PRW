@@ -13,7 +13,7 @@ Relatório de Negociações com Frota Dedicada
 
 -------------------------------------------------------------*/
 
-Function GFER163()
+User Function GFER163()
 	Local oReport
 	Local aArea := GetArea()
 	Private cAliTransp	

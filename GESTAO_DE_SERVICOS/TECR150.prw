@@ -13,7 +13,7 @@ Static cAutoPerg := "TECR150"
 @version	P12   
 /*/
 //------------------------------------------------------------------------------
-Function TECR150()
+User Function TECR150()
 
 Local oReport	//Objeto relatorio TReport
 Local cPerg := "TECR150"

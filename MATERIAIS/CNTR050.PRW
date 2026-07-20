@@ -12,7 +12,7 @@
 ±±ÃÄÄÄÄÄÄÄÄÄÄÅÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ´±±
 ±±³ Uso      ³ Generico                                                   ³±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CNTR050()
+User Function CNTR050()
 	Local aArea 	:= GetArea()
 	Local oReport
 		
@@ -317,7 +317,7 @@ Static Function ReportPrint(oReport)
 				
 				If !(jQueries:HasProperty('query-se2'))
 					//³Query utilizada para compor o valor total do titulo - SE2               ³
-					cQueryTit := "SELECT SUM(E2_VALOR) E2_VALOR,SUM(E2_SALDO) E2_SALDO,SUM(E2_RETCNTR) E2_RETCNTR, E2_MOEDA
+					cQueryTit := "SELECT SUM(E2_VALOR) E2_VALOR,SUM(E2_SALDO) E2_SALDO,SUM(E2_RETCNTR) E2_RETCNTR, E2_MOED
 					cQueryTit += " FROM "+ RetSqlName("SE2") +" SE2"
 					cQueryTit += " WHERE E2_FILIAL = ?"
 					cQueryTit += " AND E2_NUM = ?"

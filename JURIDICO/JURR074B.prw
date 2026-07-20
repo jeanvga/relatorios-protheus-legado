@@ -19,7 +19,7 @@ Função para gerar o relatório de listagem de protocolos (FWMsPrinter)
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function JURR074B(cProtIni, cProtFim, cProtTip, lAutomato, cNameAuto)
+User Function JURR074B(cProtIni, cProtFim, cProtTip, lAutomato, cNameAuto)
 	Local aArea           := Getarea()
 
 	Local oFont14N        := TFont():New("Times New Roman", 9, 14, .T., .T.)

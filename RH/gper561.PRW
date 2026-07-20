@@ -32,7 +32,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function GPER561()
+User Function GPER561()
 
 Private NomeProg 	:= "GPER561"
 Private WnRel		:=	"GPER561"    //Nome Default do relatorio em Disco
@@ -78,7 +78,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function Gper561Imp(lEnd,wnRel,cAlias)
+Static Function Gper561Imp(lEnd,wnRel,cAlias)
 
 Local	cFilDe    	:= mv_par01
 Local cFilAte   	:= mv_par02
@@ -446,7 +446,7 @@ SRD->(dbSetOrder(1))
 SRD->(dbSeek(xFilial("SRD")+SRA->RA_MAT+MV_PAR13+"01",.T.))//Ano+01
 
 //Valores de impuestos
-aIRSel	:= GperLoadIR(SRD->RD_DATARQ,MV_PAR13)
+aIRSel	:= U_GperLoadIR(SRD->RD_DATARQ,MV_PAR13)
 
 Do While SRA->RA_FILIAL == SRD->RD_FILIAL .And. SRA->RA_MAT == SRD->RD_MAT .And. SubStr(SRD->RD_DATARQ,1,4) == MV_PAR13
 	If PosSrv(SRD->RD_PD,SRD->RD_FILIAL,"RV_DGII13") == "1"
@@ -538,7 +538,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
 
-Function GperLoadIR(cDataLan, cAno)
+User Function GperLoadIR(cDataLan, cAno)
 
 Local cChaveIR 	:= "60"
 Local nIndice		:= 0

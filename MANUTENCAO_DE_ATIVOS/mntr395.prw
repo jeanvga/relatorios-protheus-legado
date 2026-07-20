@@ -23,7 +23,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR395()
+User Function MNTR395()
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 	//³ Armazena variaveis p/ devolucao (NGRIGHTCLICK) 				  		  ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -55,14 +55,14 @@ Function MNTR395()
 	DbSelectarea("SX1")
 	DbSetorder(01)
 	If !Dbseek(cPerg+"01")
-		AAdd(aPerg, {"De Ano             ?","N",04,0,"NaoVazio() .AND. MNR395ANO(1)","","G","","","","","","","¿De Ano             ?","From Year          ?"}) //"De Ano             ?"
-		AAdd(aPerg, {"Ate Ano            ?","N",04,0,"NaoVazio() .AND. MNR395ANO(2) .And. mv_par02>=mv_par01","","G","","","","","","","¿Hasta Ano            ?","To Year            ?"}) //"Ate Ano            ?"
+		AAdd(aPerg, {"De Ano             ?","N",04,0,"NaoVazio() .AND. U_MNR395ANO(1)","","G","","","","","","","¿De Ano             ?","From Year          ?"}) //"De Ano             ?"
+		AAdd(aPerg, {"Ate Ano            ?","N",04,0,"NaoVazio() .AND. U_MNR395ANO(2) .And. mv_par02>=mv_par01","","G","","","","","","","¿Hasta Ano            ?","To Year            ?"}) //"Ate Ano            ?"
 		AAdd(aPerg, {"De Infração        ?","C",06,0,"If(Empty(Mv_Par03),.T., ExistCpo('TSH',Mv_Par03))","TSH","G","","","","","","","¿De Infraccion        ?","From Violation     ?"}) //"De Infração        ?"
 		AAdd(aPerg, {"Até Infração       ?","C",06,0,"If(atecodigo('TSH',Mv_Par03,Mv_Par04),.T.,.F.)","TSH","G","","","","","","","¿Hasta Infraccion       ?","To Violation       ?"}) //"Até Infração       ?"
-		AAdd(aPerg, {"De Motorista       ?","C",06,0,"MNR395CC(1,mv_par05,mv_par06,'DA4')","DA4","G","","","","","","","¿De Conductor       ?","From Driver        ?"})//"De Motorista       ?"
-		AAdd(aPerg, {"Até Motorista      ?","C",06,0,"MNR395CC(2,mv_par05,mv_par06,'DA4')","DA4","G","","","","","","","¿Hasta Conductor      ?","To Driver          ?"})//"Até Motorista      ?"
-		AAdd(aPerg, {"Filial             ?","C",nSizeFil,0,"MNT395FL()","DLB","G","","","","","","","¿Sucursal             ?","Branch             ?"})
-		AAdd(aPerg, {"Grupo de Filial    ?","C",02,0,"MNT395Gr()","TRW","G","","","","","","","¿Grupo de Sucursal    ?","Branch Group       ?"}) //"Grupo de Filial    ?"
+		AAdd(aPerg, {"De Motorista       ?","C",06,0,"U_MNR395CC(1,mv_par05,mv_par06,'DA4')","DA4","G","","","","","","","¿De Conductor       ?","From Driver        ?"})//"De Motorista       ?"
+		AAdd(aPerg, {"Até Motorista      ?","C",06,0,"U_MNR395CC(2,mv_par05,mv_par06,'DA4')","DA4","G","","","","","","","¿Hasta Conductor      ?","To Driver          ?"})//"Até Motorista      ?"
+		AAdd(aPerg, {"Filial             ?","C",nSizeFil,0,"U_MNT395FL()","DLB","G","","","","","","","¿Sucursal             ?","Branch             ?"})
+		AAdd(aPerg, {"Grupo de Filial    ?","C",02,0,"U_MNT395Gr()","TRW","G","","","","","","","¿Grupo de Sucursal    ?","Branch Group       ?"}) //"Grupo de Filial    ?"
 		NGchksx1(cperg,aperg)
 	Endif                                     
 
@@ -101,7 +101,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR395IMP(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR395IMP(lEND,WNREL,TITULO,TAMANHO)
 
 	Local nAcu := 0, nTotalPago := 0, nTotalValor := 0
 	Local oTmpTbl1		    //Tabela Temporaria
@@ -282,7 +282,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR395TMP()
+Static Function MNTR395TMP()
 
 	Local cAliasQry := ""
 	Local _cGetDB   := TcGetDb()
@@ -470,7 +470,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNT395FL()
+User Function MNT395FL()
 	Local lRet
 
 	lRet := IIf(Empty(Mv_Par07),.T.,ExistCpo('SM0',SM0->M0_CODIGO+Mv_Par07))
@@ -496,7 +496,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNT395Gr()
+User Function MNT395Gr()
 	Local lRet := .t.
 
 	If Empty(Mv_Par08) .And. !Empty(Mv_Par07)
@@ -526,7 +526,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNT395RESP(cCodInfra)
+Static Function MNT395RESP(cCodInfra)
 
 	Local cRespon := NGSEEK('TSH',cCodInfra,1,'TSH_RESPON')
 	Local cDescricao := ''
@@ -562,7 +562,7 @@ Return cDescricao
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR395CC(nOpc,cParDe,cParAte,cTabela)  
+User Function MNR395CC(nOpc,cParDe,cParAte,cTabela)  
 
 	If (Empty(cParDe) .AND. cParAte = 'ZZZZZZ')
 		Return .t.
@@ -603,7 +603,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR395ANO(nPar)
+User Function MNR395ANO(nPar)
 
 	cAno := AllTrim(Str(IF(nPar==1,MV_PAR01,MV_PAR02)))
 	If Len(cAno) != 4

@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr700()
+User Function Ctbr700()
  
 Private cProg     := "CTBR700"
 Private cPerg     := "CTR700"
@@ -678,7 +678,7 @@ Return(cRet)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function PrmCtbr700(cNumPar,lUltmVld)
+Static Function PrmCtbr700(cNumPar,lUltmVld)
 
 Local lRet       := .T.
 Local aTexto1    := {}

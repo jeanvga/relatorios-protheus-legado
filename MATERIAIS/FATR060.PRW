@@ -14,7 +14,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function FATR060(aParam,lSigaCRM)
+User Function FATR060(aParam,lSigaCRM)
 
 Local oReport
 Local aFields     := {"A1_NOME","A3_NOME","US_NOME"}

@@ -9,10 +9,10 @@ Lista dos mapas de separacao de uma carga
 @since   29/06/06
 /*/
 //-----------------------------------------------------------
-Function WmsR400()
+User Function WmsR400()
 Local oReport
 	If SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR401()
+		Return U_WMSR401()
 	EndIf	
 	// Interface de impressao
 	oReport:= ReportDef()

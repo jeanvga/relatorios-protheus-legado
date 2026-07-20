@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
 
-Function QNCR080(nRegImp)
+User Function QNCR080(nRegImp)
 Local lEmail:= .F.
 Local cJPEG := ""
 
@@ -309,11 +309,11 @@ While !EOF() .And. &cInicio <= cFim
 	Endif
 	
 	If lSigiloso
-		QNCR060LIN("T",nLig,30,OemToAnsi(STR0037),oFont10n)				// "Dados Sigilosos"
+		U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0037),oFont10n)				// "Dados Sigilosos"
 		nLig += 40
-		QNCR060LIN("B",,,,,,OemToAnsi(STR0037),nLig,30,nLig+100,2350)		// "Dados Sigilosos"
+		U_QNCR060LIN("B",,,,,,OemToAnsi(STR0037),nLig,30,nLig+100,2350)		// "Dados Sigilosos"
 		nLig += 40
-		QNCR060LIN("T",nLig,50,OemToAnsi(STR0038 + AllTrim(Posicione("QAA",1, QI3->QI3_FILMAT+QI3->QI3_MAT,"QAA_NOME")) + STR0039 ),oFont10)	// "Acesso permitido a " ### " e aos responsáveis pelas etapas"
+		U_QNCR060LIN("T",nLig,50,OemToAnsi(STR0038 + AllTrim(Posicione("QAA",1, QI3->QI3_FILMAT+QI3->QI3_MAT,"QAA_NOME")) + STR0039 ),oFont10)	// "Acesso permitido a " ### " e aos responsáveis pelas etapas"
 		nLig += 40
 	Else
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -588,7 +588,7 @@ Return Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QNCR080LIN(cTipo,nLin,nCol,cTexto,oFontT,nBoxTam,cTextCab,nBoxTamLI,nBoxTamCI,nBoxTamLF,nBoxTamCF,lCabec1,lCabec2)
+Static Function QNCR080LIN(cTipo,nLin,nCol,cTexto,oFontT,nBoxTam,cTextCab,nBoxTamLI,nBoxTamCI,nBoxTamLF,nBoxTamCF,lCabec1,lCabec2)
 Local nLig1      := 0
 Local nColEmp    := 550
 Default nBoxTam  := 0

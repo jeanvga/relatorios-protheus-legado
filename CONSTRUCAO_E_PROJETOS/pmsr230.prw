@@ -4,7 +4,7 @@
 
 //-----------------------------------RELEASE 4--------------------------------//
 
-Function PMSR230()
+User Function PMSR230()
 
 If PMSBLKINT()
 	Return Nil
@@ -272,7 +272,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PMR230_Imp(oReport, aArrayFlx , nAntecip)
+Static Function PMR230_Imp(oReport, aArrayFlx , nAntecip)
 Local nX       := 0
 Local lRet     := .T.
 Local oProjeto := oReport:Section(1)

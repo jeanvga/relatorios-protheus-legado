@@ -23,11 +23,11 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr090()
+User Function Ctbr090()
 
 Private nomeProg	:= "CTBR090"
 
-CTBR090R4()
+U_CTBR090R4()
 
 Return
 
@@ -46,7 +46,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR090R4()         
+User Function CTBR090R4()         
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Interface de impressao                                                  ³
@@ -163,7 +163,7 @@ TRCell():New( oClasse, "CTH_BLOQ"  , "CTH",AllTrim(Right(STR0009,5)),/*Picture*/
 *³Add por Icaro Queiroz em 25 de Agosto de 2010                  ³
 *³Caso seja chamado do CTBR015, imprime as colunas de tipificacao³
 *ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-If Upper( FunName() ) == 'CTBR015'
+If Upper( FunName() ) == 'U_CTBR015'
 	If MV_TPO01 > 0
 		cTitCpo := Eval( bTitulo, ( "CTH_TPO" + StrZero( MV_TPO01, 2 ) ) )
 		TRCell():New( oClasse, "CTH_TPO01"		,"CTH" , cTitCpo,/*Picture*/,/*Tamanho*/,/*lPixel*/, { || &( "CTH->CTH_TPO" + StrZero( MV_TPO01, 2 ) ) } )

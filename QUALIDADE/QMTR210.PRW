@@ -24,7 +24,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QMTR210()
+User Function QMTR210()
 Local oReport
 
 Private cInstAnt  := ""
@@ -58,7 +58,7 @@ If TRepInUse()
  	oReport:PrintDialog()
 Else
 	lRelR3:= .F.
-	QMTR210R3()
+	U_QMTR210R3()
 EndIf
 
 Return
@@ -208,7 +208,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_PVE()
+Static Function MTR210_PVE()
 Local cRet := ""
 M->QM4_INSTR	:= &(cAliasQM2+"->QM2_INSTR")
 M->QM4_REVINS	:= &(cAliasQM2+"->QM2_REVINS")
@@ -253,7 +253,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_PVA()
+Static Function MTR210_PVA()
 Local cRet := ""
 cRet := IIf(Len(aFim)>0,Alltrim(Str(aFim[1,2],Len(Str(aFim[1,2])),nTamC)),"0.00")
 Return cRet
@@ -273,7 +273,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_PVP()
+Static Function MTR210_PVP()
 Local cRet := ""
 cRet := IIf(Len(aFim)>0,Alltrim(Str(aFim[1,4],Len(Str(aFim[1,4])),nTamC)),"0.00")
 Return cRet
@@ -293,7 +293,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_PRR()
+Static Function MTR210_PRR()
 Local cRet := ""
 If &(cAliasQM4+"->QM4_TIPO") $ "EP"
 	cRet := IIf(Len(aFim)>0,Alltrim(Str(aFim[1,3],Len(Str(aFim[1,3])),nTamC)),"0.00")
@@ -318,7 +318,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_PRT()
+Static Function MTR210_PRT()
 Local cRet := ""
 If (&(cAliasQM4+"->QM4_TIPO")>"2").AND. &(cAliasQM4+"->QM4_TIPO") $ "P"
 	cRet := IIf(Len(aFim)>0,Alltrim(Str(aFim[1,25],Len(Str(aFim[1,25])),nTamC)),"0.00")
@@ -340,7 +340,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_NDC()
+Static Function MTR210_NDC()
 Local cRet := "0.00"
 If &(cAliasQM4+"->QM4_TPMSA") == "1" .OR. &(cAliasQM4+"->QM4_TIPO")>"2"
    cRet := IIf(Len(aFim)>0,Alltrim(Str(aFim[1,24],Len(Str(aFim[1,24])),nTamC)),"0.00")
@@ -362,7 +362,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_RES()
+Static Function MTR210_RES()
 Local cRet := ""
 If &(cAliasQM4+"->QM4_TIPO") == "C"
 	cRet := IIf(Len(aFim)>0,Alltrim(aFim[1,6])," ")
@@ -393,7 +393,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR210_CON()
+Static Function MTR210_CON()
 Local lRet := .T.
 
 dbSelectArea( "QM4" )
@@ -479,7 +479,7 @@ Return lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMTR210R3()
+User Function QMTR210R3()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -827,7 +827,7 @@ MS_FLUSH()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R210CalRR()
+Static Function R210CalRR()
 Local nCntFor:= 1
 Private aCols := {}
 Private aHeader := {}
@@ -847,7 +847,7 @@ Endif
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 A150TabEns()
 
-IF (Upper(Alltrim(FunName())) == "QMTR210" .AND. lRelR3)
+IF (Upper(Alltrim(FunName())) == "U_QMTR210" .AND. lRelR3)
 	TRB_NENSR := &(cAliasQM4+"->QM4_NENSR")
 EndIf
 
@@ -881,7 +881,7 @@ If Len(aTabela) > 0 .and. nCtUser == TRB_NENSR
 		ElseIf QM4->QM4_TIPO == "A"
 			a150CalAtri(.f.)
 		EndIf
-	Elseif (Upper(Alltrim(FunName())) == "QMTR210" .AND. lRelR3 )
+	Elseif (Upper(Alltrim(FunName())) == "U_QMTR210" .AND. lRelR3 )
 		If &(cAliasQM4+"->QM4_TIPO") $ "EP"
 			a150CalRR(.f.)
 		ElseIf &(cAliasQM4+"->QM4_TIPO") == "C"

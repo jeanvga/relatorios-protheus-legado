@@ -14,7 +14,7 @@ Apresenta a ocorrencias por transportador, detalhando por tipo ou por motivo do 
 
 -------------------------------------------------------------*/
 
-Function GFER034()
+User Function GFER034()
 	Local oReport
 	Local aArea := GetArea()
 	Private cTranspTab // Registros referente aos transportadores

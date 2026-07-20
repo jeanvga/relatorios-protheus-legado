@@ -28,7 +28,7 @@ Relação de baixas por natureza
 @version 12
 /*/
 //------------------------------------
-Function FINR198()
+User Function FINR198()
 	Local oReport := Nil
 	Local lNatSint := SuperGetMV("MV_NATSINT", .F., "2" ) == "1"
 
@@ -464,7 +464,7 @@ Gera o arquivo temporário
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F198GerTrb(aSelFil as Array)
+Static Function F198GerTrb(aSelFil as Array)
 	Local aAux			as Array
 	Local aStruct		as Array
 	Local aValores		as Array
@@ -1396,7 +1396,7 @@ Totaliza as naturezas analíticas nas sintéticas
 
 /*/
 //--------------------------------
-Function F198TotNat()
+Static Function F198TotNat()
 	Local aAux			:= {}
 	Local aStruct		:= {}
 	Local cNatureza		:= ""
@@ -1602,7 +1602,7 @@ mais tabelas
 @param cCarteira 	- Carteira
 @return aValores 	- Valores totalizados do movimento
 /*/
-Function F198TotVal(cAliasQry, cCarteira, oRatSev, oQryFk1, oQryFk2, lAchouSE1, lAchouSE2)
+Static Function F198TotVal(cAliasQry, cCarteira, oRatSev, oQryFk1, oQryFk2, lAchouSE1, lAchouSE2)
 	Local aAreaSE1		:= {}
 	Local aDados		:= {}
 	Local aValMov		:= {}
@@ -1935,7 +1935,7 @@ Totaliza os movimentos para as naturezas sintéticas
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F198TotSint()
+Static Function F198TotSint()
 	Local nX			:= 0
 	Local nY			:= 0
 	Local cNatureza 	:= ""
@@ -1982,7 +1982,7 @@ Impressão de totalizadores
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F198IncTot(oReport,cNatureza,cTotaliz)
+Static Function F198IncTot(oReport,cNatureza,cTotaliz)
 	Local aTotalNat	:= {}
 	Local nX		:= 0
 	Local nPosNat	:= 0
@@ -2038,7 +2038,7 @@ IMPORTANTE: Para validação dos dados, o registro deve estar posicionado.
 @return lRet - Resultado da validação do movimento
 /*/
 //----------------------------------------
-Function F198VldBx(cAlias)
+Static Function F198VldBx(cAlias)
 	Local lRet := .T.
 
 	Default cAlias := ""

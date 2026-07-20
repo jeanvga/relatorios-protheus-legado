@@ -10,7 +10,7 @@ Impressao das Divergencias das Conferencias
 @type function
 
 /*/
-Function OFIR020()
+User Function OFIR020()
 Local oReport
 Pergunte("OFR020",.f.)
 oReport := ReportDef() // Nesta função nós definimos a estrutura do relatório, por exemplo as seções, campos, totalizadores e etc.

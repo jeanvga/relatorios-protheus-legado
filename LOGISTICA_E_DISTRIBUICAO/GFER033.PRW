@@ -11,7 +11,7 @@ Relatório de Ocorrências
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER033()
+User Function GFER033()
 
 
 Local oReport

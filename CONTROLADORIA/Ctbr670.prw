@@ -18,11 +18,11 @@ Relacao de Lotes/Documentos nao Batidos
 @obs	 
 */
 //-------------------------------------------------------------------
-Function CTBR670()
+User Function CTBR670()
 
 __cTrb := GetNextAlias()
 
-CTBR670R4()
+U_CTBR670R4()
 
 Return
 /*/
@@ -40,7 +40,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR670R4()
+User Function CTBR670R4()
 
 local aArea	:= GetArea()
 
@@ -446,7 +446,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR670HCL(lLote)
+Static Function CTBR670HCL(lLote)
 Local aSaveArea := GetArea()
 Local aSaveCTC	:= CTC->(GetArea())
 Local cRet		:= CriaVar("CTC_DOCHIS")

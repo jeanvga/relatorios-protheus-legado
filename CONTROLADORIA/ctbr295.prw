@@ -57,7 +57,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr295()
+User Function Ctbr295()
 
 Local aSetOfBook
 Local aCtbMoeda	:= {}
@@ -1320,7 +1320,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtCmpSldM( oMeter,oText,oDlg,lEnd,cArqtmp,;
+Static Function CtCmpSldM( oMeter,oText,oDlg,lEnd,cArqtmp,;
 					dDataIni,dDataFim,cAlias,cEntid,;
 					cContaIni,cContaFim,cCCIni,cCCFim,cItemIni,cItemFim,cClvlIni,cClVlFim,;
 					cMoeda,cSaldoA,cSaldoB,aSetOfBook,lAcum,lImpAntLP,dDataLP,;

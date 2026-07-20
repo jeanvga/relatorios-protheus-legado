@@ -19,7 +19,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function FINR084()
+User Function FINR084()
 
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -119,7 +119,7 @@ Local nOrdem
 Local lQuery	:=	.F.
 Local nRegua	:=	0
 Local bCampo
-Local cAliasSE2:=	"SE2
+Local cAliasSE2:=	"SE
 Local nCol	:=	0
 Local aCampos	:=	{}
 Local nTamChav  := TamSx3('FR_CHAVOR')[1]

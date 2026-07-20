@@ -5,7 +5,7 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //-------------------------RELEASE 4--------------------------------------------//
-Function PMSR060()
+User Function PMSR060()
 Local oReport
 
 Pergunte("PMR060", .F.)

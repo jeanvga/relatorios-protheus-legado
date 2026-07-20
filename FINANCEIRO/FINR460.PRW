@@ -22,7 +22,7 @@ Static __lIsRmt64 := FindFunction("IsRmt64")
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FinR460()
+User Function FinR460()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define vari veis 	³
@@ -932,7 +932,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheck2(aCheque,lEnd,nHdll)
+Static Function AutoCheck2(aCheque,lEnd,nHdll)
 
 LOCAL cBanco
 LOCAL dEmissao
@@ -1042,7 +1042,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheck3(aCheque,lEnd,nHdll)
+Static Function AutoCheck3(aCheque,lEnd,nHdll)
 
 LOCAL nPorta
 LOCAL cBanco
@@ -1189,7 +1189,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheck5(aCheque,lEnd,nHdll)
+Static Function AutoCheck5(aCheque,lEnd,nHdll)
 LOCAL cBanco
 LOCAL dEmissao
 LOCAL A1
@@ -1298,7 +1298,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheck6(aCheque,lEnd,nHdll)
+Static Function AutoCheck6(aCheque,lEnd,nHdll)
 LOCAL nValor
 LOCAL cBanco
 LOCAL dEmissao
@@ -1492,7 +1492,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheck8(aCheque,lEnd,nHdll)
+Static Function AutoCheck8(aCheque,lEnd,nHdll)
 
 LOCAL cBanco
 LOCAL dEmissao
@@ -1594,7 +1594,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheck9(aCheque,lEnd,nHdll)
+Static Function AutoCheck9(aCheque,lEnd,nHdll)
 
 LOCAL cBanco
 LOCAL dEmissao
@@ -1722,7 +1722,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AutoCheckD(aCheque,lEnd,nHdll)
+Static Function AutoCheckD(aCheque,lEnd,nHdll)
 LOCAL cBanco
 LOCAL dEmissao
 LOCAL nRet
@@ -1808,7 +1808,7 @@ Imprime um cheque na impressora padrão PERTOCHEK
 /*/
 //-------------------------------------------------------------------
 
-Function AutoCheckP(aCheque, lEnd, nHdll, cNome, cPorta )
+Static Function AutoCheckP(aCheque, lEnd, nHdll, cNome, cPorta )
 
 	Local cBanco	:= ""
 	Local cRet		:= ""
@@ -1899,7 +1899,7 @@ Return Alltrim(cRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Fr460CC(nOpcao)
+Static Function Fr460CC(nOpcao)
 
 Local lRet := .T.
 Local aArea := GetArea()
@@ -2068,7 +2068,7 @@ dos processos estabelecidos dentro da rotina
 /*/
 //------------------------------------------------------------------------
 
-Function FR460Banner()
+Static Function FR460Banner()
 	Local	nLin	as	numeric
 	Local	ncol	as	numeric
 	Local	oDlg	as	object

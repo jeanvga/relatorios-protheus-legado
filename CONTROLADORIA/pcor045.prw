@@ -22,9 +22,9 @@
 
 
 //----------------------------NOVO RELATORIO RELEASE 4---------------------------//
-Function PCOR045(aPerg)
+User Function PCOR045(aPerg)
 
-PCOR045R4(aPerg)
+U_PCOR045R4(aPerg)
 
 Return()
 
@@ -50,7 +50,7 @@ Return()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function PCOR045R4(aPerg)
+User Function PCOR045R4(aPerg)
 Local aArea		:= GetArea()
 Local nX
 Local aNovPer		:= {}

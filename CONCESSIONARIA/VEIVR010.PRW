@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEIVR010
+User Function VEIVR010
 
 Private aRotina := MenuDef()
 Private cCadastro := OemToAnsi(STR0003) //"Copia da Nota Fiscal Saida"
@@ -51,7 +51,7 @@ DbsetOrder(1)
 Return
 
 
-FUNCTION VR010COP()
+USER FUNCTION VR010COP()
 ////////////////////
 Local bCampo4           := { |nCPO| Field(nCPO) }
 Local nCntFor,_ni		:= 0
@@ -161,5 +161,5 @@ Return
 
 Static Function MenuDef()
 Local aRotina := {{OemToAnsi(STR0001),  "AxPesqui",0,1},; //"Pesquisar"
-                    {OemToAnsi(STR0002), "VR010COP",0,2}} //"Emitir Copia"
+                    {OemToAnsi(STR0002), "U_VR010COP",0,2}} //"Emitir Copia"
 Return aRotina

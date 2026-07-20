@@ -11,7 +11,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TMSR310()
+User Function TMSR310()
 
 Local oReport
 Local aArea := GetArea()
@@ -124,7 +124,7 @@ TRCell():New(oViagem,"DA8_DESROT","DA8",STR0025   ,/*Picture*/,/*Tamanho*/,/*lPi
 TRCell():New(oViagem,"DTQ_FILDES","DTQ",/*cTitle*/,/*Picture*/,8,/*lPixel*/,/*{|| code-block de impressao }*/)
 TRCell():New(oViagem,"DTW_DATPRE","DTW",/*cTitle*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 TRCell():New(oViagem,"DTW_HORPRE","DTW",/*cTitle*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
-TRCell():New(oViagem,"OCUPACAO"  ,""   ,STR0019   ,"@E 999.99",6          ,/*lPixel*/, {|| (100 * ((cAliasQry)->DT6_PESO / TmsTotVge((cAliasQry)->DTW_FILORI,(cAliasQry)->DTW_VIAGEM,,.T.)[11])) } ) // "Perc.Ocup."
+TRCell():New(oViagem,"OCUPACAO"  ,""   ,STR0019   ,"@E 999.99",6          ,/*lPixel*/, {|| (100 * ((cAliasQry)->DT6_PESO / U_TmsTotVge((cAliasQry)->DTW_FILORI,(cAliasQry)->DTW_VIAGEM,,.T.)[11])) } ) // "Perc.Ocup."
 TRCell():New(oViagem,"DTR_CODVEI","DTR",STR0020   ,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/) // "Veículo"
 TRCell():New(oViagem,"PLACAVEI"  ,"DA3",STR0021   ,/*Picture*/,TamSx3("DA3_PLACA")[1],/*lPixel*/,/*{|| code-block de impressao }*/) // "Placa"
 TRCell():New(oViagem,"DTR_CODRB1","DTR",STR0022   ,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/) // "1o Reboque"

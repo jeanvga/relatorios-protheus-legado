@@ -13,7 +13,7 @@ Relatorio DME (Declaração de Operações Liquidadas com Moeda em Espécie)
 /*/
 //-------------------------------------------------------------------
 
-Function FINR960()
+User Function FINR960()
 	Local oReport As Object
 
 	Private aSelFil As Array

@@ -14,7 +14,7 @@ Apresenta os itens em trânsito
 
 -------------------------------------------------------------*/
 
-Function GFER054()
+User Function GFER054()
 	Local oReport
 	Local aArea := GetArea()
 	Private cAliasItem // tabela temporaria de itens agrupados

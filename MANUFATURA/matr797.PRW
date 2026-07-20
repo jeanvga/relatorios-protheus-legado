@@ -20,7 +20,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 */
-Function MATR797()
+User Function MATR797()
 
 Local aOrdem 		:= {STR0001,STR0002,STR0003,STR0004}//"Por Numero"//"Por Produto"//"Por Centro de Custo"//"Por Prazo de Entrega"
 Local aDevice   	:= {}
@@ -140,7 +140,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Mtr797Proc(lEnd, nOrdem, oPrinter)
+Static Function Mtr797Proc(lEnd, nOrdem, oPrinter)
             
 Local i 	:= 0
 Local nBegin:= 0

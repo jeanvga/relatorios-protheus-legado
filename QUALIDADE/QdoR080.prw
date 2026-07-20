@@ -15,7 +15,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR080()
+User Function QDOR080()
 Local oReport
 Private cPerg	:= "QDR080"
            
@@ -24,7 +24,7 @@ If TRepInUse()
     oReport := ReportDef()
     oReport:PrintDialog()
 Else
-	Return QDOR080R3() //Executa versão anterior do fonte
+	Return U_QDOR080R3() //Executa versão anterior do fonte
 EndIf
 
 Return
@@ -166,7 +166,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR080R3()
+User Function QDOR080R3()
 
 Local cTitulo   := OemToAnsi(STR0001) // "LISTA DE TRANSFERENCIA"
 Local cDesc1    := OemToAnsi(STR0002) // "Este programa ir  imprimir uma rela‡ao de transferencias"

@@ -30,7 +30,7 @@ Regras do relatório de Auditoria de acessos de usuários
 
 /*/
 //-------------------------------------------------------------------
-Function JURR163(lAutomato, aUsuarios, cNomeRel)
+User Function JURR163(lAutomato, aUsuarios, cNomeRel)
 
 	Processa( {|| J163Relat(lAutomato, aUsuarios, cNomeRel)} )
 

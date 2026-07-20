@@ -15,12 +15,12 @@ Rotina que faz a chamada para o relatorio de oportunidades X processos de venda
 @version	P12
 /*/
 //------------------------------------------------------------------------------
-Function CRMA450()
+User Function CRMA450()
 
 ProcRegua( 0 ) 
 IncProc( STR0001 )	// "Só um momento, localizando as oportunidades e os processos de venda..." 
 
-FATR060( .T. )     // Relatorio de Oportunidades x Processos de Venda
+U_FATR060( .T. )     // Relatorio de Oportunidades x Processos de Venda
 
 Return Nil
 
@@ -40,6 +40,6 @@ MenuDef - Operações que serão utilizadas pela aplicação
 //------------------------------------------------------------------------------
 Static Function MenuDef()
 
-Private aRotina := FWLoadMenuDef( "FATR060" )
+Private aRotina := FWLoadMenuDef( "U_FATR060" )
 
 Return( aRotina )

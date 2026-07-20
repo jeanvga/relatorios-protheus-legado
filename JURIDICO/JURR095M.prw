@@ -28,7 +28,7 @@ Regras do relatório de Marcas e patentes
 
 /*/
 //-------------------------------------------------------------------
-Function JURR095M(cUser, cThread, cDir, cNomerel)
+User Function JURR095M(cUser, cThread, cDir, cNomerel)
 Local oFont      := TFont():New("Arial",,-20,,.T.,,,,.T.,.F.) // Fonte usada no nome do relatório
 Local oFontDesc  := TFont():New("Arial",,-12,,.F.,,,,.T.,.F.)   // Fonte usada nos textos
 Local oFontTit   := TFont():New("Arial",,-12,,.T.,,,,.F.,.F.)   // Fonte usada nos títulos do relatório (Título de campos e títulos no cabeçalho)

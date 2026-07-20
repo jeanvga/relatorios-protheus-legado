@@ -3,7 +3,7 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //--------------------------------RELEASE 4-----------------------------------------//
-Function PMSR140()
+User Function PMSR140()
 
 //旼컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴커
 //쿔nterface de impressao                                                  �

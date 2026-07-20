@@ -28,7 +28,7 @@ STATIC lIsRussia	:= If(cPaisLoc$"RUS",.T.,.F.) // CAZARINI - Flag to indicate if
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR431()
+User Function ATFR431()
 Local oReport
 
 Private cPerg   := "AFR431"
@@ -130,7 +130,7 @@ DEFINE SECTION oFNB OF oReport TITLE STR0007 TABLES "FNB" //"Projeto do Imobiliz
 			cCpoAux  := "VLPER" + STRZERO(nPeriodo,2)
 			cMesAux  := Alltrim( MesExtenso( Month(aPeriodo[nPeriodo][2]) ) )
 			cDescAux := Alltrim( Left(cMesAux,3) + "/"+cValToChar(Year(aPeriodo[nPeriodo][2])) )
-			cBloco   := "{|| AFR431Per((cAliasPrj)->FNB_FILIAL, (cAliasPrj)->FNB_CODPRJ,(cAliasPrj)->FNB_REVIS,(cAliasPrj)->FND_ETAPA,(cAliasPrj)->FND_ITEM,"+cValtoChar(nPeriodo)+","+cValtoChar(MV_PAR07)+",'"+MV_PAR08+"' )   }" 
+			cBloco   := "{|| U_AFR431Per((cAliasPrj)->FNB_FILIAL, (cAliasPrj)->FNB_CODPRJ,(cAliasPrj)->FNB_REVIS,(cAliasPrj)->FND_ETAPA,(cAliasPrj)->FND_ITEM,"+cValtoChar(nPeriodo)+","+cValtoChar(MV_PAR07)+",'"+MV_PAR08+"' )   }" 
 			bBlock   := &(cBloco)
 			DEFINE CELL NAME cCpoAux OF oFNC TITLE cDescAux SIZE TamSX3("FNE_VRDACM")[1] PICTURE PesqPict("FNE","FNE_VRDACM", TamSX3("FNE_VRDACM")[1] ) ALIGN RIGHT AUTO SIZE HEADER ALIGN RIGHT BLOCK bBlock
 		Next nX        
@@ -207,7 +207,7 @@ cTipo    := "FNE_TPATF IN " + FormatIn( cTipo, "|" )
 cTpSLD   := MV_PAR08
 
 If lRevAtv
-	cCondRev := " ((FNB_STATUS = '1') OR (FNB_STATUS = '2' AND FNB_DTENCR > '"+DTOS(MV_PAR01)+"')) 
+	cCondRev := " ((FNB_STATUS = '1') OR (FNB_STATUS = '2' AND FNB_DTENCR > '"+DTOS(MV_PAR01)+"'))
 Else 
 	cCondRev := " FNB_REVIS = '"+cRevis+"' "
 EndIf
@@ -296,7 +296,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AF431SAL(oFNC)
+Static Function AF431SAL(oFNC)
 
 Local nRet     := 0
 Local nPeriodo := 0
@@ -323,7 +323,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AFR431Per(cFilX , cCodPrj,cRevis,cEtapa,cItemPrj ,nPeriodo,nTipoAtf,cTipoSld)
+User Function AFR431Per(cFilX , cCodPrj,cRevis,cEtapa,cItemPrj ,nPeriodo,nTipoAtf,cTipoSld)
 
 Local nDeprec := 0
 Local dDataIni := STOD("")  

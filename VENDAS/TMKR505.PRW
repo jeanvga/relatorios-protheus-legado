@@ -19,7 +19,7 @@ Static lTransf	:= .F.			//Indica se um chamado foi transferido
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR505()
+User Function TMKR505()
 
 Local oReport	//Objeto relatorio TReport (Release 4)
 
@@ -111,10 +111,10 @@ DEFINE CELL NAME "ADE_DESCCH"	OF oSection2 ALIAS "ADE" TITLE STR0008 BLOCK {||FA
 DEFINE CELL NAME "ADE_NMPROD" 	OF oSection2 ALIAS "ADE" BLOCK {||POSICIONE('SB1',1,XFILIAL('SB1') +(cAlias1)->ADE_CODSB1, 'B1_DESC')}	 SIZE 30      
 DEFINE CELL NAME "ADE_DATA" 	OF oSection2 ALIAS "ADE"	      
 DEFINE CELL NAME "ADE_HORA" 	OF oSection2 ALIAS "ADE"
-DEFINE CELL NAME "TKEQTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0009 	BLOCK {||TkUltIter(3, (cAlias1)->ADE_CODIGO, cTransfSQL, (cAlias1)->ADE_DATA)}  SIZE 50 // "Equipe que transferiu"
-DEFINE CELL NAME "TKDTTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0010	BLOCK {||TkUltIter(4, (cAlias1)->ADE_CODIGO, cTransfSQL)}  SIZE 20 // "Dt transferência"
-DEFINE CELL NAME "TKULTITER"	OF oSection2 ALIAS ""	 TITLE STR0011	BLOCK {||TkUltIter(1, (cAlias1)->ADE_CODIGO)}  SIZE 20 // "Dt ult interação"
-DEFINE CELL NAME "TKPRZITER"	OF oSection2 ALIAS ""	 TITLE STR0012 	BLOCK {||TkUltIter(2, (cAlias1)->ADE_CODIGO)} 	SIZE 20 // "Prazo médio"
+DEFINE CELL NAME "TKEQTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0009 	BLOCK {||U_TkUltIter(3, (cAlias1)->ADE_CODIGO, cTransfSQL, (cAlias1)->ADE_DATA)}  SIZE 50 // "Equipe que transferiu"
+DEFINE CELL NAME "TKDTTRANSF"	OF oSection2 ALIAS "" 	 TITLE STR0010	BLOCK {||U_TkUltIter(4, (cAlias1)->ADE_CODIGO, cTransfSQL)}  SIZE 20 // "Dt transferência"
+DEFINE CELL NAME "TKULTITER"	OF oSection2 ALIAS ""	 TITLE STR0011	BLOCK {||U_TkUltIter(1, (cAlias1)->ADE_CODIGO)}  SIZE 20 // "Dt ult interação"
+DEFINE CELL NAME "TKPRZITER"	OF oSection2 ALIAS ""	 TITLE STR0012 	BLOCK {||U_TkUltIter(2, (cAlias1)->ADE_CODIGO)} 	SIZE 20 // "Prazo médio"
 DEFINE CELL NAME "ADE_DTEXPI" 	OF oSection2 ALIAS "ADE" 
 DEFINE CELL NAME "ADE_HREXPI" 	OF oSection2 ALIAS "ADE"
 DEFINE CELL NAME "ADE_STATUS" 	OF oSection2 ALIAS "ADE" SIZE 20	      
@@ -180,7 +180,7 @@ Local dDataUltIter	:= dDataBase
 Local nI			:= 0
 Local aSintetic2 	:= {}
 Local nDiff			:= 0 
-Local cListSU0  := FormatIn( Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
+Local cListSU0  := FormatIn( U_Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
 Local cListSU0E := ""
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -402,7 +402,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkUltIter(nTipo, cCodigo, cTransfSQL, dDataAbertura)
+User Function TkUltIter(nTipo, cCodigo, cTransfSQL, dDataAbertura)
 Local cQuery := ""
 Local cAliasAux	:= ""
 Local cStr	:= ""        

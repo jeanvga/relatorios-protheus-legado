@@ -13,7 +13,7 @@ Relatorio de Alocacoes de Atendentes, por Local e por Recurso
 /*/
 //-------------------------------------------------------------------
 
-Function TECR050( dDataini, dDataFim, cCodTec, cFil)
+User Function TECR050( dDataini, dDataFim, cCodTec, cFil)
 
 Local oReport     
 Private cPerg := "TECR050"

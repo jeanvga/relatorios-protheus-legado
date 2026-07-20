@@ -8,7 +8,7 @@ Relatorio checagem embarque conferencia
 @version 1.0
 /*/
 //---------------------------------------------------------------------------
-Function WMSR325()
+User Function WMSR325()
 Local oReport  // objeto que contem o relatorio
 Local aAreaDCW := DCW->( GetArea() )
 Local aAreaDCX := DCX->( GetArea() )

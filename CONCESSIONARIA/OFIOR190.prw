@@ -24,7 +24,7 @@ Static XPAR17 := "", XPAR18 := "", XPAR19 := "", XPAR20 := "", XPAR21 := "", XPA
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-FUNCTION OFIOR190
+USER FUNCTION OFIOR190
 
 PRIVATE aReturn  := { OemToAnsi(STR0001), 1,OemToAnsi(STR0002), 2, 2, 2,,1 } //"Vendedor"###"Nome"
 Private cAlias ,cNomRel , cPerg , cTitulo, cDesc1, cDesc2 , cDesc3, aOrdem , lHabil := .f. , wnRel , NomeRel
@@ -892,7 +892,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_OR190VALID()
+Static Function FS_OR190VALID()
 
 Local nVal := 0 , nValVar := 0
                            
@@ -965,7 +965,7 @@ Return( .t. )
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_OR1901VALID()
+Static Function FS_OR1901VALID()
 
 Local nVal := 0 , nValVar := 0
 

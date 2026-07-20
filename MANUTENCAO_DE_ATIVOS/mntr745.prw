@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */      
-Function MNTR745()  
+User Function MNTR745()  
 	
 	Private 	nTGHUBJAN := 0                              
 	Private 	nTGHUBFEV := 0
@@ -80,7 +80,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR745IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR745IMP(lEND,WNREL,TITULO,TAMANHO) 
 
 	Local	nPETOTPREa := 0
 	Local	nPETOTMNTa := 0
@@ -342,7 +342,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR745VAL() 
+Static Function MNTR745VAL() 
 
 	If !Empty(MV_PAR02) .AND. !Empty(MV_PAR03)
 		If MV_PAR02 > MV_PAR03
@@ -366,7 +366,7 @@ Return .t.
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function MNTR745TMP()
+Static Function MNTR745TMP()
 	cAliasQry := GetNextAlias()
 	cQuery := " SELECT TRW.TRW_HUB, TRW.TRW_DESHUB, TRH.TRH_DTACID, TRH.TRH_NUMSIN"
 	cQuery += " FROM " + RetSqlName("TRH")+" TRH, " + RetSqlName("TSL")+" TSL, " + RetSqlName("TRW")+" TRW "
@@ -491,7 +491,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R745CAR(cCodSin)
+Static Function R745CAR(cCodSin)
 	Local cAliasTRK := GetNextAlias()
 	Local cQueryTRK
 	Local nPrejuTRK
@@ -532,7 +532,7 @@ Return nPrejuTRK
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R745MNT(cCodSin)
+Static Function R745MNT(cCodSin)
 	Local cAliasMNT := GetNextAlias()
 	Local cQueryMNT
 	Local nSoma
@@ -617,7 +617,7 @@ Return nSoma
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R745HUB(cCodSin)
+Static Function R745HUB(cCodSin)
 	Local cAliasHUB1 := GetNextAlias()
 	Local cAliasHUB2 := GetNextAlias()
 	Local cAliasHUB3 := GetNextAlias()
@@ -749,7 +749,7 @@ Return nSoma
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR745ANO()
+Static Function MNTR745ANO()
 
 	cAno := AllTrim(Str(MV_PAR01))
 	If Len(cAno) != 4

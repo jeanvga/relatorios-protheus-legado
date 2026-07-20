@@ -17,7 +17,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß                          
 /*/
-Function MATR940B()
+User Function MATR940B()
 Local cDesc1        := STR0001
 Local cDesc2        := STR0002
 Local cDesc3        := STR0003
@@ -142,8 +142,8 @@ For nForFilial := 1 to Len( aFilsCalc )
 		Else
 		#ENDIF
 			cIndex	:= CriaTrab(NIL,.F.)
-			cFiltro	:= 'B1_FILIAL == "'+xFilial ("SB1")+" .AND. ' 
-			cFiltro	:= 'B1_DTCORTE>="'+DTOS (MV_PAR01)+'" AND SF3.F3_EMISSAO<="'+DTOS (MV_PAR02)+'" AND "
+			cFiltro	:= 'B1_FILIAL == "'+xFilial ("SB1")+" .AND. '
+			cFiltro	:= 'B1_DTCORTE>="'+DTOS (MV_PAR01)+'" AND SF3.F3_EMISSAO<="'+DTOS (MV_PAR02)+'" AND 
 			cFitro	:= 'B1_COD >= "'+mv_par05+'".And.B1_COD <="'+mv_par06+'"'  
 
 			IndRegua (cAliasSB1, cIndex, SB1->(IndexKey ()),, cFiltro)

@@ -12,7 +12,7 @@ GFER093()
 @since 15/02/12
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER081()
+User Function GFER081()
 	Local oReport
 	Local aArea := GetArea()
 

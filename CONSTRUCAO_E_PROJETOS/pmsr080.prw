@@ -23,7 +23,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function PmsR080()
+User Function PmsR080()
 Local cPerg := "PMR080"
 Local oReport := Nil
 
@@ -475,7 +475,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Pmr080_Imp(oReport, aAuxImp, dStart, dFinish)
+Static Function Pmr080_Imp(oReport, aAuxImp, dStart, dFinish)
 
 Local oProjeto := oReport:Section(1)
 Local oEdtTarefa := oReport:Section(2)

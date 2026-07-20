@@ -15,7 +15,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 */
-Function VEICR570()
+User Function VEICR570()
 Local aParamBox  := {}
 Private aRetSX1  := {}
 Private lNewVend := ( VCF->(FieldPos("VCF_VENVEU")) > 0 ) // Possui campos novos Vendedores

@@ -15,12 +15,12 @@ Rotina que faz a chamada para o relatorio de oportunidades
 @version	P12
 /*/
 //------------------------------------------------------------------------------
-Function CRMA420()
+User Function CRMA420()
 
 ProcRegua( 0 ) 
 IncProc( STR0001 )	// "Só um momento, localizando as oportunidades..." 
 
-FATR010( .T. )		// Relatorio de Oportunidades
+U_FATR010( .T. )		// Relatorio de Oportunidades
 
 Return Nil
 
@@ -40,6 +40,6 @@ MenuDef - Operações que serão utilizadas pela aplicação
 //------------------------------------------------------------------------------
 Static Function MenuDef()
 
-Private aRotina := FWLoadMenuDef( "FATR010" )
+Private aRotina := FWLoadMenuDef( "U_FATR010" )
 
 Return( aRotina )

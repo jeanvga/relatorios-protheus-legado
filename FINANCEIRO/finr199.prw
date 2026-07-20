@@ -20,7 +20,7 @@ Static _oFINR199
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION Finr199(nGerOrig	,nGerValor	,nGerDesc	,nGerJurMul	,nGerCM		,nGerAbLiq,;
+USER FUNCTION Finr199(nGerOrig	,nGerValor	,nGerDesc	,nGerJurMul	,nGerCM		,nGerAbLiq,;
 			     nGerAbImp	,nGerBaixado,nGerMovFin	,nGerComp	,nFilOrig	,nFilValor,;
 			     nFilDesc	,nFilJurMul	,nFilCM		,nFilAbLiq	,nFilAbImp	,nFilBaixado,;
 			     nFilMovFin	,nFilComp	,lEnd		,cCondicao	,cCond2		,aColu,;
@@ -131,7 +131,7 @@ EndIf
 _oFINR199 := FwTemporaryTable():New(cArqTmp)
 _oFINR199:SetFields(aStru)
 
-If FunName() == "FINR190"
+If FunName() == "U_FINR190"
 	//Retirando o DTOS  da chave 
 	cChaveInterFun := StrTran(StrTran(Upper(cChaveInterFun),"DTOS(",""),")","") 
 	_oFINR199:AddIndex("1", Strtokarr2(cChaveInterFun, "+"))
@@ -157,7 +157,7 @@ While NEWSE5->(!Eof()) .And. NEWSE5->E5_FILIAL==xFilial("SE5") .And. &cCondicao 
 
 	DbSelectArea("NEWSE5")
 	// Testa condicoes de filtro
-	If !Fr190TstCond(cFilSe5)
+	If !U_Fr190TstCond(cFilSe5)
 		NEWSE5->(dbSkip())		      // filtro de registros desnecessarios
 		Loop
 	Endif
@@ -202,7 +202,7 @@ While NEWSE5->(!Eof()) .And. NEWSE5->E5_FILIAL==xFilial("SE5") .And. &cCondicao 
 		EndIf
 
 		// Testa condicoes de filtro
-		If !Fr190TstCond(cFilSe5)
+		If !U_Fr190TstCond(cFilSe5)
 			dbSelectArea("NEWSE5")
 			NEWSE5->(dbSkip())		      // filtro de registros desnecessarios
 			Loop
@@ -340,7 +340,7 @@ While NEWSE5->(!Eof()) .And. NEWSE5->E5_FILIAL==xFilial("SE5") .And. &cCondicao 
 			dbSelectArea("NEWSE5")
 			
 			//Testa condicoes de filtro
-			If !Fr190TstCond(cFilSe5) 
+			If !U_Fr190TstCond(cFilSe5) 
 				dbSelectArea("NEWSE5")
 				NEWSE5->(dbSkip())		      // filtro de registros desnecessarios
 				Loop
@@ -647,7 +647,7 @@ dbSelectArea(cArqTmp)
 dbGoTop()
 If !EOF() .and. !BOF()
 	While !Eof()
-		If FunName() == "FINR190"
+		If FunName() == "U_FINR190"
 			If ((MV_MULNATR .and. mv_par11 = 1 .and. mv_par38 = 2 .and. !mv_par39 == 2) .or. (MV_MULNATP .and. mv_par11 = 2 .and. mv_par38 = 2 .and. !mv_par39 == 2) )
 				/*cAnterior := cArqTmp->(E5_NATUREZ)
 				cCondLaco := "E5_NATUREZ"*/
@@ -663,7 +663,7 @@ If !EOF() .and. !BOF()
 		Endif
 		
 		While !Eof() .and. cAnterior == (cArqTmp)->(&cCondLaco)
-			If cCondLaco == "E5_FILIAL+E5_PREFIXO+E5_NUMERO+E5_PARCELA+E5_TIPO" .And. FunName() == "FINR190"
+			If cCondLaco == "E5_FILIAL+E5_PREFIXO+E5_NUMERO+E5_PARCELA+E5_TIPO" .And. FunName() == "U_FINR190"
 				If (cArqTmp)->(E5_NATUREZ) < mv_par05 .Or. (cArqTmp)->(E5_NATUREZ) > mv_par06
 					(cArqTmp)->(dbSkip())
 					Loop

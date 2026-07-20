@@ -1,4 +1,4 @@
-#INCLUDE "Protheus.ch
+#INCLUDE "Protheus.c
 #INCLUDE 'TopConn.ch'
 #INCLUDE 'OGR295.ch'
 
@@ -56,7 +56,7 @@ Relatorio Extrato do Produtor - imprime relatorio conforme dados definidos nos p
 @Uso 	Agro Industria
 @type function
 */
-Function OGR295()	
+User Function OGR295()	
 	
 	Pergunte(cPerg,.f.)
 
@@ -1241,7 +1241,7 @@ Return()
 @return: empty
 */
 
-Function fOgrvldA()
+Static Function fOgrvldA()
 	Local lOk 		:= .t.
 	Local nI		:=0
 	local aAux 	:= Separa(MV_PAR19,';')
@@ -1269,7 +1269,7 @@ Return( lOk )
 @return: empty
 */
 
-Function fOgr295vdB()
+Static Function fOgr295vdB()
 	Local lOk 		:= .t.
 	Local nI		:= 0
 	local aLstSts := gGetStsNJJ() //obtem lista de status
@@ -1301,7 +1301,7 @@ Return( lOk )
 | Referência: Dicionário de dados SX1                                                             |
 +=================================================================================================+ 
 */ 
-Function fOgr295PQU()
+Static Function fOgr295PQU()
 Local lOk := .t., nI,nPos
 Local aLstSts := gGetPQUNJJ() //obtem lista de PARECER
 Local aAux 	 := Separa(MV_PAR23,';')

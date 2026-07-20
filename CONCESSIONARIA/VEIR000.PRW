@@ -8,7 +8,7 @@
 	@author Andre Luis Almeida
 	@since 26/01/2021
 /*/
-Function VEIR000( cGruNeg , cCodCli , cLojCli , cRegPAg , cMunPAg , cUFMPAg , cCodPAg )
+User Function VEIR000( cGruNeg , cCodCli , cLojCli , cRegPAg , cMunPAg , cUFMPAg , cCodPAg )
 Local oReport
 Local aArea   := GetArea()
 Local cAnoIni := strzero(year(dDatabase)-1,4) // Ano corrente e anterior
@@ -27,8 +27,8 @@ Private cP_MunPAg := cMunPAg // Parametros para filtro
 Private cP_UFMPAg := cUFMPAg // Parametros para filtro
 Private cP_CodPAg := cCodPAg // Parametros para filtro
 Private lFazPerg  := Empty( cP_GruNeg + cP_CodCli + cP_LojCli + cP_RegPAg + cP_MunPAg + cP_UFMPAg + cP_CodPAg ) // Se não passou parametro, faz a pergunte
-Private aCulturas := VR0000021_Levanta("VK1",cAnoIni) // Culturas do ano corrente e anterior
-Private aEspecies := VR0000021_Levanta("VK2",cAnoIni) // Especies do ano corrente e anterior
+Private aCulturas := U_VR0000021_Levanta("VK1",cAnoIni) // Culturas do ano corrente e anterior
+Private aEspecies := U_VR0000021_Levanta("VK2",cAnoIni) // Especies do ano corrente e anterior
 //
 If lFazPerg
 	Pergunte("VEIR000",.f.)
@@ -64,8 +64,8 @@ TRFunction():New(oSection1:Cell("VJY_CODIGO"),NIL,"COUNT") // Totalizadores - Qt
 TRFunction():New(oSection1:Cell("VJY_AREPRO"),NIL,"SUM") // Totalizadores - Area Propria
 TRFunction():New(oSection1:Cell("VJY_AREARR"),NIL,"SUM") // Totalizadores - Area Arrendada
 TRFunction():New(oSection1:Cell("VJY_ARETOT"),NIL,"SUM") // Totalizadores - Area Total
-VR0000031_MontaColunas(@oSection1,aCulturas,"C","VK1_ARECUL",.t.) // Culturas
-VR0000031_MontaColunas(@oSection1,aEspecies,"E","VK2_QTDANI",.t.) // Especies Pecuaria
+U_VR0000031_MontaColunas(@oSection1,aCulturas,"C","VK1_ARECUL",.t.) // Culturas
+U_VR0000031_MontaColunas(@oSection1,aEspecies,"E","VK2_QTDANI",.t.) // Especies Pecuaria
 oReport:SetTotalInLine(.f.)
 oReport:SetLandScape()
 oReport:DisableOrientation()
@@ -85,7 +85,7 @@ Local cQuery    := ""
 Local cQAlias   := "SQLVJY"
 Local cQAlAux   := "SQLAUX"
 Local cAnoIni   := strzero(year(dDatabase)-1,4) // ano corrente e anterior
-Local cTitRel   := VR0000051_CarregaVariaveisFiltros()
+Local cTitRel   := U_VR0000051_CarregaVariaveisFiltros()
 //
 If !Empty(cTitRel)
 	oReport:SetTitle( cTitRel )
@@ -95,7 +95,7 @@ cQuery := "SELECT VJY.R_E_C_N_O_ AS RECVJY,"
 cQuery += "       VAM.R_E_C_N_O_ AS RECVAM "
 cQuery += "  FROM "+RetSqlName("VJY")+" VJY"
 cQuery += "  JOIN "+RetSqlName("VAM")+" VAM ON VAM.VAM_FILIAL='"+xFilial("VAM")+"' AND VAM.VAM_IBGE=VJY.VJY_IBGE AND VAM.D_E_L_E_T_=' '"
-cQuery += VR0000061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Propriedades Agricolas
+cQuery += U_VR0000061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Propriedades Agricolas
 dbUseArea( .T., "TOPCONN", TcGenQry( ,, cQuery ), cQAlias, .F., .T. )
 oReport:SetMeter((cQAlias)->(RecCount()))
 oSection1:Init()
@@ -156,7 +156,7 @@ Return Nil
 	@author Andre Luis Almeida
 	@since 28/01/2021
 /*/
-Function VR0000021_Levanta(cTab,cAnoIni)
+User Function VR0000021_Levanta(cTab,cAnoIni)
 Local aRet    := {}
 Local cQuery  := ""
 Local cQAlAux := "SQLAUX"
@@ -199,7 +199,7 @@ Return aClone(aRet)
 	@author Andre Luis Almeida
 	@since 28/01/2021
 /*/
-Function VR0000031_MontaColunas(oSec,aAux,cTp,cCpo,lTotaliza)
+User Function VR0000031_MontaColunas(oSec,aAux,cTp,cCpo,lTotaliza)
 Local nCntFor := 0
 Local cPictur := GetSX3Cache(cCpo,"X3_PICTURE")
 Local nTamanh := GetSX3Cache(cCpo,"X3_TAMANHO")
@@ -217,7 +217,7 @@ Return
 	@author Andre Luis Almeida
 	@since 29/01/2021
 /*/
-Function VR0000041_ValidPerg(cValid)
+Static Function VR0000041_ValidPerg(cValid)
 Local lRet     := .f.
 Local lLimpa01 := .t. // Limpar variaveis pois é somente possivel um parametro por vez
 Local lLimpa02 := .t. // Limpar variaveis pois é somente possivel um parametro por vez
@@ -271,7 +271,7 @@ Return lRet
 	@author Andre Luis Almeida
 	@since 29/01/2021
 /*/
-Function VR0000051_CarregaVariaveisFiltros()
+User Function VR0000051_CarregaVariaveisFiltros()
 Local cTitRel := ""
 If lFazPerg // Utilizou a Pergunte ? --> Se sim, utilizar os Parametros / Se não, utilizar os Parametros passados na chamada do Relatorio
 	cP_GruNeg := MV_PAR01 // Grupo de Negocio
@@ -311,7 +311,7 @@ Return cTitRel
 	@author Andre Luis Almeida
 	@since 29/01/2021
 /*/
-Function VR0000061_Monta_WHERE_SQL()
+User Function VR0000061_Monta_WHERE_SQL()
 Local cQuery := ""
 cQuery += " WHERE VJY.VJY_FILIAL='"+xFilial("VJY")+"'"
 cQuery += IIf(!Empty(cP_CodPAg)," AND VJY.VJY_CODIGO='"+cP_CodPAg+"'","")

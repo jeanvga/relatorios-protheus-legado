@@ -13,7 +13,7 @@ Informe de Fechamento dos caixinhas
 @since	19/07/2006
 /*/
 //-----------------------------------------------------------------------------------------------------
-Function FinR580()
+User Function FinR580()
 Local oReport
 
 oReport := ReportDef()

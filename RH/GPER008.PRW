@@ -38,7 +38,7 @@ Static lTemCCT
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function GPER008(cNomeArq)
+User Function GPER008(cNomeArq)
 
 	Local aArea		:= SRA->(GetArea())
 	Local aOrd    	:= {OemToAnsi(STR0004), OemToAnsi(STR0006), OemToAnsi(STR0007)	} // "Centro de Custo + Matricula"###"Matricula"###"Nome"
@@ -1244,7 +1244,7 @@ Valida existência do período - pergunte Período no GPER008P.
 @version	P12
 @since	18/11/2021
 */
-Function  GpR008Per()
+Static Function  GpR008Per()
 Local aArea 	:= GetArea()
 Local cFil 		:= FWxFilial("RCH")
 Local lRet 		:= .T.	
@@ -1270,7 +1270,7 @@ Seta variável cProcesso para filtro do F3 RCH - pergunte Processo no GPER008P.
 @version	P12
 @since	18/11/2021
 */
-Function Gpr008SetVar()
+Static Function Gpr008SetVar()
 
 cProcesso  	:= &(ReadVar())
 cFilRCJ		:= RCJ->RCJ_FILIAL

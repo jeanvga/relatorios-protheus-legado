@@ -9,10 +9,10 @@ Geração e impressão do mapa de separação fracionado
 @since   03/05/06 - revisão 15/09/14
 /*/
 //-----------------------------------------------------------
-Function WmsR380()
+User Function WmsR380()
 Local oReport	
 	If SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR381()
+		Return U_WMSR381()
 	EndIf	
 	// Interface de impressão
 	oReport := ReportDef()
@@ -48,7 +48,7 @@ Local cPictUM  := PesqPict("SB1","B1_UM")
 	If WmsX312118("D0T","D0T_DESUNI",.T.)
 		TRCell():New(oSection1,'D0T_DESUNI','D0T'    ,/*Titulo*/,/*Picture*/            ,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 	EndIf
-	TRCell():New(oSection1,'DA3_PLACA' ,'DA3'    , STR0025  ,/*Picture*/            ,/*Tamanho*/,/*lPixel*/,  {|| W380Placa()             }  ) // Placa do Veiculo
+	TRCell():New(oSection1,'DA3_PLACA' ,'DA3'    , STR0025  ,/*Picture*/            ,/*Tamanho*/,/*lPixel*/,  {|| U_W380Placa()             }  ) // Placa do Veiculo
 	
 	// Seção 2 - Itens do mapa de separação
 	oSection2 := TRSection():New(oSection1,STR0030,{'SDB','SB1'},,,,,,,,,,,,2) // Itens do Mapa de Separação
@@ -164,11 +164,11 @@ Local nCol      := Iif(oReport:nDevice == 6, 0.5, 0.2)
 		// Busca o código de configuração de endereço e formata sua descrição
 		// (assumindo que todos os endereços possuam a mesma configuração)
 		aEndereco := {}
-		W380DesEnd(@cDesEnd,@cPictEnd,aEndereco,cQryRel)
+		U_W380DesEnd(@cDesEnd,@cPictEnd,aEndereco,cQryRel)
 		
 		// Busca código e descrição do unitizador
 		If WmsArmUnit((cQryRel)->DB_LOCAL)
-			W380DesUni(@cCodUni,@cDesUni)
+			U_W380DesUni(@cCodUni,@cDesUni)
 		EndIf
 	
 		oSection1:Init()
@@ -243,7 +243,7 @@ Return
 // Busca a placa do caminhão que fará o transporte da carga 
 // pertencente ao mapa de separação
 //-----------------------------------------------------------
-Function W380Placa()
+User Function W380Placa()
 Local aAreaAnt  := GetArea()
 Local cPlaca    := ''
 Local cQuery    := ''
@@ -272,7 +272,7 @@ Return cPlaca
 // cCodUni  Código do unitizador
 // cDesUni  Descrição do unitizador
 //-----------------------------------------------------------
-Function W380DesUni(cCodUni,cDesUni)
+User Function W380DesUni(cCodUni,cDesUni)
 Local aAreaAnt  := GetArea()
 Local cQuery    := ''
 Local cAliasNew := ''
@@ -313,7 +313,7 @@ Return
 // Busca o código de configuração de endereço e formata a 
 // descrição do endereço conforme sua configuração
 //-----------------------------------------------------------
-Function W380DesEnd(cDesEnd,cPictEnd,aEndereco,cQryRel)
+User Function W380DesEnd(cDesEnd,cPictEnd,aEndereco,cQryRel)
 Local aAreaAnt  := GetArea()
 Local cQuery    := ''
 Local cAliasNew := GetNextAlias()

@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR320
+User Function OFIOR320
 	Private cAliasSB1      := "SQLSB1"
 	Private cTamB5_LOCALI2 := Space(TamSX3("B5_LOCALI2")[1])
 	Private cTamBZ_LOCALI2 := IIF(SBZ->(FieldPos("BZ_LOCALI2")) > 0, Space(TamSX3("BZ_LOCALI2")[1]), " ")
@@ -224,7 +224,7 @@ Static Function OFR3200026_ImpItensComLocacao(oReport, cGruVei, cGruSrv)
 			cQuery += " 	SB1.B1_GRUPO, "
 			cQuery += " 	SB1.B1_CODITE, "
 			cQuery += " 	SB1.B1_DESC, "
-			cQuery += " 	CASE
+			cQuery += " 	CAS
 			cQuery += " 		WHEN (SBZ.BZ_LOCALI2 IS NULL OR SBZ.BZ_LOCALI2 = '" + cTamBZ_LOCALI2 + "') THEN SB5.B5_LOCALI2 "
 			cQuery += " 		ELSE SBZ.BZ_LOCALI2 "
 			cQuery += " 	END LOCALI2, "

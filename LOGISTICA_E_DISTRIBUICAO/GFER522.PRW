@@ -11,7 +11,7 @@ Relátorio de Reprovações
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER522()
+User Function GFER522()
 	Local oReport
 	Local aArea := GetArea()
 	Private cTabTotMD

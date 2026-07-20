@@ -12,7 +12,7 @@ GFER067()
 @since 13/01/2016
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER067()
+User Function GFER067()
 	Local oReport 		:= NIL                   //objeto que contem o relatorio
 	Local aArea   		:= GetArea()
 	Local lRet    		:= .T.
@@ -327,7 +327,7 @@ Static Function ReportPrint(oReport)
 			//Impressão Oficial
 			If MV_PAR11 == 2
 				GWN->(dbGoTo((cAliasTemp)->RECGWN))
-				GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlacaM)
+				U_GFE52IMPOF(dDataSaida,cHoraSaida,cMotor1,cMotor2,cPlacaD,cPlacaT,cPlacaM)
 			EndIf
 		Else 
 			oSection2:SetHeaderSection(.F.)

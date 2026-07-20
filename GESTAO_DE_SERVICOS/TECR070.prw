@@ -13,7 +13,7 @@
 @version	P12   
 /*/
 //------------------------------------------------------------------------------
-Function TECR070()
+User Function TECR070()
 
 Local aArea := GetArea()	//Guarda a area atual
 Local oReport

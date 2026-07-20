@@ -21,7 +21,7 @@ STATIC cItemOld		:= ""
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function ATFR433()
+User Function ATFR433()
 
 Local oReport
 Local lTReport		:= FindFunction("TRepInUse") .And. TRepInUse()
@@ -329,7 +329,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Afr433PRV(dDataRef,nCurtoPrz,cAliasPrj)
+Static Function Afr433PRV(dDataRef,nCurtoPrz,cAliasPrj)
 Local aArea		:= GetArea()
 Local cCbase	:= (cAliasPrj)->N1_CBASE
 Local cItem		:= (cAliasPrj)->N1_ITEM
@@ -562,7 +562,7 @@ Return aValAvp
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function AFCalcCLP(dDtAvp,dDataCP,nVlBase,nVlConst,cIndAvp,cPerind,nTaxa,nAvpCP,nAvpLP)
+Static Function AFCalcCLP(dDtAvp,dDataCP,nVlBase,nVlConst,cIndAvp,cPerind,nTaxa,nAvpCP,nAvpLP)
 
 Local nValVp		:= 0
 Local nValAvp		:= 0
@@ -606,7 +606,7 @@ Esta função retorna o valor acumulado de executado no projeto imobilizado.
 @version MP912
 /*/
 //-------------------------------------------------------------------
-Function AFVlrExe(cFilProj,cPrjImo,cRevProj,cEtapa,cEtpItem,cTpSld)
+Static Function AFVlrExe(cFilProj,cPrjImo,cRevProj,cEtapa,cEtpItem,cTpSld)
 Local nVlrExec	:= 0
 Local aArea		:= GetArea()
 Local aAreaFNJ	:= {}

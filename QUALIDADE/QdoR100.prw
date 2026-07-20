@@ -15,7 +15,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR100()
+User Function QDOR100()
 Local oReport
 Private cPerg	:= "QDR100"
 
@@ -24,7 +24,7 @@ If TRepInUse()
     oReport := ReportDef()
     oReport:PrintDialog()
 Else
-	Return QDOR100R3() //Executa versão anterior do fonte
+	Return U_QDOR100R3() //Executa versão anterior do fonte
 EndIf
 
 Return
@@ -148,7 +148,7 @@ Return .T.
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR100R3()
+User Function QDOR100R3()
 
 Local cTitulo:= OemToAnsi(STR0001) //"Devolucao de Revisao Anterior"
 Local cDesc1 := OemToAnsi(STR0002) //"Este programa ir  imprimir uma rela‡„o das pendˆncias de "

@@ -13,7 +13,7 @@ Relatório de Estoque em Trânsito por Transportador,
 Apresenta os itens em trânsito por transportador
 
 -------------------------------------------------------------*/
-Function GFER053()
+User Function GFER053()
 	Local oReport
 	Local aArea := GetArea()
 	

@@ -25,7 +25,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR117()
+User Function CTBR117()
 
 Local cFilIni		:= cFilAnt    
 
@@ -37,7 +37,7 @@ Private nTransD	:= 0
 Private aSelFil	:= {}
 
 
-CTBR117R4()
+U_CTBR117R4()
 
 cFilAnt := cFilIni
 Return
@@ -57,7 +57,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR117R4()                                                       
+User Function CTBR117R4()                                                       
 PRIVATE oReport
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -579,7 +579,7 @@ If mv_par10 == 1
 	If MV_PAR17 == 1
 		Ctbr040R4()
 	ElseIf	MV_PAR17 == 2
-		Ctbr043R4()	
+		U_Ctbr043R4()	
 	EndIf
 	Pergunte( "CTR117" , .F. )
 EndIf
@@ -588,7 +588,7 @@ EndIf
 //³ Impressão do Plano de Contas                                 ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 If mv_par11 == 1
-	Ctbr010R4( mv_par03 )
+	U_CTBR00R4( mv_par03 )
 Endif
 
 If lImpTermos 							// Impressao dos Termos

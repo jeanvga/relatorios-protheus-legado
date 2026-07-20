@@ -25,7 +25,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR490(cCLVLIni, cCLVLFim,dDataIni, dDataFim, cMoeda, cSaldo,;
+User Function CTBR490(cCLVLIni, cCLVLFim,dDataIni, dDataFim, cMoeda, cSaldo,;
 			cBook, cContaIni, cContaFim, lCusto, cCustoIni, cCustoFim, lItem,;
 	  		cItemIni, cItemFim,lSalLin,aSelFil)
 	  		
@@ -143,7 +143,7 @@ If lOk
 EndIf
 
 If lOk	
-	CTBR490R4(cCLVLIni, cCLVLFim,dDataIni, dDataFim, cMoeda, cSaldo,;
+	U_CTBR490R4(cCLVLIni, cCLVLFim,dDataIni, dDataFim, cMoeda, cSaldo,;
 			cBook, cContaIni, cContaFim, lCusto, cCustoIni, cCustoFim, lItem,;
 			cItemIni, cItemFim,lSalLin,aSelFil)	
 EndIf
@@ -175,7 +175,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR490R4(cCLVLIni, cCLVLFim,dDataIni, dDataFim, cMoeda, cSaldo,;
+User Function CTBR490R4(cCLVLIni, cCLVLFim,dDataIni, dDataFim, cMoeda, cSaldo,;
 			cBook, cContaIni, cContaFim, lCusto, cCustoIni, cCustoFim, lItem,;
 	  		cItemIni, cItemFim,lSalLin,aSelFil)
 

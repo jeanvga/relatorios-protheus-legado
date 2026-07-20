@@ -53,7 +53,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QIER270(cProg,nMv_par11, nMv_par12,aVetQEK,lImpFic,lEtiqRast,nMv_par03,nMv_par04,nImpr2)
+User Function QIER270(cProg,nMv_par11, nMv_par12,aVetQEK,lImpFic,lEtiqRast,nMv_par03,nMv_par04,nImpr2)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³  Se for chamado pelo cadastro Entradas ou pelo menu, nao passa o vetor com ³ 

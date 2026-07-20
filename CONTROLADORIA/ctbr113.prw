@@ -24,7 +24,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR113()
+User Function CTBR113()
 
 Local WnRel
 Local aCtbMoeda:={}
@@ -657,7 +657,7 @@ If mv_par10 == 1
 EndIf
 
 If mv_par11 == 1
-	Ctbr010(wnRel,mv_par02,mv_par03)
+	U_Ctbr010(wnRel,mv_par02,mv_par03)
 Endif
 
 If lImpTermos 							// Impressao dos Termos

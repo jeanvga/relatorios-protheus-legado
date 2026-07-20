@@ -11,7 +11,7 @@ Relatorio de Despesa de Frete por Classificação de Frete
 @since 16/04/13
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER086()
+User Function GFER086()
 
 	Local oReport
 	Local aArea := GetArea()

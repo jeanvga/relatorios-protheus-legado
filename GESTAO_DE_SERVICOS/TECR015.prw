@@ -9,7 +9,7 @@ Static cPerg 	:= "TECR015"
 Static cLocal 	:= ""
 Static cItemRH	:= ""
 
-Function TECR015()
+User Function TECR015()
 	If SuperGetMV('MV_ORCPRC')  
 		If TFF->( ColumnPos( "TFF_TABXML" ) ) > 0
 			U_TECR015()
@@ -164,7 +164,7 @@ Return
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function getDataXML(cXML)
+Static Function getDataXML(cXML)
 Local aRet 	  	:= {}
 Local oXml 	    := ""
 Local cError	:= ""
@@ -192,7 +192,7 @@ Return aRet
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function At15GerExc()
+Static Function At15GerExc()
 Local cCodOrc	:= MV_PAR01	
 Local cError	:= ""
 Local cWarning	:= ""
@@ -302,7 +302,7 @@ Filtra os locais do orçamento
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function at015Loc()
+Static Function at015Loc()
 Local lRet           := .F.
 Local oBrowse        := Nil
 Local cAls              := GetNextAlias()
@@ -394,7 +394,7 @@ Retorna o local selecionado
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function at015RetLc()
+Static Function at015RetLc()
 
 Return cLocal
 
@@ -408,7 +408,7 @@ Filtra os itens de rh do orçamento
 
 /*/
 //------------------------------------------------------------------
-Function At015PrdRH()
+Static Function At015PrdRH()
 
 Local lRet           := .F.
 Local oBrowse        := Nil
@@ -503,6 +503,6 @@ Retorna o item de RH selecionado
 
 /*/
 //------------------------------------------------------------------
-Function at015RetRH()
+Static Function at015RetRH()
 
 Return cItemRH

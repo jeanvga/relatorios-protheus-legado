@@ -14,7 +14,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CDAR031()
+User Function CDAR031()
 
 Local oReport
 
@@ -249,7 +249,7 @@ aTabela   := CD040AbrIR()
 	
 	cCondicao := 'AH1_FILIAL == "'+xFilial("AH1")+'".And.'
 	cCondicao += 'AH1_FORNEC >= "'+mv_par03+'".And.AH1_FORNEC <="'+mv_par04+'".And.'
-	cCondicao += 'AH1_PRODUT >= "'+mv_par05+'".And.AH1_PRODUT <="'+mv_par06+'"
+	cCondicao += 'AH1_PRODUT >= "'+mv_par05+'".And.AH1_PRODUT <="'+mv_par06+'
 	
 	oReport:Section(1):SetFilter(cCondicao,IndexKey())
 	

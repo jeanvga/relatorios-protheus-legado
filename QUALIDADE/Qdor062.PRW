@@ -16,7 +16,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR062()
+User Function QDOR062()
 Local oReport
 
 If TRepInUse()
@@ -24,7 +24,7 @@ If TRepInUse()
     oReport := ReportDef()
     oReport:PrintDialog()
 Else
-	QDOR062R3() 
+	U_QDOR062R3() 
 EndIf
 
 Return
@@ -212,7 +212,7 @@ Return (.T.)
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR062R3()
+User Function QDOR062R3()
 
 Local cTitulo:= OemToAnsi(STR0001) //"PROTOCOLO DE REEMISSAO DOCUMENTOS"
 Local cDesc1 := OemToAnsi(STR0002) //"Este programa ir  imprimir o Protocolo de Reemiss„o de Documentos"

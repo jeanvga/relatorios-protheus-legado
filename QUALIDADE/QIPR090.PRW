@@ -23,7 +23,7 @@ Static lQLTDispSVR := NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QIPR090
+User Function QIPR090
 	// Define Variaveis
 	Local cAlias     := Alias()
 	Local cTitulo    := OemToAnsi(STR0001) //"Referencia Cruzada : NC x Ordem de Producao"

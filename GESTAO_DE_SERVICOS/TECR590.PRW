@@ -15,7 +15,7 @@ Escala X Cliente ou Contrato
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function TECR590()
+User Function TECR590()
 
 Local cPerg		:= "TECR590"
 Local oReport					//Objeto relatorio TReport
@@ -191,7 +191,7 @@ Escala X Cliente ou Contrato - Cálcula o planejamento realizado
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function AT590TReal(cAlias1)
+Static Function AT590TReal(cAlias1)
 
 local aArea := GetArea()
 Local cRet := IntToHora(SubtHoras( ;
@@ -228,7 +228,7 @@ Escala X Cliente ou Contrato - Cálcula o tempo de manutenção
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function At590TManC(cAlias1)
+Static Function At590TManC(cAlias1)
 Local aArea	:= GetArea()
 Local cRet		:= "00:00"
 

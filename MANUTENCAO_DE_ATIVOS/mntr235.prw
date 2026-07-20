@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNTR235()
+User Function MNTR235()
 
 	Local WNREL      := "MNTR235"
 	Local LIMITE     := 132
@@ -63,7 +63,7 @@ Return NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR235IMP(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR235IMP(lEND,WNREL,TITULO,TAMANHO)
 
 	Local cRODATXT := ""
 	Local nCNTIMPR := 0
@@ -311,7 +311,7 @@ Return NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR235CC(nOpc,cParDe,cParAte,cTabela)
+User Function MNR235CC(nOpc,cParDe,cParAte,cTabela)
 
 	If (Empty(cParDe) .AND. cParAte = 'ZZZZZZZZZZZZZZZZ' ) .OR. (Empty(cParDe) .AND. cParAte = Replicate('Z',TAMSX3('A2_COD')[1]) )
 		Return .t.

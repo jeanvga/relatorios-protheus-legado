@@ -13,7 +13,7 @@
 @return	Nil
 /*/
 //-------------------------------------------------------------------
-Function TECR840( aParams )
+User Function TECR840( aParams )
 
 RpcSetType( 3 ) // Executa sem consumir licença 
 RpcSetEnv( aParams[1],aParams[2], , , "TEC")
@@ -39,7 +39,7 @@ Envio de mails de alertas dos eventos atraves do Job
 @return	Nil
 /*/
 //-------------------------------------------------------------------			      
-Function At840RSndEml() 
+Static Function At840RSndEml() 
 
 Local oServer  
 Local oMessage
@@ -258,7 +258,7 @@ Carrega a lista de emails a serem enviados do evento
 @return	Nil
 /*/
 //-------------------------------------------------------------------		      	  
-Function At840REmlEve(cCodEvento)
+Static Function At840REmlEve(cCodEvento)
 
 Local aEmails 	  	:= {}
 Local cAliasTEY 	:= GetNextAlias()
@@ -296,7 +296,7 @@ Verifica a validação da regra do evento cadastrado
 @return	Nil
 /*/
 //-------------------------------------------------------------------		      	  
-Function At840RVldEve(cAlias)
+Static Function At840RVldEve(cAlias)
 
 Local aArea		:= GetArea()
 Local cTabela		:= (cAlias)->TEQ_TABELA

@@ -15,7 +15,7 @@ Função que irá imprimir o recibo do Adiantamento (FWMsPrinter)
 @version 1.0
 /*/
 //-------------------------------------------------------------------    
-Function JURR069(lAutomato, cNameAuto)
+User Function JURR069(lAutomato, cNameAuto)
 Local aArea := Getarea()
 Local lRet  := .T.
 

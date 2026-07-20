@@ -10,7 +10,7 @@ GFER040()
 @since 21/12/11
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER060()
+User Function GFER060()
 	Local oReport                   //objeto que contem o relatorio
 	Local aArea := GetArea()
 
@@ -195,7 +195,7 @@ Função que processa a regua de progressão
 
 
 --------------------------------------------------------*/
-Function GFEProcPr(aParam)
+Static Function GFEProcPr(aParam)
 Local cAlias
 
 Processa( {|| cAlias := GFEBIPRAZO(aParam) }, "Aguarde...", "Exportando Prazo de Entrega...",.F.)
@@ -207,7 +207,7 @@ Função que cria a Tamp-table do Prazo de entrega
 
 
 --------------------------------------------------------*/
-Function GFEBITtPr()
+Static Function GFEBITtPr()
 	Local aTT        := Nil
 	Local cTTBIPrazo := Nil
 
@@ -278,7 +278,7 @@ GFEBIPRAZO(aParam)
 @since 19/12/11
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFEBIPRAZO(aParam)
+Static Function GFEBIPRAZO(aParam)
 Local aCampos := Array(50)
 Local cFiltro := ""
 Local aStruct := geraStruct("GW1")
@@ -295,7 +295,7 @@ cQuery += " WHERE GW1.GW1_DTEMIS >= '" + DtoS(aParam[1]) + "' AND GW1.GW1_DTEMIS
 SqlToTrb(cQuery, aStruct, cAliGW1N)
 
 // verifica se a função de relatorio está no stack, se estiver não executa a função de cração da tabela, pois a mesma já foi criada
-If !IsInCallStack("GFER060")
+If !IsInCallStack("U_GFER060")
 	cAliasPr := GFEBITtPr()
 EndIf
 
@@ -307,7 +307,7 @@ While !(cAliGW1N)->( Eof() )
 
 	IncProc()
 	aCampos    := Array(50)
-    If IsInCallStack("GFER060")
+    If IsInCallStack("U_GFER060")
     	aCampos[1] := cEmpAnt
 	    aCampos[2] := (cAliGW1N)->GW1_FILIAL
     Else

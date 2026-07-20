@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */      
-Function MNTR390()  
+User Function MNTR390()  
 	
 	Private nAnoSEL1 := 0
 	Private nAnoSEL2 := 0
@@ -238,7 +238,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR390IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR390IMP(lEND,WNREL,TITULO,TAMANHO) 
 	Local nI
 	Private cRODATXT := ""
 	Private nCNTIMPR := 0     
@@ -615,7 +615,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R390DIFDT() 
+Static Function R390DIFDT() 
 
 	If !Empty(MV_PAR01) .AND. !Empty(MV_PAR02)
 		If (MV_PAR01 + 2) < MV_PAR02
@@ -643,7 +643,7 @@ Return .T.
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function MNTR390TMP()
+Static Function MNTR390TMP()
 	cAliasQry := GetNextAlias()
 
 	cQuery := " SELECT TRX.TRX_DTINFR, TRX.TRX_DTREC, TRX.TRX_MULTA, TSH.TSH_CODINF, TSH.TSH_FLGTPM, TRX.TRX_VALPAG "
@@ -848,7 +848,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR390ANO(nPar)
+Static Function MNR390ANO(nPar)
 
 	cAno := AllTrim(Str(IF(nPar==1,MV_PAR01,MV_PAR02)))
 	If Len(cAno) != 4

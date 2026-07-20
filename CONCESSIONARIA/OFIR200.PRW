@@ -10,7 +10,7 @@ Impressão DEF Detalhado (especifico) por Campo - VCV - Histórico DEF Analitico
 @version 1.0
 @return NIL
 /*/
-Function OFIR200( cFilDEF , cCodDEF , dDatDEF )
+User Function OFIR200( cFilDEF , cCodDEF , dDatDEF )
 Local oReport
 Default cFilDEF := ""
 Default cCodDEF := "" 

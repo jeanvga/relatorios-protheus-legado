@@ -18,7 +18,7 @@
 
 //----------------------------------RELEASE 4---------------------------------------//
 
-Function PMSR310( aArrayFlx, aTotais, nPeriodo)
+User Function PMSR310( aArrayFlx, aTotais, nPeriodo)
 
 	If PMSBLKINT()
 		Return Nil
@@ -338,7 +338,7 @@ Return
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function PMR310_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
+Static Function PMR310_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
 Local aPeriodos := {	STR0003,; //"Diario"
 						STR0004,; //"Semanal"
 						STR0005,; //"Decendial"

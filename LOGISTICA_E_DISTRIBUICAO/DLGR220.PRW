@@ -10,11 +10,11 @@ Relação de operações executadas por um funcionário
 @since   17/10/06 - revisão 18/09/14
 /*/
 //----------------------------------------------------------
-Function DLGR220()
+User Function DLGR220()
 Local oReport
 
 If SuperGetMv("MV_WMSNEW",.F.,.F.)
-	Return WMSR220()
+	Return U_WMSR220()
 EndIf
 
 //Interface de Impressão

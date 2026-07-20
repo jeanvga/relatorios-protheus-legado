@@ -24,7 +24,7 @@ Static lQLTDispSVR := Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
 
-Function QNCR060(nRegImp)
+User Function QNCR060(nRegImp)
 
 	Private nLastKey := 0
 	Private cPerg    := "QNR060"
@@ -301,11 +301,11 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 	Endif
 	
 	If lSigiloso
-		QNCR060LIN("T",nLig,30,OemToAnsi(STR0040),oFont10n)		// "Dados Sigilosos"
+		U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0040),oFont10n)		// "Dados Sigilosos"
 		nLig += 40
-		QNCR060LIN("B",,,,,,OemToAnsi(STR0040),nLig,30,nLig+100,2350)	// "Dados Sigilosos"
+		U_QNCR060LIN("B",,,,,,OemToAnsi(STR0040),nLig,30,nLig+100,2350)	// "Dados Sigilosos"
 		nLig += 40
-		QNCR060LIN("T",nLig,50,OemToAnsi(STR0041 + AllTrim(Posicione("QAA",1, QI3->QI3_FILMAT+QI3->QI3_MAT,"QAA_NOME")) + STR0042 ),oFont10)	// "Acesso permitido a " ### " e aos responsáveis pelas etapas"
+		U_QNCR060LIN("T",nLig,50,OemToAnsi(STR0041 + AllTrim(Posicione("QAA",1, QI3->QI3_FILMAT+QI3->QI3_MAT,"QAA_NOME")) + STR0042 ),oFont10)	// "Acesso permitido a " ### " e aos responsáveis pelas etapas"
 		nLig += 40
 	Else
 		//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -322,33 +322,33 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 			
 			If mv_par14 == 1
 				If Len(aTxtDet) > 0
-					QNCR060LIN("T",nLig,30,OemToAnsi(STR0023),oFont10n) // "Descricao Detalhada"
+					U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0023),oFont10n) // "Descricao Detalhada"
 					nLig += 110
 					nLig2 := 540+(Len(aTxtDet)*40)+200
 					nLig2 := If(nLig2>=2900,2930,nLig2)
 					nLig2 += 180                   
-					QNCR060LIN("B",,,,,,OemToAnsi(STR0023),nLig,30,nLig2,2350)// "Descricao Detalhada"
+					U_QNCR060LIN("B",,,,,,OemToAnsi(STR0023),nLig,30,nLig2,2350)// "Descricao Detalhada"
 					nLig1 := nLig 	// Pula de 40 em 40
 					nLig += 20
 					nColT := 1
 					For nT:=1 to Len(aTxtDet)
-						QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0023)) // "Descricao Detalhada"
+						U_QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0023)) // "Descricao Detalhada"
 						nLig+=40
 					Next
 					nLig+=40
 				Endif
 			Else			
 				If Len(aTxtDet) > 0
-					QNCR060LIN("T",nLig,30,OemToAnsi(STR0023),oFont10n) // "Descricao Detalhada"
+					U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0023),oFont10n) // "Descricao Detalhada"
 					nLig += 40
 					nLig2 := 540+(Len(aTxtDet)*40)+80
 					nLig2 := If(nLig2>=2900,2930,nLig2)
-					QNCR060LIN("B",,,,,,OemToAnsi(STR0023),nLig,30,nLig2,2350)// "Descricao Detalhada"
+					U_QNCR060LIN("B",,,,,,OemToAnsi(STR0023),nLig,30,nLig2,2350)// "Descricao Detalhada"
 					nLig1 := nLig 	// Pula de 40 em 40
 					nLig += 20
 					nColT := 1
 					For nT:=1 to Len(aTxtDet)
-						QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0023)) // "Descricao Detalhada"
+						U_QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0023)) // "Descricao Detalhada"
 						nLig+=40
 					Next
 					nLig+=40
@@ -370,21 +370,21 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 				Endif
 
 				nLig += 50
-				QNCR060LIN("T",nLig,30,OemToAnsi(STR0024),oFont10n)	// "Possiveis Causas"
+				U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0024),oFont10n)	// "Possiveis Causas"
 				nLig += 40
 				nLigf := nLig+(40*Len(aCausas))+80
 				nLigf := If(nLigf>=2900,2930,nLigf)
-				QNCR060LIN("B",,,,,,,nLig,30,nLigf,2350)
+				U_QNCR060LIN("B",,,,,,,nLig,30,nLigf,2350)
 
 				nLig1 := nLig
 				nLig += 20
 
-				QNCR060LIN("T",nLig,  40,OemToAnsi(STR0001),oFont10n)	// "Sequencia"
-				QNCR060LIN("T",nLig, 310,OemToAnsi(STR0002),oFont10n)	// "Descricao"
+				U_QNCR060LIN("T",nLig,  40,OemToAnsi(STR0001),oFont10n)	// "Sequencia"
+				U_QNCR060LIN("T",nLig, 310,OemToAnsi(STR0002),oFont10n)	// "Descricao"
 
 				nLig += 40
-				QNCR060LIN("L",,,,,,,nLig ,30 ,nLig ,2350)
-				QNCR060LIN("L",,,,,,,nLig1,300,nLigf, 300)
+				U_QNCR060LIN("L",,,,,,,nLig ,30 ,nLig ,2350)
+				U_QNCR060LIN("L",,,,,,,nLig1,300,nLigf, 300)
 																	
 				nLig1 := nLig 	// Pula de 40 em 40
 				nLig += 20
@@ -392,8 +392,8 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 
 				For nA:=1 to Len(aCausas)
 
-					QNCR060LIN("T",nLig,  50,aCausas[nA,1],oFont10,Len(aCausas)-nA+1,OemToAnsi(STR0024),,,,,.T.)	// "Possiveis Causas"
-					QNCR060LIN("T",nLig, 310,aCausas[nA,2],oFont10,Len(aCausas)-nA+1,OemToAnsi(STR0024),,,,,.T.)	// "Possiveis Causas"
+					U_QNCR060LIN("T",nLig,  50,aCausas[nA,1],oFont10,Len(aCausas)-nA+1,OemToAnsi(STR0024),,,,,.T.)	// "Possiveis Causas"
+					U_QNCR060LIN("T",nLig, 310,aCausas[nA,2],oFont10,Len(aCausas)-nA+1,OemToAnsi(STR0024),,,,,.T.)	// "Possiveis Causas"
 										
 					nLig+=40
 				Next
@@ -420,7 +420,7 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 				Endif
 
 				nLig += 50
-				QNCR060LIN("T",nLig,30,OemToAnsi(STR0025),oFont10n)	// "Acoes"
+				U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0025),oFont10n)	// "Acoes"
 				nLig += 40
 				nLin := 0
 				For nA:=1 to Len(aEtapas)
@@ -430,33 +430,33 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 				Next
 				nLigf := nLig+(40*(Len(aEtapas)+nLin))+80
 				nLigf := If(nLigf>=2900,2930,nLigf)
-				QNCR060LIN("B",,,,,,,nLig,30,nLigf,2350)
+				U_QNCR060LIN("B",,,,,,,nLig,30,nLigf,2350)
 
 				nLig1 := nLig
 				nLig += 20
 
-				QNCR060LIN("T",nLig,  40,OemToAnsi(STR0021),oFont10n)	// "Responsavel"
-				QNCR060LIN("T",nLig,  925,OemToAnsi(STR0034),oFont10n)	// "Previsao"
-				QNCR060LIN("T",nLig, 1175,OemToAnsi(STR0035),oFont10n)	// "Conclusao"
-				QNCR060LIN("T",nLig, 1425,OemToAnsi(STR0002),oFont10n)	// "Descricao"
+				U_QNCR060LIN("T",nLig,  40,OemToAnsi(STR0021),oFont10n)	// "Responsavel"
+				U_QNCR060LIN("T",nLig,  925,OemToAnsi(STR0034),oFont10n)	// "Previsao"
+				U_QNCR060LIN("T",nLig, 1175,OemToAnsi(STR0035),oFont10n)	// "Conclusao"
+				U_QNCR060LIN("T",nLig, 1425,OemToAnsi(STR0002),oFont10n)	// "Descricao"
 																	
 				nLig += 40
-				QNCR060LIN("L",,,,,,,nLig ,30  ,nLig ,2350)
-				QNCR060LIN("L",,,,,,,nLig1,915 ,nLigf, 915)
-				QNCR060LIN("L",,,,,,,nLig1,1165,nLigf,1165)
-				QNCR060LIN("L",,,,,,,nLig1,1415,nLigf,1415)
+				U_QNCR060LIN("L",,,,,,,nLig ,30  ,nLig ,2350)
+				U_QNCR060LIN("L",,,,,,,nLig1,915 ,nLigf, 915)
+				U_QNCR060LIN("L",,,,,,,nLig1,1165,nLigf,1165)
+				U_QNCR060LIN("L",,,,,,,nLig1,1415,nLigf,1415)
 
 				nLig1 := nLig 	// Pula de 40 em 40
 				nLig += 20
 				nColT := 1
 
 				For nA:=1 to Len(aEtapas)
-					QNCR060LIN("T",nLig,  40,PADR(QA_NUSR(aEtapas[nA,1],aEtapas[nA,2],.F.),37),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
-					QNCR060LIN("T",nLig, 925,PADR(DTOC(aEtapas[nA,3]),10),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
-					QNCR060LIN("T",nLig,1175,PADR(DTOC(aEtapas[nA,4]),10),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
-					QNCR060LIN("T",nLig,1425,PADR(aEtapas[nA,5],40),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
+					U_QNCR060LIN("T",nLig,  40,PADR(QA_NUSR(aEtapas[nA,1],aEtapas[nA,2],.F.),37),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
+					U_QNCR060LIN("T",nLig, 925,PADR(DTOC(aEtapas[nA,3]),10),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
+					U_QNCR060LIN("T",nLig,1175,PADR(DTOC(aEtapas[nA,4]),10),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
+					U_QNCR060LIN("T",nLig,1425,PADR(aEtapas[nA,5],40),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
 					If Len(Alltrim(aEtapas[nA,5])) > 40
-						QNCR060LIN("T",nLig+=40,1425,SUBSTR(aEtapas[nA,5],41,10),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
+						U_QNCR060LIN("T",nLig+=40,1425,SUBSTR(aEtapas[nA,5],41,10),oFont10,Len(aEtapas)-nA+1,OemToAnsi(STR0025),,,,,,,.T.)	// "Acoes"
 					Endif							
 					nLig+=40
 				Next
@@ -477,16 +477,16 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 
 			If Len(aTxtDet) > 0
 				nLig += 50
-				QNCR060LIN("T",nLig,30,OemToAnsi(STR0027),oFont10n,,OemToAnsi(STR0027)) // "Resultado Esperado"
+				U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0027),oFont10n,,OemToAnsi(STR0027)) // "Resultado Esperado"
 				nLig += 40
 				nLig2:= nLig+(Len(aTxtDet)*40)+80
 				nLig2:= If(nLig2>=2900,2930,nLig2)
-				QNCR060LIN("B",,,,,,OemToAnsi(STR0027),nLig,30,nLig2,2350) // "Resultado Esperado"
+				U_QNCR060LIN("B",,,,,,OemToAnsi(STR0027),nLig,30,nLig2,2350) // "Resultado Esperado"
 				nLig1 := nLig 	// Pula de 40 em 40
 				nLig += 20
 				nColT := 1
 				For nT:=1 to Len(aTxtDet)
-					QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0027)) // "Resultado Esperado"
+					U_QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0027)) // "Resultado Esperado"
 					nLig+=40
 				Next
 				nLig+=40
@@ -507,16 +507,16 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 
 			If Len(aTxtDet) > 0
 				nLig += 50
-				QNCR060LIN("T",nLig,30,OemToAnsi(STR0028),oFont10n,,OemToAnsi(STR0028)) // "Resultado Atingido"
+				U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0028),oFont10n,,OemToAnsi(STR0028)) // "Resultado Atingido"
 				nLig += 40
 				nLig2:= nLig+(Len(aTxtDet)*40)+80
 				nLig2:= If(nLig2>=2900,2930,nLig2)
-				QNCR060LIN("B",,,,,,OemToAnsi(STR0028),nLig,30,nLig2,2350) // "Resultado Atingido"
+				U_QNCR060LIN("B",,,,,,OemToAnsi(STR0028),nLig,30,nLig2,2350) // "Resultado Atingido"
 				nLig1 := nLig 	// Pula de 40 em 40
 				nLig += 20
 				nColT := 1
 				For nT:=1 to Len(aTxtDet)
-					QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0028)) // "Resultado Atingido"
+					U_QNCR060LIN("T",nLig,50,aTxtDet[nT],oFont10,Len(aTxtDet)-nT+1,OemToAnsi(STR0028)) // "Resultado Atingido"
 					nLig+=40
 				Next
 				nLig+=40
@@ -541,7 +541,7 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 				Enddo
 				If Len(aFichas) > 0
 					nLig += 50
-					QNCR060LIN("T",nLig,30,OemToAnsi(STR0029),oFont10n)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
+					U_QNCR060LIN("T",nLig,30,OemToAnsi(STR0029),oFont10n)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
 					nLig += 40
 					nLin := 0
 					For nA:=1 to Len(aFichas)
@@ -551,34 +551,34 @@ While QI3->(!EOF()) .And. &cInicio <= cFim
 					Next
 					nLigf := nLig+(40*(Len(aFichas)+nLin))+80
 					nLigf := If(nLigf>=2900,2930,nLigf)
-					QNCR060LIN("B",,,,,,,nLig,30,nLigf,2350)
+					U_QNCR060LIN("B",,,,,,,nLig,30,nLigf,2350)
 
 					nLig1 := nLig
 					nLig += 20
 
-					QNCR060LIN("T",nLig,  40,OemToAnsi(STR0004),oFont10n)	// "No. FNC Rv"
-					QNCR060LIN("T",nLig, 370,OemToAnsi(STR0005),oFont10n)	// "Originador"
-					QNCR060LIN("T",nLig,1175,OemToAnsi(STR0006),oFont10n)	// "Abertura"
-					QNCR060LIN("T",nLig,1425,OemToAnsi(STR0033),oFont10n)	// "Descricao"
+					U_QNCR060LIN("T",nLig,  40,OemToAnsi(STR0004),oFont10n)	// "No. FNC Rv"
+					U_QNCR060LIN("T",nLig, 370,OemToAnsi(STR0005),oFont10n)	// "Originador"
+					U_QNCR060LIN("T",nLig,1175,OemToAnsi(STR0006),oFont10n)	// "Abertura"
+					U_QNCR060LIN("T",nLig,1425,OemToAnsi(STR0033),oFont10n)	// "Descricao"
 																	
 					nLig += 40
-					QNCR060LIN("L",,,,,,,nLig,30,nLig,2350)
+					U_QNCR060LIN("L",,,,,,,nLig,30,nLig,2350)
 
-					QNCR060LIN("L",,,,,,,nLig1, 360,nLigf, 360)
-					QNCR060LIN("L",,,,,,,nLig1,1165,nLigf,1165)
-					QNCR060LIN("L",,,,,,,nLig1,1415,nLigf,1415)
+					U_QNCR060LIN("L",,,,,,,nLig1, 360,nLigf, 360)
+					U_QNCR060LIN("L",,,,,,,nLig1,1165,nLigf,1165)
+					U_QNCR060LIN("L",,,,,,,nLig1,1415,nLigf,1415)
 																	
 					nLig1 := nLig 	// Pula de 40 em 40
 					nLig += 20
 					nColT := 1
 
 					For nA:=1 to Len(aFichas)
-						QNCR060LIN("T",nLig,  40,Transform(aFichas[nA,1],PesqPict("QI2","QI2_FNC"))+" "+aFichas[nA,2],oFont06 ,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
-						QNCR060LIN("T",nLig, 370,Padr(QA_NUSR(aFichas[nA,3],aFichas[nA,4],.F.),37),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
-						QNCR060LIN("T",nLig,1175,PADR(DTOC(aFichas[nA,5]),10),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
-						QNCR060LIN("T",nLig,1425,PADR(aFichas[nA,6],40),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
+						U_QNCR060LIN("T",nLig,  40,Transform(aFichas[nA,1],PesqPict("QI2","QI2_FNC"))+" "+aFichas[nA,2],oFont06 ,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
+						U_QNCR060LIN("T",nLig, 370,Padr(QA_NUSR(aFichas[nA,3],aFichas[nA,4],.F.),37),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
+						U_QNCR060LIN("T",nLig,1175,PADR(DTOC(aFichas[nA,5]),10),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
+						U_QNCR060LIN("T",nLig,1425,PADR(aFichas[nA,6],40),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
 						If Len(Alltrim(aFichas[nA,6])) > 40
-							QNCR060LIN("T",nLig+=40,1425,SUBSTR(aFichas[nA,6],41,10),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
+							U_QNCR060LIN("T",nLig+=40,1425,SUBSTR(aFichas[nA,6],41,10),oFont10,Len(aFichas)-nA+1,OemToAnsi(STR0029),,,,,,.T.)	// "Ficha Ocorrencias/Nao-conformidades Relacionadas"
 						Endif
 						nLig+=40
 					Next 
@@ -682,7 +682,7 @@ Return Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QNCR060LIN(cTipo,nLin,nCol,cTexto,oFontT,nBoxTam,cTextCab,nBoxTamLI,nBoxTamCI,nBoxTamLF,nBoxTamCF,lCabec1,lCabec2,lCabec3)
+User Function QNCR060LIN(cTipo,nLin,nCol,cTexto,oFontT,nBoxTam,cTextCab,nBoxTamLI,nBoxTamCI,nBoxTamLF,nBoxTamCF,lCabec1,lCabec2,lCabec3)
 Local nLig1      := 0
 Local nColEmp    := 550
 Default nBoxTam  := 0

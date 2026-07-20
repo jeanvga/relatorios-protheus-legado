@@ -19,7 +19,7 @@ Static lQLTDispSVR := NIL
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function Qier040()
+User Function Qier040()
 
 	Local oReport	
 

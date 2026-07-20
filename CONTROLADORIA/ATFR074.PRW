@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                                
-Function ATFR074()
+User Function ATFR074()
 Local oReport   
 
 oReport := ReportDef()
@@ -412,7 +412,7 @@ Case nTipo == 1
 	cClauses += "	N3_ITEM, " + chr(13) + chr(10)
 	cClauses += "	N3_TIPO, " + chr(13) + chr(10)
 	cClauses += "	NX_DTMOV, " + chr(13) + chr(10)
-	cClauses += "	N3_TPSALDO
+	cClauses += "	N3_TPSALD
 	
 Case nTipo == 2
 

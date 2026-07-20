@@ -16,7 +16,7 @@ Edital de convocacao para eleicoes CIPA
 @return  Null, Sempre nulo
 /*/
 //-------------------------------------------------------------------
-Function MDTR924(cCodMandato,cCliente,cLoja)
+User Function MDTR924(cCodMandato,cCliente,cLoja)
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
 
@@ -584,7 +584,7 @@ Funcao que valida mandato.
 @return  Lógico, Indica se o mandato é valido ou não
 /*/
 //-------------------------------------------------------------------
-Function MDT924MAND()
+Static Function MDT924MAND()
 
 If lSigaMdtps
 	If Empty(mv_par03)

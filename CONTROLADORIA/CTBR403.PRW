@@ -27,14 +27,14 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR403( cNomeConf )
+User Function CTBR403( cNomeConf )
 	PRIVATE titulo		:= ""
 	Private nomeprog	:= "CTBR403"
 	Private oReport		:= Nil
 	Private cPlano		:= "01" // Usado pela consulta padrao CV01
 	Private cCodigo		:= ""   // Usado pela consulta padrao CV01
 
-	CTBR403R4( cNomeConf )
+	U_CTBR403R4( cNomeConf )
 
 Return
 
@@ -53,7 +53,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR403R4( cNomeConf )
+User Function CTBR403R4( cNomeConf )
 	//Cria matriz para armazenar os parametros do filtro por entidades
 	Local  nTam_CPOCHV 	:= 0
 	Local  cQuery 		:= ''
@@ -648,7 +648,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr403Valid(cSetOfBook)
+Static Function Ctr403Valid(cSetOfBook)
 
 	Local aSaveArea:= GetArea()
 	Local lRet		:= .T.
@@ -731,7 +731,7 @@ RETURN CtCGCCabTR(,,,,,dDataFim,titulo,,,,,oReport,,,,,,,,,,dDataIni)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function R403PROC(aEntdIni,aEntdFim,dDataIni,dDataFim,cCodCubo,cMoeda,cTpSald,aSelFil,cTmpCT2Fil)
+Static Function R403PROC(aEntdIni,aEntdFim,dDataIni,dDataFim,cCodCubo,cMoeda,cTpSald,aSelFil,cTmpCT2Fil)
 	Local nY		:= 0
 	Local nEntidade	:= Len(aEntdIni)
 	Local cQry		:= ""

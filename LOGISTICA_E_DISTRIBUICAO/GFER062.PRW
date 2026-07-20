@@ -6,7 +6,7 @@ Relatório de Tarifas das Tabelas de Frete
 @Since 15/10/2014
 @Version 1.0
 /*/ 
-Function GFER062()
+User Function GFER062()
 	Local   oReport 
 	 
 	If TRepInUse() 
@@ -30,7 +30,7 @@ Static Function ReportDef()
 	ExpC5 : Descricao 
 	*/
 	
-	oReport := TReport():New("GFER062","Listagem de Tarifas de Frete","GFER062",{|oReport|Iif(GFR63VLPER("GFER062",.F.),ReportPrint(oReport),oReport:CancelPrint())})
+	oReport := TReport():New("GFER062","Listagem de Tarifas de Frete","GFER062",{|oReport|Iif(U_GFR63VLPER("GFER062",.F.),ReportPrint(oReport),oReport:CancelPrint())})
 	oReport:SetLandscape()
 	oReport:HideParamPage()
 	oReport:SetTotalInLine(.F.)
@@ -172,7 +172,7 @@ Static Function ReportPrint(oReport)
 		cQuery += "                AND GV1.GV1_CDCOMP = '"+cComp+"'                                      "
 	EndIf                   
 	cQuery += "              INNER JOIN "+RetSQLName("GV2")+" GV2                                     "
-	cQuery += "                   ON GV2.GV2_FILIAL = GV1.GV1_FILIAL
+	cQuery += "                   ON GV2.GV2_FILIAL = GV1.GV1_FILIA
 	cQuery += "                  AND GV2.GV2_CDCOMP = GV1.GV1_CDCOMP                                     "
 	cQuery += "                  AND GV2.D_E_L_E_T_ = ''                                                 "
 	cQuery += "              INNER JOIN "+RetSQLName("GVA")+" GVA                                     "
@@ -186,7 +186,7 @@ Static Function ReportPrint(oReport)
 	cQuery += "                    AND GV4.GV4_CDTPOP = GV9_CDTPOP                                       "
 	cQuery += "                    AND GV4.D_E_L_E_T_ = ''                                               "               
 	cQuery += "               LEFT JOIN "+RetSQLName("GUB")+" GUB                                     "               
-	cQuery += "                     ON GUB.GUB_FILIAL = GV9.GV9_FILIAL
+	cQuery += "                     ON GUB.GUB_FILIAL = GV9.GV9_FILIA
 	cQUery += "                    AND GUB.GUB_CDCLFR = GV9.GV9_CDCLFR                                   "
 	cQuery += "                    AND GUB.D_E_L_E_T_ = ''                                               "               
 	cQuery += "             WHERE  GV9.GV9_SIT = '2' AND                               "
@@ -236,7 +236,7 @@ Função busca e retorna a informação da rota passada como parâmetro
 (examples)
 @see (links_or_references)
 /*/
-Function GFEA62ROTA(cCdEmit,cNrTab,cNrNeg,cCdFxTv,cRota)
+Static Function GFEA62ROTA(cCdEmit,cNrTab,cNrNeg,cCdFxTv,cRota)
 	Local cRetorno  := ""              
 	Local cRetOri   := ""     
 	Local cRetDes   := ""  

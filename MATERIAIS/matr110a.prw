@@ -13,7 +13,7 @@ alternativo com o objeto TmsPrinter
 
 ---------------------------------------------------------------------------------------------*/
 
-Function Matr110a(cNumPed)
+User Function Matr110a(cNumPed)
 
 DEFAULT cNumPed		:= ""
 Private _cAlias		:= GetNextAlias()
@@ -390,7 +390,7 @@ If cPaisLoc == "BRA"
 	cQuery += " SC7.C7_ICMSRET,"
 EndIf
 cQuery += " SA2.A2_COD, SA2.A2_NOME, SA2.A2_END, SA2.A2_BAIRRO, SA2.A2_EST, SA2.A2_MUN, SA2.A2_CEP,"
-cQuery += " SA2.A2_CGC, SA2.A2_INSCR, SA2.A2_TEL, SA2.A2_FAX, SA2.A2_DDD, 
+cQuery += " SA2.A2_CGC, SA2.A2_INSCR, SA2.A2_TEL, SA2.A2_FAX, SA2.A2_DDD,
 If ValType(mv_par10) == "N" .And. mv_par10 == 1
 	cQuery += " SA5.A5_CODPRF,"
 Else 

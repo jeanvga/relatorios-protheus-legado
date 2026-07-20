@@ -10,7 +10,7 @@ Relatorio de Programacao de Eventos da SIPAT
 @since   12/07/07
 /*/
 //-------------------------------------------------------------------
-Function MDTR950()
+User Function MDTR950()
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
 	Local lCipatr := SuperGetMv("MV_NG2NR31" , .F. , "2") == "1"

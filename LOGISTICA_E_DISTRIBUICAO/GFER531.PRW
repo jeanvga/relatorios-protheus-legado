@@ -10,7 +10,7 @@ Relátorio de Ocorrências de Movimentação
 @version 1.0 
 /*/
 //-------------------------------------------------------------------
-Function GFER531()
+User Function GFER531()
 	Local oReport
 	Local aArea := GetArea()
 	Private cTabTotMD

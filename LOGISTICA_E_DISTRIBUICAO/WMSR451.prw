@@ -10,10 +10,10 @@ Montagem da tela de processamento
 @since     22/08/2013
 /*/
 //------------------------------------------------------------------------------------------
-Function WMSR451()
+User Function WMSR451()
 Local oReport
 	If !SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR450()
+		Return U_WMSR450()
 	EndIf	
 	oReport:= ReportDef()
 	oReport:PrintDialog()

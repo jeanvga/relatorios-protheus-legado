@@ -19,7 +19,7 @@ CNTA121 e durante a impressão será feita a quebra por planilha.
 @since 26/08/2013
 /*/
 //-------------------------------------------------------------------
-Function CNTR031(cNumMed)
+User Function CNTR031(cNumMed)
 Local oReport 	:= NIL
 Default cNumMed := ""
 

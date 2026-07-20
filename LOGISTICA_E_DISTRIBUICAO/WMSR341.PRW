@@ -11,10 +11,10 @@ Relatorio de analise de carga x pedido
 @version 1.0
 /*/
 //---------------------------------------------------------------------------
-Function WmsR341()
+User Function WmsR341()
 Local oReport
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
-		Return WmsR340()
+		Return U_WmsR340()
 	EndIf	
 
 	// Interface de impressao

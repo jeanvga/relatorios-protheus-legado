@@ -10,7 +10,7 @@ Relatorio de Bens Penhorados
 @return .T.
 /*/
 //---------------------------------------------------------------------
-Function MNTR915()
+User Function MNTR915()
     
     Local aNGBEGINPRM  := NGBEGINPRM()
     
@@ -79,7 +79,7 @@ Chamada do Relatorio
 @return nil
 /*/
 //---------------------------------------------------------------------
-Function MNTR915IMP(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR915IMP(lEND,WNREL,TITULO,TAMANHO)
 
     Local nI
     // [LGPD] Se as funcionalidades, referentes à LGPD, podem ser utilizadas
@@ -226,7 +226,7 @@ Valida o parametro ate data
 @return .T.
 /*/
 //---------------------------------------------------------------------
-Function MNT915DT()
+Static Function MNT915DT()
 
     If  MV_PAR02 < MV_PAR01
         MsgStop(STR0033) //"Data final não pode ser inferior à data inicial!"
@@ -244,7 +244,7 @@ Validação do parametro Filial
 @return .T.
 /*/
 //---------------------------------------------------------------------
-Function MNR915FL(nOpc)
+User Function MNR915FL(nOpc)
 
     Local lRet
     
@@ -264,7 +264,7 @@ Geracao do arquivo temporario
 @since 22/03/2007
 /*/
 //---------------------------------------------------------------------
-Function MNTR915TMP()
+Static Function MNTR915TMP()
 
     lnRegistro := .F.
     

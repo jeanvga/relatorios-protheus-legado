@@ -6,7 +6,7 @@
 @Since 15/10/2014
 @Version 1.0 
 /*/
-Function GFER101()
+User Function GFER101()
 	Private oReport
 
 	If TRepInUse()

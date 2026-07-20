@@ -11,14 +11,14 @@ Function no AtuSx
 @since   05/17/11
 /*/
 //-----------------------------------------------------------
-Function WmsR410()
+User Function WmsR410()
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
 		If ExistBlock("WMSR410A")
 			ExecBlock("WMSR410A",.F.,.F.)
 		Else
-			WMSR410A(,.F.)
+			U_WMSR410A(,.F.)
 		Endif
 	Else
-		WMSR410A(,.F.)
+		U_WMSR410A(,.F.)
 	EndIf	
 Return Nil	

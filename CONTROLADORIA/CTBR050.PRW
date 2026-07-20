@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function Ctbr050()     
+User Function Ctbr050()     
 
 Local alink	   := {{"Saiba mais!","https://tdn.totvs.com/pages/viewpage.action?pageId=496381097"}}
 PRIVATE titulo		:= ""

@@ -17,7 +17,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                            
-Function QADR060()
+User Function QADR060()
 Local oReport
 Private cPerg   := "QAR060    "
 Private cChkIni := ""
@@ -591,7 +591,7 @@ Return NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QADR060Con(titulo,cabec1,cabec2,wnRel,tamanho,cAuditoria)
+Static Function QADR060Con(titulo,cabec1,cabec2,wnRel,tamanho,cAuditoria)
 Local x := 1
 
 If li + 21 > 58

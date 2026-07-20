@@ -12,7 +12,7 @@ Relatório - Mapa de Viagem
 
 @return Nil
 /*/
-function FINR665()
+User function FINR665()
 
 	Local lRet		:= .T.
 	Local cPerg		:= "FINR665"
@@ -614,7 +614,7 @@ Função para identificar a descrição do status da prestação de contas
 
 @return Nil
 /*/
-Function FINR665STA(cStatus)
+Static Function FINR665STA(cStatus)
 
 	Local cDescStat := ""
 

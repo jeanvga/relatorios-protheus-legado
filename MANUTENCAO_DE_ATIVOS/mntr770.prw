@@ -10,7 +10,7 @@ Relatorio de pagtos para terceiros apurados pelo juridico.
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR770()
+User Function MNTR770()
   
 	Private nGR_TTANIM := 0
 	Private nGR_TTIMOV := 0
@@ -97,7 +97,7 @@ Chamada do Relatório
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR770IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR770IMP(lEND,WNREL,TITULO,TAMANHO) 
 	
 	Local nI
 	Local oTempTable		//Objeto Tabela Temporaria
@@ -374,7 +374,7 @@ Validação do parametro Filial
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNR770FL(nOpc)
+User Function MNR770FL(nOpc)
 
 	If Empty(mv_par04) .And. (mv_par05 == 'ZZ')
 		Return .t.
@@ -407,7 +407,7 @@ Validacao dos Parametros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR770VAL() 
+Static Function MNTR770VAL() 
 
 	If !Empty(MV_PAR03) .AND. !Empty(MV_PAR04)
 		If MV_PAR03 > MV_PAR04
@@ -425,7 +425,7 @@ Validacao dos Parametros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR770FIL() 
+Static Function MNTR770FIL() 
 
 	If !Empty(MV_PAR03) .AND. !Empty(MV_PAR04)
 		If MV_PAR03 > MV_PAR04
@@ -443,11 +443,11 @@ Geracao do arquivo temporario
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR770TMP()
+Static Function MNTR770TMP()
 	
 	cAliasQry  := GetNextAlias()
 
-	cQuery := " SELECT TRW.TRW_HUB, TRW.TRW_DESHUB, TRH.TRH_FILIAL, TRH.TRH_DTACID, TRH.TRH_NUMSIN, 
+	cQuery := " SELECT TRW.TRW_HUB, TRW.TRW_DESHUB, TRH.TRH_FILIAL, TRH.TRH_DTACID, TRH.TRH_NUMSIN,
 	cQuery += " 		 TRH.TRH_RECVEL, TRH.TRH_GUINCH, TRH.TRH_VALGUI"
 	If lOper
 		cQuery += ", CDC."+vCampoCC[3]
@@ -566,7 +566,7 @@ Carrega os valores de prejuizos animais
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R770ANIM(cCodSin, cTRHFilial)
+Static Function R770ANIM(cCodSin, cTRHFilial)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cQueryFIL
 
@@ -595,7 +595,7 @@ Carrega os valores de prejuizos imoveis
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R770IMOV(cCodSin, cTRHFilial)
+Static Function R770IMOV(cCodSin, cTRHFilial)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cQueryFIL
 
@@ -624,7 +624,7 @@ Carrega os valores de prejuizos VEICULOS
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R770VEIC(cCodSin, cTRHFilial)
+Static Function R770VEIC(cCodSin, cTRHFilial)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cAliasFIL2 := GetNextAlias()
 	Local cQueryFIL
@@ -673,7 +673,7 @@ Carrega os valores de indenizacoes vitimas
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R770VITM(cCodSin, cTRHFilial)
+Static Function R770VITM(cCodSin, cTRHFilial)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cQueryFIL
 
@@ -702,7 +702,7 @@ Carrega os valores de terceiros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function R770TERC(cCodSin, cTRHFilial)
+Static Function R770TERC(cCodSin, cTRHFilial)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cQueryFIL
 
@@ -729,7 +729,7 @@ Validacao dos Parametros
 @type function
 /*/
 //------------------------------------------------------------------------------
-Function MNTR770ANO()
+Static Function MNTR770ANO()
 
 	cAno := AllTrim(Str(MV_PAR01))
 	If Len(cAno) != 4

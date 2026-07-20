@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCR160()
+User Function QNCR160()
 Local oReport
 Local cPerg    := "QNC160"
 
@@ -329,7 +329,7 @@ Return NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCDAcao(cAcao)                     
+Static Function QNCDAcao(cAcao)                     
 Local cDesc := ""
 cDesc := Posicione('QID',1,xFilial('QID')+cAcao,'QID_DESCTP')
 Return cDesc
@@ -345,7 +345,7 @@ Return cDesc
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCDOcor(cOcorrencia)                     
+Static Function QNCDOcor(cOcorrencia)                     
 Local cDesc := ""
 
 DO CASE
@@ -374,7 +374,7 @@ Return cDesc
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCDExe(cStatus)                     
+Static Function QNCDExe(cStatus)                     
 Local cPercExec
     Do case 
        case cStatus = "1"
@@ -402,7 +402,7 @@ Return cPercExec
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCGESP(cCodigo,nTipo)
+Static Function QNCGESP(cCodigo,nTipo)
 Local ctexto := ""
 
 If nTipo == 1  // Descricao do Incidente no chamado
@@ -441,7 +441,7 @@ Return  ctexto
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCGMET(cCodigo)
+Static Function QNCGMET(cCodigo)
 Local ctexto := ""
 If mv_par38 = 1
 	cTexto := MSMM(cCodigo)
@@ -460,7 +460,7 @@ Return  ctexto
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCGPRO(cCodigo)
+Static Function QNCGPRO(cCodigo)
 Local ctexto := ""
 If mv_par39 = 1
 	cTexto := MSMM(cCodigo)

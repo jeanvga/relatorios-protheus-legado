@@ -13,7 +13,7 @@ Relatório de Tranasferências de Local
 */
 //+--------------------------------------------------------------------------
 
-Function ATFR101()
+User Function ATFR101()
 
 Local aArea := GetArea()
 Local oReport

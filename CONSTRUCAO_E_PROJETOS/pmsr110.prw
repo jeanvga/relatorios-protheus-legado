@@ -21,7 +21,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function PMSR110()
+User Function PMSR110()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Define Variaveis                                                        ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -131,7 +131,7 @@ PmrAddPropO("PROPRIEDADESIMPRESSAO",,;
 			{ 	{ "CRONOGRAMAFISICO:PREVISTO", 000 },;
 				{ "CRONOGRAMAFISICO:REALIZADO", 000 } })
 PmrAddPropO("LIMITEPREVISTO",, mv_par09)
-PmrAddPropO("ROTINADETALHE",, "PMRPer070")
+PmrAddPropO("ROTINADETALHE",, "U_PMRPer070")
 PmrAddPropO("TODA_MATRIZ_PROJETO",, .T.)
 PmrAddPropO("ESTRUTURA_PROJETO",, {})
 PmrAddPropO("IMPRIME_RODAPE",, STR0008) //"Projetos impressos"

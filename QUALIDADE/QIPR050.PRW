@@ -31,7 +31,7 @@ Static lQLTDispSVR := NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QIPR050() 
+User Function QIPR050() 
 
 	Local nItem    := 0
 	Local oDlgGet  := Nil
@@ -303,7 +303,7 @@ Static Function A050Imp(lEnd,wnRel,cString,cTitulo)
 	Local aMeses    := {STR0021, STR0022, STR0023, STR0024, STR0025, STR0026, STR0027, STR0028, STR0029, STR0030, STR0031, STR0032} //"Janeiro"###"Fevereiro"###"Marco"###"Abril"###"Maio"###"Junho"###"Julho"###"Agosto"###"Setembro"###"Outubro"###"Novembro"###"Dezembro"
 	Local aTexto    := {}
 	Local aTxtRes   := {}
-	Local cAcentos  := "€ú‡úŽúú…ú†úƒú úúˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+	Local cAcentos  := "€ú‡úŽúúú†úƒú úúˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 	Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 	Local cArqTxt   := ""
 	Local cbCont    := 00
@@ -1190,7 +1190,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QIP50OC(cRoteiro)
+Static Function QIP50OC(cRoteiro)
 
 Local aAreaQPR := GETAREA("QPR")
 Local aAreaQQ7 := GETAREA("QQ7")

@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                            
-Function QDOR041()
+User Function QDOR041()
 Local cPerg   := "QDR040"
 Local oReport := Nil
 
@@ -25,7 +25,7 @@ If TRepInUse()
 	oReport := ReportDef()
 	oReport:PrintDialog()
 Else
-	QDOR041R3()	// Executa versão anterior do fonte
+	U_QDOR041R3()	// Executa versão anterior do fonte
 EndIf
 
 Return
@@ -107,7 +107,7 @@ DbSetOrder(1)
 DbSelectArea("QDG")
 DbSetOrder(1)
 
-cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'"
+cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'
 cFiltro+= ' .AND. QDH_STATUS == "L  "'
 cFiltro+= ' .AND. QDH_CANCEL <> "S" .AND. QDH_OBSOL <> "S"'
 cFiltro+= ' .AND. QDH_CODTP >= "'+mv_par01+'" .AND. QDH_CODTP <= "'+mv_par02+'"'
@@ -254,7 +254,7 @@ Return NIL
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR041R3()
+User Function QDOR041R3()
 
 Local	cTitulo := OemToAnsi(STR0001) // "LISTA MESTRA COMPLETA DE DOCUMENTOS"
 Local	cDesc1  := OemToAnsi(STR0002) // "Este programa ir  imprimir uma rela‡„o dos documentos, seus "
@@ -361,7 +361,7 @@ cIndex1 := CriaTrab( Nil, .F. )
 QDH->(DbSetOrder(1))
 cKey:=IndexKey()
 
-cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'"
+cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'
 cFiltro+= ' .AND. QDH_STATUS == "L  "'
 cFiltro+= ' .AND. QDH_CANCEL <> "S" .AND. QDH_OBSOL <> "S"'
 cFiltro+= ' .AND. QDH_CODTP >= "'+mv_par01+'" .AND. QDH_CODTP <= "'+mv_par02+'"'

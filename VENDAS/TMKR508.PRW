@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR508()
+User Function TMKR508()
 
 Local oReport	//Objeto relatorio TReport (Release 4)
 
@@ -171,7 +171,7 @@ Local nTotEGeral	:= 0								// Total de chamados encerrados no total
 Local nPos			:= 0								// Variável temporária
 Local nChamComI		:= 0								// Variável temporária com a quantidade de chamados com o indicador selecionado
 Local nConta		:= 0								// Variável temporária
-Local cListSU0  := FormatIn( Tkr501SelGp(Mv_Par03, Mv_Par04), ",")
+Local cListSU0  := FormatIn( U_Tkr501SelGp(Mv_Par03, Mv_Par04), ",")
 Local cListSU0E := ""
 Local Ix        := 0
 

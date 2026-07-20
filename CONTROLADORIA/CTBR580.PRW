@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbR580()          
+User Function CtbR580()          
 
 Private dFinalA
 Private dFinal
@@ -23,7 +23,7 @@ Private nomeprog	:= "CTBR580"
 Private dPeriodo0
 
 If TRepInUse() 
-	CTBR580R4()
+	U_CTBR580R4()
 Else
 	Help(" ",1,"CTBR580",,STR0020,1,0,,,,,,{STR0021}) //"Relatório disponível apenas em TReport."###"Confira o parâmentro MV_TREPORT."
 EndIf
@@ -45,7 +45,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR580R4()                           
+User Function CTBR580R4()                           
 
 PRIVATE cPerg := "CTR580"        
 
@@ -450,7 +450,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR580Esp(oPrint,cDescMoeda,aPosCol,nTamLin)
+Static Function CTR580Esp(oPrint,cDescMoeda,aPosCol,nTamLin)
 
 Local cColuna  		:= "(Em " + cDescMoeda + ")"
 Local aCabecalho    := { Dtoc(dFinal, "ddmmyyyy"), Dtoc(dFinalA, "ddmmyyyy") }
@@ -488,7 +488,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR580ATU(oPrint,cDescMoeda,aPosCol,nTamLin)
+Static Function CTR580ATU(oPrint,cDescMoeda,aPosCol,nTamLin)
 
 Local cColuna  		:= "(Em " + cDescMoeda + ")"
 Local aCabecalho    := { Dtoc(dFinal, "ddmmyyyy") }

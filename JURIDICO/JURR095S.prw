@@ -32,7 +32,7 @@ Regras do relatório de Societário
 
 /*/
 //-------------------------------------------------------------------
-Function JURR095S(cUser, cThread, cTipos, lAutomato, cNomerel, cCaminho, cJsonRel)
+User Function JURR095S(cUser, cThread, cTipos, lAutomato, cNomerel, cCaminho, cJsonRel)
 
 If !lAutomato
 	Processa({|| JURRel095S(cUser, cThread, cTipos, lAutomato, cNomerel, cCaminho, cJsonRel)}, STR0041, STR0042) // "Aguarde" "Emitindo relatório"
@@ -58,7 +58,7 @@ Regras do relatório de Assuntos Jurídicos
 @since 10/09/2021
 /*/
 //-------------------------------------------------------------------
-Function JURRel095S(cUser, cThread, cTipos, lAutomato, cNomerel, cCaminho, cJsonRel)
+Static Function JURRel095S(cUser, cThread, cTipos, lAutomato, cNomerel, cCaminho, cJsonRel)
 
 Local oFont      := TFont():New("Arial",,-20,,.T.,,,,.T.,.F.) // Fonte usada no nome do relatório
 Local oFontDesc  := TFont():New("Arial",,-12,,.F.,,,,.T.,.F.)   // Fonte usada nos textos

@@ -16,7 +16,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QADR120()
+User Function QADR120()
 Local oReport	
 
 If TRepInUse()
@@ -24,7 +24,7 @@ If TRepInUse()
 	oReport := ReportDef()
 	oReport:PrintDialog()
 Else	
-	QADR120R3()	// Executa versão anterior do fonte
+	U_QADR120R3()	// Executa versão anterior do fonte
 Endif                
 
 Return
@@ -207,7 +207,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QADR120R3()
+User Function QADR120R3()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis Locais                                      ³

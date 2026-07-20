@@ -19,7 +19,7 @@ Static aStatus	 		:= {}	//Descricao de Status possiveis para um controle de prov
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function ATFR490()
+User Function ATFR490()
 
 Local oReport
 Local lTReport	:= TRepInUse()
@@ -292,7 +292,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Afr490Per(cPeriod)
+Static Function Afr490Per(cPeriod)
 
 Local cMesAno := ""
 
@@ -315,7 +315,7 @@ Return cMesAno
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Afr490DSC( cOcor )
+Static Function Afr490DSC( cOcor )
 
 Local cDescOcor := ""
 
@@ -348,7 +348,7 @@ Return cDescOcor
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AFR490STAT(cCodStatus)
+Static Function AFR490STAT(cCodStatus)
 
 Local cStatus := ""
 

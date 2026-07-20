@@ -10,10 +10,10 @@ Indicadores de Produtividade - Desempenho por Atividade
 @since   20/06/2006
 /*/
 //----------------------------------------------------------
-Function WMSR280()
+User Function WMSR280()
 Local oReport
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
-		Return DLGR280()
+		Return U_DLGR280()
 	EndIf
 	// Interface de impressao
 	oReport:= ReportDef()

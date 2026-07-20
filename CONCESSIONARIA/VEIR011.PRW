@@ -8,7 +8,7 @@
 	@author Andre Luis Almeida
 	@since 02/02/2021
 /*/
-Function VEIR011( cGruNeg , cCodCli , cLojCli , cRegCli , cMunCli , cUFMCli )
+User Function VEIR011( cGruNeg , cCodCli , cLojCli , cRegCli , cMunCli , cUFMCli )
 Local oReport
 Local aArea   := GetArea()
 Default cGruNeg := ""
@@ -26,7 +26,7 @@ Private cP_UFMCli  := cUFMCli // Parametros para filtro
 Private lFazPerg   := Empty( cP_GruNeg + cP_CodCli + cP_LojCli + cP_RegCli + cP_MunCli + cP_UFMCli ) // Se não passou parametro, faz a pergunte
 Private lVC3SEGMOD := ( VC3->(ColumnPos("VC3_SEGMOD")) > 0 )
 Private cCodMarca  := FMX_RETMAR(GetNewPar("MV_MIL0006","")) // 28 da VX5
-Private aFrotas    := VR0100021_Levanta() // Frotas ativas -> [1] Grupos de Modelos da Marca Pricipal / [2] Totalizadores Marca Principal, Outras Marcas e Total
+Private aFrotas    := U_VR0100021_Levanta() // Frotas ativas -> [1] Grupos de Modelos da Marca Pricipal / [2] Totalizadores Marca Principal, Outras Marcas e Total
 //
 If lFazPerg
 	Pergunte("VEIR010",.f.)
@@ -79,7 +79,7 @@ Local cQAlias   := "SQLVC3"
 Local cQuebReg  := "INICIAL"
 Local cQuebUFM  := "INICIAL"
 Local cQuebMun  := "INICIAL"
-Local cTitRel   := VR0100051_CarregaVariaveisFiltros()
+Local cTitRel   := U_VR0100051_CarregaVariaveisFiltros()
 Private nPosTOT := 0
 Private nPosReg := 0
 Private nPosUFM := 0
@@ -104,7 +104,7 @@ cQuery += "       SUM(VC3.VC3_QTDFRO) AS QTD "
 cQuery += "  FROM "+RetSqlName("VC3")+" VC3"
 cQuery += "  JOIN "+RetSqlName("SA1")+" SA1 ON SA1.A1_FILIAL='"+xFilial("SA1")+"' AND SA1.A1_COD=VC3.VC3_CODCLI AND SA1.A1_LOJA=VC3.VC3_LOJA AND SA1.D_E_L_E_T_=' '"
 cQuery += "  JOIN "+RetSqlName("VAM")+" VAM ON VAM.VAM_FILIAL='"+xFilial("VAM")+"' AND VAM.VAM_IBGE=SA1.A1_IBGE AND VAM.D_E_L_E_T_=' '"
-cQuery += VR0100061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Frotas
+cQuery += U_VR0100061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Frotas
 cQuery += " GROUP BY SA1.A1_REGIAO , VAM.VAM_ESTADO , VAM.VAM_DESCID ,"
 cQuery += "          VC3.VC3_CODMAR , VC3.VC3_MODVEI "
 If lVC3SEGMOD
@@ -155,7 +155,7 @@ Static Function VR0110021_ColunasImpressao( oReport , oSection , cDesc , cTit )
 
 oSection := TRSection():New(oReport,cDesc,{}) // Resumo de Frotas
 TRCell():New(oSection,"TOT_DESCRI",,cTit,"@!",30,, {|| cTOT_DESCRI } )
-VR0100031_MontaColunas(@oSection,aFrotas,.f.) // Frotas
+U_VR0100031_MontaColunas(@oSection,aFrotas,.f.) // Frotas
 
 Return
 

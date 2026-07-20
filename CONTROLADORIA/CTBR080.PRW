@@ -22,7 +22,7 @@ Relacao Lancamentos Classificados por Sublote
 @obs	 
 */
 //-------------------------------------------------------------------
-Function CTBR080()
+User Function CTBR080()
 
 Local aArea 	:= GetArea()
 Local oReport
@@ -119,7 +119,7 @@ TRCell():New(oSection1,"CT2_SBLOTE"	,"CT2",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*
 TRCell():New(oSection1,"CT2_DATA"	,"CT2",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 TRCell():New(oSection1,"CT2_LOTE"	,"CT2",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 If cPaisLoc == "ARG" .And. lUseDocHis
-	TRCell():New(oSection1,"CTC_DOCHIS"	,"CTC",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,{|| CTBR080HCL()})
+	TRCell():New(oSection1,"CTC_DOCHIS"	,"CTC",/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,{|| U_CTBR080HCL()})
 EndIf
 
 oSection2 := TRSection():New(oReport,STR0050,{"CT2"},/*aOrdem*/)	//"Lancamentos Contabeis-Detalhes"
@@ -550,7 +550,7 @@ Filtro da rotina
 @obs	 
 */
 //-------------------------------------------------------------------
-Function Ctr080Fil(lAllSL)
+Static Function Ctr080Fil(lAllSL)
 
 Local cIndex
 Local cChave
@@ -623,7 +623,7 @@ Return cFiltro
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function CodRed(cConta,cTipo)
+Static Function CodRed(cConta,cTipo)
 
 Default cConta := ""
 Default cTipo  := ""
@@ -656,7 +656,7 @@ Return (cConta)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function CTBR080HCL()
+User Function CTBR080HCL()
 Local aSaveArea := GetArea()
 Local lUseDocHis := X3USADO("CTC_DOCHIS")
 Local aSaveCTC	  := CTC->(GetArea())
@@ -688,7 +688,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function C080RetDC(cRet)
+Static Function C080RetDC(cRet)
 Default cRet := ""
 
 Do Case

@@ -4,12 +4,12 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //-----------------------------------RELEASE 4--------------------------------//
-Function PMSR220()
+User Function PMSR220()
 
 If PMSBLKINT()
 	Return Nil
 EndIf
-	PMSR220R4()
+	U_PMSR220R4()
 Return
 
 /*
@@ -25,7 +25,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PMSR220R4()
+User Function PMSR220R4()
 Local aArea := GetArea()
 
 // interface de impressao
@@ -318,7 +318,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PMR220_Imp( oReport, aArrayFlx , nAntecip )
+Static Function PMR220_Imp( oReport, aArrayFlx , nAntecip )
 Local nX       := 0
 Local lRet     := .T.
 Local oProjeto := oReport:Section(1)

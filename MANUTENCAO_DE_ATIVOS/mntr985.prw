@@ -9,7 +9,7 @@ Relatório para listar as multas a pagar
 @since 16/07/2010
 /*/
 //---------------------------------------------------------------------
-Function MNTR985()
+User Function MNTR985()
 
 	//---------------------------------------------------------------------
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
@@ -61,7 +61,7 @@ Chamada do Relatório
 @since 16/07/2010
 /*/
 //---------------------------------------------------------------------
-Function RFR985Imp(lEND,WNREL,TITULO,TAMANHO)
+Static Function RFR985Imp(lEND,WNREL,TITULO,TAMANHO)
 
 	Local nI
 	Local nX
@@ -283,7 +283,7 @@ Validação de datas
 @since 16/07/2010
 /*/
 //---------------------------------------------------------------------
-Function MNR985DT()
+User Function MNR985DT()
 
 	If !Empty(MV_PAR06) .And. !Empty(MV_PAR05) .And. MV_PAR06 < MV_PAR05
 		MsgStop(STR0016,STR0012) //"'De Data Vencimento' deverá ser menor/igual à 'Até Data Vencimento'!"###"Atenção"
@@ -300,7 +300,7 @@ Validação do bem
 @since 19/07/2010
 /*/
 //---------------------------------------------------------------------
-Function MNR985BEM(_nPar)
+Static Function MNR985BEM(_nPar)
 
 	If !Empty( MV_PAR03 ) .Or. !Empty( MV_PAR04 )
 
@@ -339,7 +339,7 @@ Valida De/Ate Placa
 @since 16/07/2010
 /*/
 //---------------------------------------------------------------------
-Function MNT985PLA(nOpc,cParDe,cParAte,cTabela)
+Static Function MNT985PLA(nOpc,cParDe,cParAte,cTabela)
 
 	Local lRet := .T.
 

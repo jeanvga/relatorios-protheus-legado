@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */      
-Function MNTR405()  
+User Function MNTR405()  
 
 	Private nSizeFil := If(FindFunction("FWSizeFilial"),FwSizeFilial(),Len(TRX->TRX_FILIAL))
 
@@ -82,7 +82,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR405IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR405IMP(lEND,WNREL,TITULO,TAMANHO) 
 
 	Local nI      
 	Local oTempTable		//Tabela Temporaria
@@ -374,7 +374,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR405FL(nOpc)
+User Function MNR405FL(nOpc)
 
 	If Empty(mv_par07) .AND. Empty(mv_par08)
 		Return .t.
@@ -418,7 +418,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR405TMP()
+Static Function MNTR405TMP()
 
 	Local cFiliIni := IF(NgSX2Modo("TRX")=='C',Space(nSizeFil),MV_PAR07)
 
@@ -552,7 +552,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR405CC(nOpc,cParDe,cParAte,cTabela)  
+User Function MNR405CC(nOpc,cParDe,cParAte,cTabela)  
 
 	If (Empty(cParDe) .AND. cParAte = 'ZZZZZZ')
 		Return .t.
@@ -593,7 +593,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR405ANO(nPar)
+Static Function MNR405ANO(nPar)
 
 	cAno := AllTrim(Str(IF(nPar==1,MV_PAR01,MV_PAR02)))
 	If Len(cAno) != 4
@@ -620,7 +620,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR405HUB(nPar)
+Static Function MNR405HUB(nPar)
 
 	If (nPar = 1 .AND. !Empty(MV_PAR05)) .OR. (nPar = 2 .AND. !Empty(MV_PAR06))
 		If nPar = 1
@@ -654,7 +654,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNR405THUB()
+Static Function MNR405THUB()
 
 	If lHub .And. (Eof() .OR. cHubAntigo != (cTRB)->CODHUB)
 		NgSomaLi(58)

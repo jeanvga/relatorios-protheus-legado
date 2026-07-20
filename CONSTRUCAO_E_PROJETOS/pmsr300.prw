@@ -3,7 +3,7 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //------------------------------------RELEASE 4------------------------------------//
-Function PMSR300()
+User Function PMSR300()
 	Local oReport
 
 	If PMSBLKINT()
@@ -236,7 +236,7 @@ Return
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function Pmr300_Imp(oReport, aAuxImp)
+Static Function Pmr300_Imp(oReport, aAuxImp)
 
 Local oConsGerProj := oReport:Section(1)
 Local oFluxo := oReport:Section(2)

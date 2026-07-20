@@ -11,7 +11,7 @@ Relatorio de Despesa de Frete por Item
 @since 09/04/13
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER083()
+User Function GFER083()
 
 	Local oReport
 	Local aArea := GetArea()

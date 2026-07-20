@@ -3,7 +3,7 @@
 
 Static _oPMSR3801
 
-Function PMSR380()
+User Function PMSR380()
 	Local oReport
 
 	Private cArqTmp

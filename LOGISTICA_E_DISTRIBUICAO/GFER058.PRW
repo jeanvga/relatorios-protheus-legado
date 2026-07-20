@@ -11,7 +11,7 @@ GFER058()
 @since 07/06/13
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER058()
+User Function GFER058()
 	Local oReport
 	Local aArea := GetArea()
 	
@@ -303,7 +303,7 @@ Return
 //
 // Verifica faixa da data de entrega do último trecho
 //
-Function GFER058ENT(dDtEntIni, dDtEntFin, cChave)	
+Static Function GFER058ENT(dDtEntIni, dDtEntFin, cChave)	
 	Local aArea
 	Local lRet := .F.
 	

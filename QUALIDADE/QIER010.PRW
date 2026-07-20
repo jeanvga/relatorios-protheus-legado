@@ -16,7 +16,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QIER010()
+User Function QIER010()
 Local oReport	
 
 Pergunte("QER010 ",.F.)
@@ -169,7 +169,7 @@ Return NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function A010RVFor(cPar)
+Static Function A010RVFor(cPar)
 Local lRet := .t.
 
 If !Empty(cPar) .And. cPar <> Repl("Z",Len(cPar))

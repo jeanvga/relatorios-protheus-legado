@@ -443,7 +443,7 @@ Return()
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 */          
-Function BOL3Periodo()
+Static Function BOL3Periodo()
 Local cMsg    := ""
 Local lRet    := .t.
 

@@ -18,11 +18,11 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QDOR030()
+User Function QDOR030()
 Local oReport	
 
 If !TRepInUse()
-	Return QDOR030R3()	// Executa versão anterior do fonte
+	Return U_QDOR030R3()	// Executa versão anterior do fonte
 Endif                
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -190,7 +190,7 @@ Return NIL
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QDOR30SEL(cSeekQD8,cSel)
+Static Function QDOR30SEL(cSeekQD8,cSel)
 Local lRet		:=.F.
 
 QD8->(DbSeek(cSeekQD8))
@@ -222,7 +222,7 @@ Return(lRet)
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR030R3()
+User Function QDOR030R3()
 
 Local cTitulo:= OemToAnsi(STR0001) // "LISTA DE TREINANDOS POR DOCUMENTO"
 Local cDesc1 := OemToAnsi(STR0002) // "Este programa ir  imprimir uma rela‡„o de treinandos por"

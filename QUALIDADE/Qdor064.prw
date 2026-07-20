@@ -15,7 +15,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR064(lBat,cDocto,cRv)
+User Function QDOR064(lBat,cDocto,cRv)
 Local oReport
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Variavel utilizada para verificar se o relatorio foi iniciado           ³
@@ -31,7 +31,7 @@ If TRepInUse()
     oReport := ReportDef(lBat,cDocto,cRv)
     oReport:PrintDialog()
 Else
-	QDOR064R3(lBat,cDocto,cRv) 
+	U_QDOR064R3(lBat,cDocto,cRv) 
 EndIf
 
 Return
@@ -332,7 +332,7 @@ Return (.T.)
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR064R3(lBat,cDocto,cRv)
+User Function QDOR064R3(lBat,cDocto,cRv)
 
 Local cTitulo 	:= OemToAnsi(STR0001) //"AVISO DE RECOLHIMENTO DE DOCUMENTOS E REGISTROS DA QUALIDADE"
 Local cDesc1   := OemToAnsi(STR0002) //"Este programa ir  imprimir o Aviso de Recolhimento de Documentos"

@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR370
+User Function OFIOR370
 OFIOC160("S") // Consulta NF com possibilidade de impressao da mesma
 Return
 
@@ -35,7 +35,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ImpNotaPS(cAlias,nReg,nOpc)
+Static Function ImpNotaPS(cAlias,nReg,nOpc)
 
 Local bCampo := { |nCPO| Field(nCPO) }
 Local aPages := {}, aVar:={}
@@ -78,8 +78,8 @@ Private aItePV      := {}
 Private lAbortPrint := .f.
 Private cNumIde	  := ""
 
-aRotina := { { STR0003 ,"OFIOR370" , 0, 1},;      //Pesquisar
-{ STR0004 ,"OFIOR370" , 0, 2}};      //Imprimir
+aRotina := { { STR0003 ,"U_OFIOR370" , 0, 1},;      //Pesquisar
+{ STR0004 ,"U_OFIOR370" , 0, 2}};      //Imprimir
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Opcoes de acesso para a Modelo 3                             ³
@@ -102,7 +102,7 @@ nOpcG:=2
 /////////////////////////////////////////////////////////////////////////////////////////////////////
 // Variavel interna para funcionamento correto dos campos MEMOS na Visualizacao por outras Rotinas //
 /////////////////////////////////////////////////////////////////////////////////////////////////////
-If nOpc == 2 .and. FunName() != "OFIOR370" // Necessario utilizar a funcao FUNNAME (chamada no MENU)
+If nOpc == 2 .and. FunName() != "U_OFIOR370" // Necessario utilizar a funcao FUNNAME (chamada no MENU)
 	SetStartMod(.t.)	
 Endif
 /////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -481,7 +481,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_IMPNOTPS()
+Static Function FS_IMPNOTPS()
 
 if cTipoNF == "V"
 	If ExistBlock("NFSAIVEI")
@@ -508,7 +508,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_MUDATP(nLin,cTipoNF)
+Static Function FS_MUDATP(nLin,cTipoNF)
 
 if lPri == .t.
 	lPri := .f.
@@ -550,7 +550,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Mc090Cons(nTipo,aPedido,cTexto)
+Static Function Mc090Cons(nTipo,aPedido,cTexto)
 
 Local aArea      := GetArea()
 Local aSavHead   := aClone(aHeader)
@@ -645,7 +645,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Mc090Most(nTipo,nRecNo)
+Static Function Mc090Most(nTipo,nRecNo)
 
 Local aArea := GetArea()
 Local aSavHead   := aClone(aHeader)
@@ -679,7 +679,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Fs_Tipo()
+Static Function Fs_Tipo()
 
 Local lRet := .t.
 
@@ -718,7 +718,7 @@ Return(lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_AVALIACAO()
+Static Function FS_AVALIACAO()
 
 Local nCont     := 0
 Local aVetVal   := {}
@@ -1877,7 +1877,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_GETVSY(cNumOsv,cTipTem,cLIBVOO)
+Static Function FS_GETVSY(cNumOsv,cTipTem,cLIBVOO)
 
 Local bCampo := { |nCPO| Field(nCPO) }
 Local aArea  := VEC->(GetArea())
@@ -1944,7 +1944,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_GETVSZ(cNumOsv,cTipTem,cLIBVOO)
+Static Function FS_GETVSZ(cNumOsv,cTipTem,cLIBVOO)
 
 Local bCampo := { |nCPO| Field(nCPO) }
 Local aArea  := VSC->(GetArea())
@@ -2012,7 +2012,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_MEMO()
+Static Function FS_MEMO()
 
 
 if nModulo == 11 //Veiculo
@@ -2061,7 +2061,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_PSQ370()
+Static Function FS_PSQ370()
 
 axPesqui()
 
@@ -2084,7 +2084,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_VSY_A(cSeek) // Busca ou cria VSY - OS Agrupada
+Static Function FS_VSY_A(cSeek) // Busca ou cria VSY - OS Agrupada
 
 Local bCampo := { |nCPO| Field(nCPO) }
 Local aArea  := VEC->(GetArea())
@@ -2128,7 +2128,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_VSZ_A(cSeek) // Busca ou cria VSZ - OS Agrupada
+Static Function FS_VSZ_A(cSeek) // Busca ou cria VSZ - OS Agrupada
 
 Local bCampo := { |nCPO| Field(nCPO) }
 Local aArea  := VSC->(GetArea())
@@ -2175,7 +2175,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FG_ImpResTel()
+Static Function FG_ImpResTel()
 
 Local _i_ := 0 , nTot := 0 , i := 0 , j := 0
 
@@ -2449,7 +2449,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function F_NOMEOR370()
+Static Function F_NOMEOR370()
 Local _cRet
 
 If SF2->F2_TIPO $ "BD"

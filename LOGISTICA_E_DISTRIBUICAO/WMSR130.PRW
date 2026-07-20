@@ -15,7 +15,7 @@ Efetiva a impressão da etiqueta
 @version 1.0
 /*/
 //-----------------------------------------------------------------------------
-Function WMSR130ETI(aItens)
+User Function WMSR130ETI(aItens)
 Local lRet    := .T.
 Local nCont   := 0
 Local oDlgLI  := Nil

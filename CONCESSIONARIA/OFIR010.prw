@@ -13,7 +13,7 @@
 	@since  04/10/2018
 /*/
 
-Function OFIR010()
+User Function OFIR010()
 
 Local oReport
 

@@ -31,7 +31,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr480(cItemIni, cItemFim, dDataIni, dDataFim, cMoeda, cSaldo, cBook, cContaIni,; 
+User Function Ctbr480(cItemIni, cItemFim, dDataIni, dDataFim, cMoeda, cSaldo, cBook, cContaIni,; 
 			cContaFim, lCusto, cCustoIni, cCustoFim, lCLVL,	cCLVLIni, cCLVLFim,lSalLin,aSelFil)
 
 Local aArea			:= GetArea()
@@ -149,7 +149,7 @@ If lOk
 EndIF
 
 If lOk	
-	CTBR480R4(cPerg,lCusto, lCLVL,aCtbMoeda,aSelFil)	
+	U_CTBR480R4(cPerg,lCusto, lCLVL,aCtbMoeda,aSelFil)	
 EndIf
 
 If Select("cArqTmp") > 0
@@ -184,7 +184,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR480R4( cPerg,lCusto, lCLVL,aCtbMoeda,aSelFil)
+User Function CTBR480R4( cPerg,lCusto, lCLVL,aCtbMoeda,aSelFil)
 Local oReport
 
 oReport := ReportDef( cPerg, lCusto, lCLVL, aCtbMoeda, aSelFil )

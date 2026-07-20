@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
 
-Function QNCR070(nRegImp)
+User Function QNCR070(nRegImp)
 Private nLastKey  := 0
 Private cPerg     := "QNR070"
 Private Titulo	  := STR0001		//"DIAGRAMA DE CAUSA E EFEITO"
@@ -301,7 +301,7 @@ Return Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QNCR070DIA(aCausas,lRaiz)
+Static Function QNCR070DIA(aCausas,lRaiz)
 Local aPosicao := {}
 Local nA       := 1
 Local nColEmp  := 1500-((Len(cNomFilial)/2)*30) // Tamanho de fonte 15

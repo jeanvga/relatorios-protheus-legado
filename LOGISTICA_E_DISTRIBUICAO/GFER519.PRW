@@ -13,7 +13,7 @@ Relatório de Movimentação Diária
 
 -------------------------------------------------------------*/
 
-Function GFER519()
+User Function GFER519()
 	Local oReport
 	Local aArea := GetArea()
 	Private cTabTotMD	// registros referentes a totalizadores

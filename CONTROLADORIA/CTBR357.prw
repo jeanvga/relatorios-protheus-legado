@@ -10,7 +10,7 @@ RELATORIO DE LOG DE CONTABILIZAÇÃO
 @version 12
 /*/
 //-------------------------------------------------------------------
-Function CTBR357()
+User Function CTBR357()
 
 Local	oReport 	 As Object
 Local	aArea 		 As Array
@@ -23,7 +23,7 @@ aCtbMoeddesc	:= {}
 
 Private cPerg := "CTBR357"
 
-If !IsBlind() .And. FunName()=="CTBR357"
+If !IsBlind() .And. FunName()=="U_CTBR357"
 	lRelease24 := (GetRPORelease() >= "12.1.2410")
 
 	Help(" ",1,STR0018,,;//"Ciclo de vida de Software"

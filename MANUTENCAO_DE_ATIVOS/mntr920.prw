@@ -12,7 +12,7 @@ Relatorio de Documentos por UF de licenciamento
 @obs Uso SigaMNT
 /*/
 //---------------------------------------------------------------------
-Function MNTR920()
+User Function MNTR920()
 
 	Local WNREL      := "MNTR920"
 	Local LIMITE     := 132                                
@@ -75,7 +75,7 @@ Chamada do Relatório
 @obs Uso MNTR920
 /*/
 //---------------------------------------------------------------------
-Function MNTR920Imp(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR920Imp(lEND,WNREL,TITULO,TAMANHO)
 	
 	Local nAcu := 0
 	Local oTempTable		//Tabela Temporaria
@@ -142,7 +142,7 @@ Function MNTR920Imp(lEND,WNREL,TITULO,TAMANHO)
 	Total Geral:        9.999.999,99
 	/*/
 
-	aPosic := NGCabec( aDBF )
+	aPosic := U_NGCabec( aDBF )
 	Cabec1 := aPosic[ 1 ]
 	Cabec2 := ""
 
@@ -213,7 +213,7 @@ Geracao do arquivo temporario
 @obs Uso MNTA920
 /*/
 //---------------------------------------------------------------------
-Function MNTR920TMP()
+Static Function MNTR920TMP()
 	Local cAliasQry := ""
 	Local lHrEmis := NGCADICBASE( 'TS2_HREMIS', 'D', 'TS2', .F. )
 
@@ -326,7 +326,7 @@ Valida o parametro filial
 @obs Uso MNTR920 
 /*/
 //---------------------------------------------------------------------
-Function MNT920FL(nOpc)
+Static Function MNT920FL(nOpc)
 
 	If Empty(mv_par03) .And. mv_par04 = Replicate('Z', nSizeFil)
 		Return .T.
@@ -366,7 +366,7 @@ o cabeçalho do relatório e na segunda posição uma lista com as posições que
 cada coluna deve ter na tela  
 /*/ 
 //------------------------------------------------------------------------------
-Function NGCabec( aFields )
+User Function NGCabec( aFields )
 
 	Local nI      := 0
 	Local aReturn := { '', {} }

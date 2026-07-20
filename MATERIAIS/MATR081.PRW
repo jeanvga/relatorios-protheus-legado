@@ -21,7 +21,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
     
-Function MATR081()
+User Function MATR081()
 
 Local cReport	:= "MATR081"	//Nome do Programa
 Local cAlias	:= "SF4"		//Alias da tabela

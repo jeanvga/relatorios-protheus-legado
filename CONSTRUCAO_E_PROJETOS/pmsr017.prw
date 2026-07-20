@@ -12,7 +12,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PMSR017(cAlias,nReg,nOpcx)
+User Function PMSR017(cAlias,nReg,nOpcx)
 Private lAE2_Produt
 Private nQtdRec		:= 0
 Private nQtdTpTrf	:= 0
@@ -28,7 +28,7 @@ Private cRetSX1		// Nao remover, utilizado pelo F3 AN4SL
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 If  !PMSBLKINT()//nao permitir manipulacao pelo Sigapms quando pms integrado
            
-	PMSR017R4(cAlias,nReg,nOpcx)
+	U_PMSR017R4(cAlias,nReg,nOpcx)
 	
 Endif
 Return
@@ -44,7 +44,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function PMSR017R4(cAlias,nReg,nOpcx)
+User Function PMSR017R4(cAlias,nReg,nOpcx)
 Local oReport
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿

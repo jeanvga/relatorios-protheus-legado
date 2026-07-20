@@ -3,7 +3,7 @@
 #define CHRCOMP If(aReturn[4]==1,15,18)
 
 //---------------------------------RELEASE 4--------------------------------------//
-Function PMSR170()
+User Function PMSR170()
 
 If PMSBLKINT()
 	Return Nil
@@ -2237,7 +2237,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CalcCusRec(cRecurso)
+Static Function CalcCusRec(cRecurso)
 Local aArea     := GetArea()
 Local nCustReal := 0
 

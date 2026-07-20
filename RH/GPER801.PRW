@@ -122,7 +122,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß      
 */     
-Function GPER801A    
+User Function GPER801A    
 
 Local aArea		:= GetArea()
 Local bProc 	:= {|oSelf| GPE801Gera(oSelf)}  
@@ -353,7 +353,7 @@ fRetPerComp( 	cMes		  	,;		// Obrigatorio - Mes para localizar as informacoes
 			 )
 			 
 	If nTipoRel == '6'
-		ObtPeriodos()
+		U_ObtPeriodos()
 	EndIf
 	
 If (len(aPerTodos) <= 0)
@@ -569,16 +569,16 @@ If nTipoRel $ "1|2|3|4|6"
 					EndIf
 			    Endif
 				
-				If Val(GRAUPAR("C",.T.)) == 0   				 
+				If Val(U_GRAUPAR("C",.T.)) == 0   				 
 					 xQtdParC := "0" 
 				Else
-					xQtdParC := GRAUPAR("C",.T.)			 	 
+					xQtdParC := U_GRAUPAR("C",.T.)			 	 
 				Endif
 				 
-				If Val(GRAUPAR("F",.T.)	) == 0
+				If Val(U_GRAUPAR("F",.T.)	) == 0
 					xQtdParF :=	 "00"		
 				Else
-					xQtdParF :=	GRAUPAR("F",.T.)			
+					xQtdParF :=	U_GRAUPAR("F",.T.)			
 				Endif
 				
 							
@@ -817,7 +817,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function fTipoRot( )
+User Function fTipoRot( )
 
 Local aArea		:= GetArea()
 Local cTitulo	:= STR0016  //"tipo de relatorio"
@@ -882,7 +882,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function fDir()
+User Function fDir()
 
 Local mvRet		:= Alltrim(ReadVar())
 Local cType 	:= ""
@@ -934,7 +934,7 @@ Return (.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */            
-Function GrauPar(cTipo,lQtd)
+User Function GrauPar(cTipo,lQtd)
 
 Local nQtd  :=0
 Local xQtd  := If(lQtd,"00","0" )
@@ -1518,7 +1518,7 @@ Return(nil)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function GPER801B() 
+User Function GPER801B() 
 
 Local aArea			:= GetArea()
 
@@ -1816,7 +1816,7 @@ AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','005','CODIGO DE 
 AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','006','CODIGO DE CONDICION                E 47  2PADL(SRA->RA_COND,2,"0")                                                                      0                                                                                                                 '})
 AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','007','CODIGO DE ACTIVIDAD                E 49  3PADL(SRA->RA_ATIV,3,"0")                                                                      0                                                                                                                 '})
 AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','008','CODIGO DE ZONA                     E 52  2PADL(SRA->RA_ZONA,2,"0")                                                                      0                                                                                                                 '})
-AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','009','PORCENTAJE DE APORTE ADICIONAL SS  E 54  5STRTRAN(STRZERO(val(FPERCASS()),5,2),".",",")                                                 0                                                                                                                 '})
+AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','009','PORCENTAJE DE APORTE ADICIONAL SS  E 54  5STRTRAN(STRZERO(val(U_FPERCASS()),5,2),".",",")                                                 0                                                                                                                 '})
 AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','010','CODIGO DE MODALID. DE CONTRATA     E 59  3ALLTRIM(SRA->RA_MODALID)                                                                      0                                                                                                                 '})
 AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','011','CODIGO DE OBRA SOCIAL              E 62  6PADL(SRA->RA_CFGOSOC,6,"0")                                                                   0                                                                                                                 '})
 AAdd(aTabRCC,{cFilRCC,cNomeArq, Space(FWGETTAMFILIAL),'      ','012','CANTIDAD DE ADHERENTES             E 68  2IIf(!Empty(SRA->RA_DPASSME),SRA->RA_DPASSME,"00")                                             0                                                                                                                 '})
@@ -2065,7 +2065,7 @@ Return cCodObra
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function fTipoProce()
+User Function fTipoProce()
 
 Local cTitulo	:= STR0016  //"tipo de relatorio"
 Local cString	:= ""                 
@@ -2125,7 +2125,7 @@ Return(.T.)
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß/*/
-Function fProc(l1Elem, lTipoRet, aElem)
+User Function fProc(l1Elem, lTipoRet, aElem)
 
 Local aArea			:= GetArea()
 Local cTitulo	:=""
@@ -2823,7 +2823,7 @@ ElseIf cSit2 == cSit1 .AND. cDiaSit2 == cDiaSit1
 Endif
 
 If cSitRev == "1"  .AND. Empty(cDiaSit1) .AND. AnoMes(dDtDespido) == AnoMes(cTod("01/"+cMes+"/"+cAno)) .AND. (Day(dDtDespido) <= f_UltDia(cTod("01/"+cMes+"/"+cAno))) 
-	cSit1	 := "01            					//-Situacao do afastamento
+	cSit1	 := "01            					//-Situacao do afastament
 	cDiaSit1 := StrZero(Day(dDtDespido),2)                       	//-A partir do dia
 ElseIf  cSitRev == "2" .AND. !Empty(cDiaSit1) .AND. Empty(cDiaSit2) .AND. AnoMes(dDtDespido) == AnoMes(cTod("01/"+cMes+"/"+cAno)) .AND. (Day(dDtDespido) <= f_UltDia(cTod("01/"+cMes+"/"+cAno)))
 	cSit2	 := "01"           					//-Situacao do afastamento
@@ -2890,7 +2890,7 @@ Return cSit
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function fTrabCon()
+User Function fTrabCon()
 
 Local aArea			:= GetArea()      
 Local cConv			:= "0"
@@ -2918,7 +2918,7 @@ Return cConv
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function FPERCASS()
+User Function FPERCASS()
       
 Local aArea		:= GetArea()
 Local cPerc		:= TRANSFORM(0,"@E 99.99")
@@ -3094,7 +3094,7 @@ static function getCampos()
 Return
 
 /*Obtener procesos de nomina*/
-Function ObtPeriodos()
+User Function ObtPeriodos()
 		
 	//Private cAlias    := CriaTrab(Nil, .F.)
 	Local lCheck := .T.    // Usando New

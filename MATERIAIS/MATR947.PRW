@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Matr947()
+User Function Matr947()
 	Matr947R3()
 Return
 
@@ -844,7 +844,7 @@ EndIf
 		cQuery	+= "SD3.D3_CF IN ('DE4','RE4')) "
 		cQuery	+= "OR SD3.D3_CF IN ('PR0', 'PR1', 'ER0', 'ER1', 'DE0', 'DE1', 'DE2', 'DE3', 'DE5', 'RE0', 'RE1', 'RE2', 'RE3', 'RE5')) AND "
 		//-- Não lista movimentos de produção externa
-		cQuery	+= "COALESCE(SC2.C2_TPPR,' ') <> 'E'
+		cQuery	+= "COALESCE(SC2.C2_TPPR,' ') <> 'E
 		cQuery	+= "ORDER BY SD3.D3_FILIAL,SD3.D3_OP,SD3.D3_COD,SD3.D3_LOCAL"
 
 	    cQuery := ChangeQuery(cQuery)

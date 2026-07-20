@@ -12,7 +12,7 @@ Relatório de Acordos de Liquidação
 @version P12
 /*/
 //-------------------------------------------------------------------
-Function FINR460A()
+User Function FINR460A()
 Local oReport		:= Nil
 Local aSM0Fils		:= AdmAbreSM0()
 Private cPerg		:= "FINR460A"

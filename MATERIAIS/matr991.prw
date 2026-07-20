@@ -27,7 +27,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß */
 
-Function Matr991(alDados)
+User Function Matr991(alDados)
 
 	Private opReport	:= NIL
 	Private apDados		:= aClone(alDados)
@@ -96,7 +96,7 @@ Static Function PrintReport()
 
 		alItens := {} 
 
-		opReport:SayBitmap(opReport:Row()+50,opReport:Col()+1050,FLgEmp(),330,170)
+		opReport:SayBitmap(opReport:Row()+50,opReport:Col()+1050,U_FLgEmp(),330,170)
 
 		opReport:Box(opReport:Row()+0250,opReport:Col()+0350,opReport:Row()+0250,opReport:Col()+2125)
 	   	opReport:SkipLine(12)

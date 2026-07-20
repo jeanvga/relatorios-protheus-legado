@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function GCPR002()
+User Function GCPR002()
 
 Local   oReport		:= nil
 Private cTitulo		:= STR0001 //"Quadro de Licitações"
@@ -135,7 +135,7 @@ Return oReport
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GCPR02ETP()
+Static Function GCPR02ETP()
 Local aArea := GetArea()
 Local cRet	:= ""
 
@@ -162,7 +162,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GCPR02MOD()
+Static Function GCPR02MOD()
 Local aArea := GetArea()
 Local cRet	:= ""
 
@@ -189,7 +189,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GCPR02FOR()
+Static Function GCPR02FOR()
 Local aArea := GetArea()
 Local cRet	:= ""
 Local cModCli := SuperGetMV("MV_GCPMCLI",,"LL\") 
@@ -239,7 +239,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GCPR02TIP()
+Static Function GCPR02TIP()
 Local aArea := GetArea()
 Local cRet	:= ""
 Local cModCli := SuperGetMV("MV_GCPMCLI",,"LL\") 
@@ -271,7 +271,7 @@ Retorna totais conforme avaliacao do edital
 @version P11.80
 */
 //-------------------------------------------------------------------
-Function GCPR02TOT(cAcao)
+Static Function GCPR02TOT(cAcao)
 Local nRet		:= 0
 Local nQuant	:= (cAliasQry)->CO2_QUANT
 Local aSldItem	:= {(cAliasQry)->CO1_CODEDT,(cAliasQry)->CO1_NUMPRO,(cAliasQry)->CO2_CODPRO}
@@ -553,7 +553,7 @@ Retorna o status do licitante
 @version P12
 */
 //-------------------------------------------------------------------
-Function GCPR02LIC()
+Static Function GCPR02LIC()
 Local aArea := GetArea()
 Local cRet	:= ""
 //Local lLote	:= ((cAliasQry)->CO1_AVAL == "2")

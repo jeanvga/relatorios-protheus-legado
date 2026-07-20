@@ -31,7 +31,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QMTR250()
+User Function QMTR250()
 
 Local cAlias      := Alias()
 Local nOldOrder   := IndexOrd()

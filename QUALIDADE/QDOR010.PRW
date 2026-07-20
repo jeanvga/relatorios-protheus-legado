@@ -15,7 +15,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR010()
+User Function QDOR010()
 Local oReport
            
 If TRepInUse()
@@ -23,7 +23,7 @@ If TRepInUse()
     oReport := ReportDef()
     oReport:PrintDialog()
 Else
-	Return QDOR010R3() //Executa versão anterior do fonte
+	Return U_QDOR010R3() //Executa versão anterior do fonte
 EndIF    
 
 Return
@@ -211,7 +211,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR010R3()
+User Function QDOR010R3()
 
 Local cTitulo   := OemToAnsi(STR0001)	// "LISTA DE TREINAMENTOS POR DEPARTAMENTO"
 Local cDesc1    := OemToAnsi(STR0002) // "Este programa ir  imprimir uma rela‡„o de treinamentos  "

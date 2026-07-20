@@ -11,9 +11,9 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 Static nTamCdoCusto := 20
 
 //--------------------------RELEASE 04------------------------------------------------//
-Function Ctbr285()
+User Function Ctbr285()
 
-	CTBR285R4()
+	U_CTBR285R4()
 
 Return 
 
@@ -31,7 +31,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Ctbr285R4()
+User Function Ctbr285R4()
 Local aArea 		:= GetArea()
 Local cMensagem		:= ""
 

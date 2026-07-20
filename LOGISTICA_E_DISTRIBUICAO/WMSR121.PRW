@@ -12,7 +12,7 @@ para o endereçamento
 @since   17/10/06 - revisão 18/09/14
 /*/
 //-----------------------------------------------------------
-Function WMSR121(aLogAux)
+User Function WMSR121(aLogAux)
 Local oReport
 Private nOS := 1
 Private nTB := 1
@@ -20,7 +20,7 @@ Private nED := 1
 Private aLogEnd := aLogAux
 
    If !SuperGetMv("MV_WMSNEW",.F.,.F.)
-   	Return WMSR120()
+   	Return U_WMSR120()
    EndIf
 
    If Type("aLogEnd") != "A"

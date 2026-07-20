@@ -35,7 +35,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TKSegmento(	cSeg1,	cSeg2,	cSeg3,	cSeg4,;
+User Function TKSegmento(	cSeg1,	cSeg2,	cSeg3,	cSeg4,;
 						cSeg5,	cSeg6,	cSeg7,	cSeg8,;
 						cAlias,	cChave,	cWhere)
 
@@ -237,7 +237,7 @@ Return(lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkMemo(cCodigo,nTam)
+User Function TkMemo(cCodigo,nTam)
 
 Local cString	:= MSMM(cCodigo,nTam)		// Carrega o memo da base de dados
 Local nI		:= 0    					// Contador dos caracteres	
@@ -317,7 +317,7 @@ Return(aLinhas)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkIncLine(	nLi,		nInc,		nMax,		Titulo,;
+User Function TkIncLine(	nLi,		nInc,		nMax,		Titulo,;
 					cCabec1,	cCabec2,	NomeProg,	Tamanho)
 
 Local nChrComp	:= IIF(aReturn[4]==1,15,18)		// Define se o caracter sera comprimido ou normal
@@ -347,7 +347,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkSX3Box(cCampo)
+User Function TkSX3Box(cCampo)
 
 Local aBox		:= {}			// Array com o conteudo de cada COMBOBOX de acordo com o idioma usado
 Local aItens	:= {}			// Array contendo somente as opcoes do campo (Descricao de cada opcao)
@@ -409,7 +409,7 @@ Return(aItens)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkSelect(cAlias, cCampos, aSetFileld)
+User Function TkSelect(cAlias, cCampos, aSetFileld)
 
 Local aStruct	:= DbStruct()		// Nome, Tipo, Tamanho, Decimal
 Local nI		:= 0 				// Contador
@@ -456,7 +456,7 @@ Return(.T.)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function TkSecsToHMS(	nSecsToHMS , nHours , nMinuts , nSeconds ,;
+User Function TkSecsToHMS(	nSecsToHMS , nHours , nMinuts , nSeconds ,;
 						cRet	)
         
 Local nRet	:= 0.00		// Retorno da funcao
@@ -499,7 +499,7 @@ Return( nRet )
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkHMSToTime( nHours , nMinuts , nSeconds )
+User Function TkHMSToTime( nHours , nMinuts , nSeconds )
 
 Local cTime
 
@@ -548,7 +548,7 @@ Return( cTime )
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkCabecPad(cRotina		,aCampos	,nLi			,nMax		,;
+User Function TkCabecPad(cRotina		,aCampos	,nLi			,nMax		,;
 					titulo		,cCabec1	,cCabec2		,nomeprog	,;
 					tamanho		,aUC_Status	,aUC_Operaca	,lEncer		,;
 					aUA_Oper	,aUA_TMK	,aUA_TpFrete	)
@@ -573,7 +573,7 @@ Do Case
 	// Cabecalho para o Telemarketing
 	Case cRotina == "SUC"
 
-		TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[1][1],12) + ":" //"Data do atendimento"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_DATA,10)
 		@ nLi,Limite/2	PSay PadR(aCampos[2][1],12) + ":" //"Contato"
@@ -587,55 +587,55 @@ Do Case
 			cDesc := ""
 		Endif
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[3][1],12) + ":" //"Codigo do atendimento"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_CODIGO,6)
 		@ nLi,Limite/2	PSay PadR(aCampos[4][1],12) + ":" //"Fone Com.1"
 		@ nLi,PCol()+1	PSay PadR(Transform( TkDadosContato((cSUC)->UC_CODCONT,8) + TkDadosContato((cSUC)->UC_CODCONT,4) , "@R (99)9999-9999"),13)
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[5][1],12) + ":" //"Operador"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_OPERADO,6)+ " - " + PadR(FATPDObfuscate(Posicione("SU7",1,xFilial("SU7")+(cSUC)->UC_OPERADO,"U7_NOME"),"U7_NOME"),40)
 		@ nLi,Limite/2	PSay PadR(aCampos[6][1],12) + ":"	// "E-Mail"
 		@ nLi,PCol()+1	PSay PadR(TkDadosContato((cSUC)->UC_CODCONT,10),40)
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[7][1],12) + ":" //"Tipo do atendimento"
 		@ nLi,PCol()+1	PSay PadR(IIF(!Empty((cSUC)->UC_OPERACA),aUC_Operaca[Val((cSUC)->UC_OPERACA)],""),47)
 		@ nLi,Limite/2	PSay PadR(aCampos[8][1],12) + ":" //"Descricao da Entidade"
 		@ nLi,PCol()+1	PSay PadR(cDesc,120)
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[9][1],12) + ":" //"Tipo de Comunicacao"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_TIPO,6)  + " - " + PadR(Posicione("SUL",1,xFilial("SUL")+(cSUC)->UC_TIPO,"UL_DESC"),55)
 		@ nLi,Limite/2	PSay PadR(aCampos[10][1],12) + ":" //"Nome da Empresa"
 		@ nLi,PCol()+1	PSay PadR(TkEntidade((cSUC)->UC_ENTIDAD,(cSUC)->UC_CHAVE,1),120)
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[11][1],12) + ":"	// "Midia"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_MIDIA,6) + " - " +PadR(Posicione("SUH",1,xFilial("SUH")+(cSUC)->UC_MIDIA,"UH_DESC"),40)
 		@ nLi,Limite/2	PSay PadR(aCampos[12][1],12) + ":"	// "Telefone"
 		@ nLi,PCol()+1	PSay PadR(Transform(TkEntidade((cSUC)->UC_ENTIDAD,(cSUC)->UC_CHAVE,9)+TkEntidade((cSUC)->UC_ENTIDAD,(cSUC)->UC_CHAVE,6) , "@R (99)9999-9999"),13)
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[13][1],12) + ":"	// "Campanha"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_CODCAMP,6)+ " - " + PadR(Posicione("SUO",1,xFilial("SUO")+(cSUC)->UC_MIDIA,"UO_DESC"),40) 
 		@ nLi,Limite/2	PSay PadR(aCampos[14][1],12) + ":"	// "Endereco"
 		@ nLi,PCol()+1	PSay PadR(TkEntidade((cSUC)->UC_ENTIDAD,(cSUC)->UC_CHAVE,2),40)
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[15][1],12) + ":" //"Status do atendimento"
 		@ nLi,PCol()+1	PSay PadR(IIF(!Empty((cSUC)->UC_STATUS),aUC_Status[Val((cSUC)->UC_STATUS)],""),47)
 		@ nLi,Limite/2	PSay PadR(aCampos[16][1],12) + ":"	// "Bairro"
 		@ nLi,PCol()+1	PSay PadR(TkEntidade((cSUC)->UC_ENTIDAD,(cSUC)->UC_CHAVE,10),40)
 			
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[17][1],12) + ":"	// "Data do Retorno"
 		@ nLi,PCol()+1	PSay PadR(DTOC((cSUC)->UC_PENDENT),8) + " - " + (cDia:= Tk_DiaSemana((cSUC)->UC_PENDENT,Nil,Nil))
 		@ nLi,Limite/2	PSay PadR(aCampos[18][1],12) + ":" // "Cidade"
 		@ nLi,PCol()+1	PSay PadR(TkEntidade((cSUC)->UC_ENTIDAD,(cSUC)->UC_CHAVE,3),120)
 			
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[19][1],12) + ":"	// "Hora do Retorno"
 		@ nLi,PCol()+1	PSay PadR((cSUC)->UC_HRPEND,6)
 		@ nLi,Limite/2	PSay PadR(aCampos[20][1],12) + ":" //"Estado"
@@ -644,10 +644,10 @@ Do Case
 		//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 		//³ Imprime a observacao da liga‡ao                          ³
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-		aLinOb := TkMemo((cSUC)->UC_CODOBS, 200)
+		aLinOb := U_TkMemo((cSUC)->UC_CODOBS, 200)
 		nLinOb := Len(aLinOb)
 		For nX := 1 TO nLinOb
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			If nX == 1
 				@ nLi,000 PSay PadR(aCampos[21][1],12) + ":" //"Observacao do Atendimento"
 			Endif
@@ -659,23 +659,23 @@ Do Case
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 		If lEncer
 		
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			@ nLi,000		PSay PadR(aCampos[22][1],12)  + ":" //"Data do encerramento"
 			@ nLi,PCol()+1	PSay PadR((cSUC)->UC_DTENCER,10)              
 		   
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 			@ nLi,000		PSay PadR(aCampos[23][1],12)  + ":" //"Num. Dias Para Encerrar"
 			@ nLi,PCol()+1	PSay IIF(!Empty((cSUC)->UC_DTENCER), STRZERO(((cSUC)->UC_DTENCER-(cSUC)->UC_DATA),4) ,0) Picture '@E 9999'
 		
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			@ nLi,000		PSay PadR(aCampos[24][1],12)  + ":" // "Motivo do Encerramento"
 			@ nLi,PCol()+1	PSay PadR(Posicione("SUN",1,xFilial("SUN")+(cSUC)->UC_CODENCE,"UN_DESC"),47)
 			
 			If !Empty((cSUC)->UC_CODMOT)
-				aLinEnc := TkMemo((cSUC)->UC_CODMOT, 200)
+				aLinEnc := U_TkMemo((cSUC)->UC_CODMOT, 200)
 				nLinEnc := Len(aLinEnc)
 				For nX := 1 TO nLinEnc
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					If nX == 1
 						@ nLi,000 	PSay PadR(aCampos[25][1],12)  + ":" // "Descricao do Encerramento"
 					Endif
@@ -684,7 +684,7 @@ Do Case
 			Endif
 		Endif
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000 PSay __PrtThinLine()
 
 	// Cabecalho para o Televendas
@@ -692,30 +692,30 @@ Do Case
 
         lProspect := (cSUA)->UA_PROSPEC
 		
-		TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[1][1],12) + ":" // "Data"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_EMISSAO,10)
 		@ nLi,Limite/2	PSay PadR(aCampos[2][1],12) + ":" // "Contato"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_CODCONT,6) + " - " + PadR(TkDadosContato((cSUA)->UA_CODCONT,0),30)   
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[3][1],12) + ":" // "Atendimento"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_NUM,6)
 		@ nLi,Limite/2	PSay PadR(aCampos[4][1],12) + ":" // "Fone Com.1"
 		@ nLi,PCol()+1	PSay PadR(Transform( TkDadosContato((cSUA)->UA_CODCONT,8) + TkDadosContato((cSUA)->UA_CODCONT,4) , "@R (99)9999-9999"),13)
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[5][1],12) + ":"  // "Operador"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_OPERADO,6) + " - " + PadR(FATPDObfuscate(Posicione("SU7",1,xFilial("SU7") + SUA->UA_OPERADO,"U7_NOME"),"U7_NOME"),40)   
 		@ nLi,Limite/2	PSay PadR(aCampos[6][1],12) + ":"	// "E-Mail"
 		@ nLi,PCol()+1	PSay PadR(TkDadosContato((cSUA)->UA_CODCONT,10),40)
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[7][1],12) + ":"	// Vendedor"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_VEND,6) + " - " + PadR(FATPDObfuscate(Posicione("SA3",1,xFilial("SA3")+(cSUA)->UA_VEND,"A3_NOME"),"A3_NOME"),40)   		
 		@ nLi,Limite/2	PSay PadR(aCampos[8][1],12) + ":"	// "Empresa"
 
-		If Upper(FunName()) == "TMKR039"
+		If Upper(FunName()) == "U_TMKR039"
 			If !lProspect
 				@ nLi,PCol()+1	PSay STR0051 + " - " + PadR((cSUA)->UA_CLIENTE,6) + " - " + PadR(FATPDObfuscate(Posicione("SA1",1,xFilial("SA1") + SUA->UA_CLIENTE + SUA->UA_LOJA,"A1_NOME"),"A1_NOME"),40)		//"PROSPECT"
 			Else
@@ -729,7 +729,7 @@ Do Case
 			EndIf
 		EndIf
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[9][1],12) + ":"	// "Midia"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_MIDIA,6) + " - " + PadR(Posicione("SUH",1,xFilial("SUH")+(cSUA)->UA_MIDIA,"UH_DESC"),55)   
 		@ nLi,Limite/2	PSay PadR(aCampos[10][1],12) + ":"	// "Telefone"
@@ -739,7 +739,7 @@ Do Case
 			@ nLi,PCol()+1	PSay PadR(Transform(FATPDObfuscate(Posicione("SUS",1,xFilial("SUS") + SUA->UA_CLIENTE + SUA->UA_LOJA,"US_TEL"),"US_TEL"),"@R 9999-9999"),15)
 		EndIf
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[11][1],12) + ":"  // "Campanha"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_CODCAMP,6) + " - " + PadR(Posicione("SUO",1,xFilial("SUO")+(cSUA)->UA_CODCAMP,"UO_DESC"),40)   
 		@ nLi,Limite/2	PSay PadR(aCampos[12][1],12) + ":"	// "Endereco"
@@ -749,7 +749,7 @@ Do Case
 			@ nLi,PCol()+1	PSay PadR(FATPDObfuscate(Posicione("SUS",1,xFilial("SUS") + SUA->UA_CLIENTE + SUA->UA_LOJA,"US_END"),"US_END"),40)				
 		EndIf
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[13][1],12) + ":"  //"Codigo da Ocorrencia"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_CODLIG,6) + " - " + PadR(Posicione("SU9",2,xFilial("SU9")+(cSUA)->UA_CODLIG,"U9_DESC"),30)   
 		@ nLi,Limite/2	PSay PadR(aCampos[14][1],12) + ":"	// "Bairro"
@@ -759,7 +759,7 @@ Do Case
 			@ nLi,PCol()+1	PSay PadR(FATPDObfuscate(Posicione("SUS",1,xFilial("SUS") + SUA->UA_CLIENTE + SUA->UA_LOJA,"US_BAIRRO"),"US_BAIRRO"),30)		
 		EndIf
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSay PadR(aCampos[15][1],12) + ":"  // "Tabela"
 		@ nLi,PCol()+1	PSay PadR((cSUA)->UA_TABELA,6)+ " - " + PadR(Posicione("DA0",1,xFilial("DA0") + (cSUA)->UA_TABELA,"DA0_DESCRI"),30)   
 		@ nLi,Limite/2	PSay PadR(aCampos[16][1],12) + ":"	// "Municipio"
@@ -769,7 +769,7 @@ Do Case
 			@ nLi,PCol()+1	PSay PadR(FATPDObfuscate(Posicione("SUS",1,xFilial("SUS") + SUA->UA_CLIENTE + SUA->UA_LOJA,"US_MUN"),"US_MUN"),15)
 		EndIf
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[17][1],12) + ":"  // "Operacao"
 		@ nLi,PCol()+1	PSay PadR(IIF(Val((cSUA)->UA_OPER)>0,aUA_Oper[Val((cSUA)->UA_OPER)],""),80)
 		@ nLi,Limite/2	PSay PadR(aCampos[18][1],12) + ":"	// "Estado"
@@ -779,32 +779,32 @@ Do Case
 			@ nLi,PCol()+1	PSay PadR(FATPDObfuscate(Posicione("SUS",1,xFilial("SUS") + SUA->UA_CLIENTE + SUA->UA_LOJA,"US_EST"),"US_EST"),15)
 		EndIf
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[19][1],12) + ":"  // "Marketing"
 		@ nLi,PCol()+1	PSay PadR(IIF(Val((cSUA)->UA_TMK)>0,aUA_TMK[Val((cSUA)->UA_TMK)],""),80)
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[20][1],12) + ":"  // "Tipo de Frete"
 		@ nLi,PCol()+1	PSay PadR(IIF(!EMPTY((cSUA)->UA_TPFRETE),aUA_TpFrete[ IIF((cSUA)->UA_TPFRETE=="C",1,2) ],""),80)		
 
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(aCampos[21][1],12) + ":"  //"Retorno"
 		@ nLi,PCol()+1	PSay PadR(DtoC((cSUA)->UA_PROXLIG) + " - " +(cSUA)->UA_HRPEND,18)
 
 		//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 		//³ Imprime a observacao da liga‡ao                          ³
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-		aLinOb := TkMemo((cSUA)->UA_CODOBS, 200)
+		aLinOb := U_TkMemo((cSUA)->UA_CODOBS, 200)
 		nLinOb := Len(aLinOb)
 		For nX := 1 TO nLinOb
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			If nX == 1
 				@ nLi,000 PSay PadR(aCampos[15][1],12) + ":" //"Observacao do Atendimento"
 			Endif
 			@ nLi,14 PSay aLinOb[nX]
 		Next nX
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000 PSay __PrtThinLine()
 
 	// Cabecalho para o Telecobranca	
@@ -832,7 +832,7 @@ Return(nLi)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TkTitX3(aTitCampos)
+User Function TkTitX3(aTitCampos)
 
 Local aArea		:= GetArea()									// Salva a area atual
 Local aDesc 	:= {}											// Array com a descricao dos campos

@@ -7,7 +7,7 @@ Relatório do Livro Diário - chamada do Pergunte
 @since 18/04/2014
 @version P120
 /*/
-Function CTBR810()
+User Function CTBR810()
 Local lContinua	:= .T.
 
 Private Titulo		:= STR0001 //"Livro Diário"

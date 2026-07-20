@@ -13,7 +13,7 @@ Relatório de Ocupação de Veículos por Filial,
 Mostra o aproveitamento da capacidade dos veículos por Filial pela carga embarcada
 
 -------------------------------------------------------------*/
-Function GFER152()
+User Function GFER152()
 	Local oReport
 	Local aArea := GetArea()
 

@@ -32,7 +32,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function PMSR330(aArrayFlx,aTotais, nPeriodo)
+User Function PMSR330(aArrayFlx,aTotais, nPeriodo)
 	Local oReport
 
 	If PMSBLKINT()
@@ -390,7 +390,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function PMR330_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
+Static Function PMR330_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
 Local aPeriodos := {	STR0005,; //"Diario"
 						STR0006,; //"Semanal"
 						STR0007,; //"Decendial"

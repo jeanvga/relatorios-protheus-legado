@@ -14,7 +14,7 @@ Mostra o aproveitamento da capacidade dos veículos por por Tipo de Operação pela
 
 -------------------------------------------------------------*/
 
-Function GFER154()
+User Function GFER154()
 	Local oReport
 	Local aArea := GetArea()
 	Private cTabOc // Registros referente a ocupação

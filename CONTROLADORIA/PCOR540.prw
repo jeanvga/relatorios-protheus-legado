@@ -25,13 +25,13 @@ _F_U_N_C_‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂ
 */
-Function PCOR540(nCallOpcx,cCodRel,cCfgRel)
+User Function PCOR540(nCallOpcx,cCodRel,cCfgRel)
 Local bBlock
 Local nPos
 Private cCadastro	:= STR0001 //"Relatorios Pre-Configurados"
 Private aRotina 	:= {	{ STR0002,		"AxPesqui" , 0 , 1},;  //"Pesquisar"
 							{ STR0003,		"A240DLG" , 0 , 2},;  //"Visualizar"
-							{ STR0004, 	    "Pco540Imp", 0 , 3} }   //"Imprimir"
+							{ STR0004, 	    "U_Pco540Imp", 0 , 3} }   //"Imprimir"
 
 Private aCposVisual
 Private cImpRel 						
@@ -103,7 +103,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂﬂ
 */
-Function Pco540Imp(cAlias,nRecno,nOpcx,cR1,cR2,lAuto)
+User Function Pco540Imp(cAlias,nRecno,nOpcx,cR1,cR2,lAuto)
 Local cFuncRel
 Private aPerg
 
@@ -150,7 +150,7 @@ EndIf
 
 Return
 
-Function R540CargaPerg()
+Static Function R540CargaPerg()
 Local xValue 
 Local aPerg := {}
 Local aProprSX1
@@ -334,12 +334,12 @@ Return lRet
 //exemplos de chamada direta do menu
 User Function _ImpDiret()
 
-PCOR540(3,"PCOR530","0001")
+U_PCOR540(3,"PCOR530","0001")
 //onde 3 = opcao imprimir do mbrowse
 //     PCOR530 = relatorio a imprimir (nome do fonte)
 //     0001 = configuracao do relatorio
 Return
 
 User Function _Imp1Diret()
-PCOR540(3,"PCOR010","0001")
+U_PCOR540(3,"PCOR010","0001")
 Return

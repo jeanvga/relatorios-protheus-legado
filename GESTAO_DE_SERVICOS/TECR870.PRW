@@ -14,7 +14,7 @@ Relatorio de Armas Movimentadas - GESP
 @return Nil,Não Retorna Nada
 /*/ 
 //----------------------------------------------------------------------------------------------------------------------
-Function TECR870()
+User Function TECR870()
 	Local oReport
 	Local cPerg  	:= "TECR870"
 	Local aAreaTFQ 	:= {} //WorkArea TFQ

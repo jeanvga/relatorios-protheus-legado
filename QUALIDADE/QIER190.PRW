@@ -19,7 +19,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QIER190()
+User Function QIER190()
 Local oReport	
         
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -71,7 +71,7 @@ DEFINE CELL NAME "TRB_ENSAIO"      OF oSection1 ALIAS "TRB" TITLE TitSX3("QER_EN
 DEFINE CELL NAME "TRB_NAOCON"      OF oSection1 ALIAS "TRB" TITLE Left(TitSX3("QEU_NAOCON")[1],nTamNaoC) SIZE nTamNaoC
 DEFINE CELL NAME "TRB_DTMEDI"      OF oSection1 ALIAS "TRB" TITLE TitSX3("QER_DTMEDI")[1]  SIZE nTamDtMe
 DEFINE CELL NAME "TRB_HRMEDI"      OF oSection1 ALIAS "TRB" TITLE Left(TitSX3("QER_HRMEDI")[1],5)  		SIZE nTamHRme
-DEFINE CELL NAME "TRB_NUMNC"       OF oSection1 ALIAS "TRB" TITLE TitSX3("QEU_NUMNC")[1] SIZE nTamNumC Picture "99999
+DEFINE CELL NAME "TRB_NUMNC"       OF oSection1 ALIAS "TRB" TITLE TitSX3("QEU_NUMNC")[1] SIZE nTamNumC Picture "9999
 DEFINE CELL NAME "TRB_DEMIQI"      OF oSection1 ALIAS "TRB" TITLE Left(TitSX3("QEU_DEMIQI")[1],12)		SIZE nTamDemi 
 
 DEFINE BREAK oBreak1 OF oSection1 WHEN {|| TRB_FORNEC+TRB_LOJFOR+TRB_PRODUT+IF(VALTYPE(TRB_DTENTR)=="D",DTOS(TRB_DTENTR),TRB_DTENTR)+TRB_LOTE }  TITLE OemToAnsi(STR0013) //"Total de Ncs"

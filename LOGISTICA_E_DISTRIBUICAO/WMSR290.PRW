@@ -9,10 +9,10 @@ Impressao Servico X Tarefa X Atividade pendentes/executados.
 @since   12/06/06
 /*/
 //----------------------------------------------------------
-Function WMSR290()
+User Function WMSR290()
 Local oReport
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
-		Return DLGR290()
+		Return U_DLGR290()
 	EndIf
 
 	// Interface de impressao

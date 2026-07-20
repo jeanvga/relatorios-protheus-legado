@@ -3,7 +3,7 @@
 #DEFINE CHRCOMP If(aReturn[4]==1,15,18)
 
 //--------------------------RELEASE 4-------------------------------------------//
-Function PMSR130()
+User Function PMSR130()
 Local aArea		:= GetArea()
 
 If PMSBLKINT()

@@ -25,7 +25,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR200(lBrow,cPecaAuto,cJPEG)
+User Function QPPR200(lBrow,cPecaAuto,cJPEG)
 Local aArea		:= GetArea()
 Local cFiltro	:= ""
 Local cGrupo    := "PPR200" 
@@ -749,7 +749,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PPR200CARAC(cPeca,cRev,cCarac)
+Static Function PPR200CARAC(cPeca,cRev,cCarac)
 Local aArea := GetArea()
 Local cRes  := " "
 
@@ -776,7 +776,7 @@ Return cRes
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PPR200VARR(axTextos)
+Static Function PPR200VARR(axTextos)
 Local aTexto 	:= aClone(axTextos)
 Local xQuebra   := CHR(13)+CHR(10)
 Local nC 		:= 0

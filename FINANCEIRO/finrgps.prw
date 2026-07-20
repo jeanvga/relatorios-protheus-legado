@@ -32,7 +32,7 @@ Static cFilUnEmp := ""
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function FinrGps()
+User Function FinrGps()
 
 Local cDesc1 	:= "Guia de I.N.S.S. (G.P.S.)"
 Local cDesc2 	:= "Ser  impresso de acordo com os parametros solicitados pelo usuario."
@@ -96,7 +96,7 @@ Endif
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FGpsProc
+Static Function FGpsProc
 Local nX
 Local dDataIni
 Local dDataFim
@@ -470,7 +470,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function  PrtGps(aGps,oPrint,aInfo,aEmpCont)
+Static Function  PrtGps(aGps,oPrint,aInfo,aEmpCont)
 
 Local cBmp 		 := ""
 Local cStartPath := GetSrvProfString("StartPath","")

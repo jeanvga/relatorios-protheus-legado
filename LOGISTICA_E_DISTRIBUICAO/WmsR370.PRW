@@ -9,10 +9,10 @@ Geração e impressão do mapa de separação embalado
 @since   03/05/06 - revisão 17/09/14
 /*/
 //-----------------------------------------------------------
-Function WmsR370()
+User Function WmsR370()
 Local oReport
 	If SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR371()
+		Return U_WMSR371()
 	EndIf
 	// Interface de impressão
 	oReport := ReportDef()
@@ -48,7 +48,7 @@ Local cPictUM  := PesqPict("SB1","B1_UM")
 	If WmsX312118("D0T","D0T_DESUNI",.T.)
 		TRCell():New(oSection1,'D0T_DESUNI','D0T'    ,/*Titulo*/,/*Picture*/            ,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 	EndIf
-	TRCell():New(oSection1,'DA3_PLACA' ,'DA3'    , STR0028  ,/*Picture*/            ,/*Tamanho*/,/*lPixel*/,  {|| W380Placa()             }  ) // Placa do Veiculo
+	TRCell():New(oSection1,'DA3_PLACA' ,'DA3'    , STR0028  ,/*Picture*/            ,/*Tamanho*/,/*lPixel*/,  {|| U_W380Placa()             }  ) // Placa do Veiculo
 	
 	// Seção 2 - Itens do mapa de separação
 	oSection2 := TRSection():New(oSection1,STR0033,{'SDB','SB1'},,,,,,,,,,,,2) // Itens do Mapa de Separação
@@ -172,11 +172,11 @@ Local nCol      := Iif(oReport:nDevice == 6, 0.5, 0.2)
 		// Busca o código de configuração de endereço e formata sua descrição
 		// (assumindo que todos os endereços possuam a mesma configuração)
 		aEndereco := {}
-		W380DesEnd(@cDesEnd,@cPictEnd,aEndereco,cQryRel)
+		U_W380DesEnd(@cDesEnd,@cPictEnd,aEndereco,cQryRel)
 		
 		// Busca código e descrição do unitizador
 		If WmsArmUnit((cQryRel)->DB_LOCAL)
-			W380DesUni(@cCodUni,@cDesUni)
+			U_W380DesUni(@cCodUni,@cDesUni)
 		EndIf
 	
 		oSection1:Init()

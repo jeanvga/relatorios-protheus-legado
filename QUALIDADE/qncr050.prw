@@ -12,7 +12,7 @@ Relatorio de Ficha de Ocorrencias/Nao-conformidades-Grafico
 @param3: lEnvMail  , lógico  , Controlar o envio de e-mail
 @version 1.0
 /*/
-Function QNCR050(nRegImp, lRelAntigo, lEnvMail)
+User Function QNCR050(nRegImp, lRelAntigo, lEnvMail)
 
 	Local cJPEG  := ""
 	Local lEmail := .F.
@@ -570,7 +570,7 @@ Return Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QNCR050LIN(cTipo,nLin,nCol,cTexto,oFontT,nBoxTam,cTextCab,nBoxTamLI,nBoxTamCI,nBoxTamLF,nBoxTamCF,lCabec)
+Static Function QNCR050LIN(cTipo,nLin,nCol,cTexto,oFontT,nBoxTam,cTextCab,nBoxTamLI,nBoxTamCI,nBoxTamLF,nBoxTamCF,lCabec)
 Local nLig1      := 0
 Local nColEmp    := 550
 Default nBoxTam  := 0

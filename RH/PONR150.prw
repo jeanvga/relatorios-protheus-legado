@@ -9,7 +9,7 @@
 @version P12
 @return Nil, Valor Nulo
 /*/
-Function PONR150()
+User Function PONR150()
 	Local	aArea 	:= GetArea()
 	Local	oReport:= Nil
 	
@@ -322,7 +322,7 @@ Return cOrderBy
 @version P12
 @return lResult, Verdadeiro se a consulta foi executada
 /*/
-Function FPNR150FTR()
+Static Function FPNR150FTR()
 	Local aArea	:= GetArea()
 	Local lResult	:= .F.
 	Local cMyAlias:= GetNextAlias()	

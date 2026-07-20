@@ -41,7 +41,7 @@ Static lL1VLRPGDG 	:= SL1->(ColumnPos("L1_VLRPGDG")) > 0 .AND. SL1->(ColumnPos("
 ±±º              ³        ³      ³Foram incluidos os calculos de troco e  º±±
 ±±º              ³        ³      ³os totalizadores do rodape do relatorio.º±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function LojR075()
+User Function LojR075()
 Local oReport				//Objeto do relatorio
 Local aArea := {}	//Armazena a area atual
 Local lConfSmVw := totvs.framework.smartview.util.isConfig() // Smart View Configurado?
@@ -2702,7 +2702,7 @@ Return .T.
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function LJ075SngTr(cDeFilSE5	, cAteFilSE5	, uDatAtu	, ;
+Static Function LJ075SngTr(cDeFilSE5	, cAteFilSE5	, uDatAtu	, ;
 					cBancoDe	, cBancoAte		, aSangria	, ;
 					nTroco		, aFormaImp		)
 Local lUsaQuery := .F. 			//Utiliza Query
@@ -4175,7 +4175,7 @@ Return
 ±±ÌÍÍÍÍÍÍÍÍÍÍØÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹±±
 ±±ºUso       ³ SIGALOJA                                                   º±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function DescriCabec( Chv, cStr )
+Static Function DescriCabec( Chv, cStr )
 Local aArea	:= GetArea()	// Area Atual
 
 Default		Chv 	:= '$'
@@ -4295,7 +4295,7 @@ Local lRet		:= .T.
 Local cCampo	:= ""
 Local cColumnPos := ""
 
-DEFAULT cAliasMov:= "SL1
+DEFAULT cAliasMov:= "SL
 
 cCampo		:= cAliasMov +"->"+SubSTR(cAliasMov,2,3)+"_NUMMOV"
 cColumnPos 	:= cAliasMov +"->(ColumnPos('"+SubSTR(cAliasMov,2,3)+"_NUMMOV'))"
@@ -4351,7 +4351,7 @@ Verifica a forma de pagamento do item e se foi configurada no parâmetro "MV_PAR0
 @return lRet - Retorna se o item será impresso no relatório
 /*/
 //-------------------------------------------------------------------------------------------------
-Function Lj7ImprIt(aFormPgs)
+Static Function Lj7ImprIt(aFormPgs)
 Local lRet			:= .F.				// Retorno da Função
 
 Default aFormPgs	:= {}				// Formas de Pagamentos configuradas no parâmetro "MV_PAR08 -> Formas de Pgto"

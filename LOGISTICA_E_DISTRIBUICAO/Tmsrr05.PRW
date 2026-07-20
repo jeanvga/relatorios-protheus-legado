@@ -15,7 +15,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌*/
 
-Function TMSRR05()
+User Function TMSRR05()
 Local cDesc1  		:= STR0001		//--"Romaneio de entrega por redespachante"
 Local cDesc2  		:= ""
 Local cDesc3  		:= ""

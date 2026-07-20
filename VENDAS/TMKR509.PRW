@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR509()
+User Function TMKR509()
 Local oReport	//Objeto relatorio TReport (Release 4)    
 Private oTempTable 	:= Nil
 
@@ -1437,7 +1437,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */              
-Function Tkr509Iter(nTipo, cAliasTrb)
+Static Function Tkr509Iter(nTipo, cAliasTrb)
 Local nTotal := 0                   
 Local aArea := (cAliasTrb)->(GetArea())
 

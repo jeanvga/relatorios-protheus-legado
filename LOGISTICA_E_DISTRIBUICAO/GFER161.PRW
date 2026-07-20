@@ -12,7 +12,7 @@ Apresenta os romaneios com frota dedicada
 
 -------------------------------------------------------------*/
 
-Function GFER161()
+User Function GFER161()
 	Local oReport
 	Local aArea := GetArea()
 	Private nTotRom := 0

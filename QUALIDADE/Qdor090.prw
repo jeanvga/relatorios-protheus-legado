@@ -16,7 +16,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR090()
+User Function QDOR090()
 Local oReport := Nil
 Private cPerg := "QDR090"
 
@@ -25,7 +25,7 @@ If TRepInUse()
     oReport := ReportDef()
     oReport:PrintDialog()
 Else
-	Return QDOR090R3() //Executa versão anterior do fonte
+	Return U_QDOR090R3() //Executa versão anterior do fonte
 EndIf           
 
 Return
@@ -132,7 +132,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR090R3()
+User Function QDOR090R3()
 
 Local cTitulo   := OemToAnsi(STR0001) // "LISTA DE DOCUMENTOS VENCIDOS E A VENCER"
 Local cDesc1    := OemToAnsi(STR0002) // "Este programa ira imprimir uma rela‡ao de Documentos Vencidos e A Vencer"

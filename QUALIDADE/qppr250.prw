@@ -22,7 +22,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR250(lBrow,cPecaAuto,cJPEG)
+User Function QPPR250(lBrow,cPecaAuto,cJPEG)
 
 Local oPrint
 Local lPergunte := .F.

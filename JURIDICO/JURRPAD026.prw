@@ -1,4 +1,4 @@
-#INCLUDE "JURRPAD026.CH"
+#INCLUDE "JURRP026.CH"
 #INCLUDE "PROTHEUS.CH"
 #INCLUDE 'FWPrintSetup.ch'
 #INCLUDE "RPTDEF.CH"
@@ -14,7 +14,7 @@ Rotina para o processamento do relatorio em FWMSPRINTER.
 @version 1.0
 /*/
 //------------------------------------------------------------------- 
- Function JURRPAD026(cAnoMes, cEscri, cGrpCli, cCliente, cLoja, cContrato, cRelatorio, lAutomato, cNameAuto)
+ User Function JURRP026(cAnoMes, cEscri, cGrpCli, cCliente, cLoja, cContrato, cRelatorio, lAutomato, cNameAuto)
 	Local aArea := Getarea()
 
 	Local oFont14N := TFont():New("Times New Roman", 9, 14, .T., .T.)

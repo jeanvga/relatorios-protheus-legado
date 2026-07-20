@@ -8,7 +8,7 @@ Relatório de controle de compras com entrega futura.
 @version P12.1.17
 @since   13/06/2018
 /*/
-Function COMR103()
+User Function COMR103()
 
 Local oReport
 Local cPerg      := "COMR103"

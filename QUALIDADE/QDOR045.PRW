@@ -17,7 +17,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QDOR045()
+User Function QDOR045()
 Local oReport
 
 Pergunte("QDR045",.F.) 
@@ -146,7 +146,7 @@ oTempTable:Create()
 dbSelectArea("QDH")
 dbSetOrder(1)
 cArq  := CriaTrab(NIL,.F.)
-cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'"
+cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'
 cFiltro+= ' .AND. QDH_STATUS == "L  "'
 cFiltro+= ' .AND. QDH_CANCEL <> "S" .AND. QDH_OBSOL <> "S"'
 cFiltro+= ' .AND. QDH_CODTP >= "'+mv_par03+'" .AND. QDH_CODTP <= "'+mv_par04+'"'

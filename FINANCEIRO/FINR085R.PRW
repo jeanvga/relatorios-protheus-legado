@@ -15,7 +15,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function FINR085R()
+User Function FINR085R()
 Local cPerg := "F085IR"
 Local cSimbMoed    := GetMv("MV_SIMB1")
 Local aDados:= {{"","",0,0,0,0,0}}

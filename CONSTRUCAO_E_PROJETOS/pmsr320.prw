@@ -17,7 +17,7 @@
 #DEFINE SALDOACUM     		13 
 
 //-------------------------------RELEASE 4---------------------------------------//
-Function PMSR320(aArrayFlx,aTotais, nPeriodo)
+User Function PMSR320(aArrayFlx,aTotais, nPeriodo)
 	Local oReport
 
 	If PMSBLKINT()
@@ -345,7 +345,7 @@ Return
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function PMR320_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
+Static Function PMR320_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
 Local oConsGerProj 	:= oReport:Section(1)
 Local oFluxo  		:= oReport:Section(2)
 

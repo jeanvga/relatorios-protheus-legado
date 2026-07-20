@@ -19,7 +19,7 @@ Static _aGCList := Nil // Variável para permitir automação do filtro Gestão de E
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CNTR121()
+User Function CNTR121()
 	Local oReport
 	oReport := ReportDef()
 	oReport:PrintDialog()
@@ -949,7 +949,7 @@ Return cResult
 @param lSet, logical, se deve atualizar a variável <_aGCList>
 @return _aGCList, array, lista de filiais consideradas na consulta
 /*/
-Function CNR121Fils(aFiliais, lSet)
+Static Function CNR121Fils(aFiliais, lSet)
 	Default lSet := .T.
 
 	If lSet
@@ -963,7 +963,7 @@ Return _aGCList
 @since 20/03/2025
 @param cAliasQry, char, alias do relatório
 /*/
-Function CNR121GoTo(cAliasQry)
+Static Function CNR121GoTo(cAliasQry)
 	Local aGoTo 	:= {'RECCNA', 'RECCNF', 'RECCNL', 'RECCN1'}
 	Local cAliasTo	:= ""
 	Local nRecId 	:= 0

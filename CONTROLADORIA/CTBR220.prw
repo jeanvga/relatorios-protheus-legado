@@ -23,11 +23,11 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr220()           
+User Function Ctbr220()           
 PRIVATE titulo		:= "" 
 Private nomeprog	:= "CTBR220"
 
-CTBR220R4()
+U_CTBR220R4()
 
 //Limpa os arquivos temporários 
 CTBGerClean()
@@ -49,7 +49,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR220R4()
+User Function CTBR220R4()
 Local cArqTmp := ""
  
 Private cSayItem		:= CtbSayApro("CTD")

@@ -25,7 +25,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PCOR055( lCallPrg, aPerg )
+User Function PCOR055( lCallPrg, aPerg )
 
 Local aArea		  := GetArea()
 Local aAreaAKO    := {}
@@ -212,7 +212,7 @@ Return oReport
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PCOR055Imp( oReport, lCallPrg )
+Static Function PCOR055Imp( oReport, lCallPrg )
          
 Local aPeriodo 	:= {}
 Local aNovPer	:= {}

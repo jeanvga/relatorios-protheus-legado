@@ -27,7 +27,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr150(wnRel)
+User Function Ctbr150(wnRel)
 
 Local aArea := GetArea()
 Local oReport
@@ -366,7 +366,7 @@ Local lRedStorn		:= IIf(cPaisLoc $ "RUS",SuperGetMV("MV_REDSTOR",.F.,.F.),.F.)
 	EndIf
 
 If lImpTermos 							// Impressao dos Termos
-	Ctr150Termos("CTR150", Limite, oReport)
+	U_Ctr150Termos("CTR150", Limite, oReport)
 Endif
 
 
@@ -566,7 +566,7 @@ Return (lDeixa)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR150Termos(cGrupo, Limite, oReport)
+User Function CTR150Termos(cGrupo, Limite, oReport)
 
 Local cArqAbert:=GetMv("MV_LBALABE")
 Local cArqEncer:=GetMv("MV_LBALFEC")

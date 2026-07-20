@@ -10,12 +10,12 @@ Function no AtuSx
 @since   05/17/11 - 07/03/2022
 /*/
 //-----------------------------------------------------------
-Function WmsR430(cVolume,lMontagem)
+User Function WmsR430(cVolume,lMontagem)
 Local cUFunc := 'U_WMSR430A(cVolume,lMontagem)' //definido desta maneira para passar no débito técnico.
 
 	If FindFunction("U_WMSR430A")
 		&(cUFunc)
 	Else
-		WMSR430A(cVolume,lMontagem)
+		U_WMSR430A(cVolume,lMontagem)
 	EndIf
 Return Nil

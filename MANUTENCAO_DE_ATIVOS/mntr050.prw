@@ -27,7 +27,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR050(cOS)
+User Function MNTR050(cOS)
 
 	Local aNGBEGINPRM := {}
 
@@ -72,7 +72,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNT050CHRE()
+Static Function MNT050CHRE()
 
 	Private cAliT   := GetNextAlias()
 	Private cAliE   := GetNextAlias()
@@ -145,7 +145,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR050IMP()
+Static Function MNTR050IMP()
 
 	Local cArqDot  := "MNTR050.DOT"  // Nome do arquivo modelo do Word (Tem que ser .DOT)
 	Local cPathDot := Alltrim(GetMv("MV_DIRACA")) // Path do arquivo modelo do Word
@@ -276,7 +276,7 @@ Function MNTR050IMP()
 		OLE_ExecuteMacro(oWord,"Maximiza_Tela")
 		OLE_SetProperty(oWord,oleWdVisible,.t.)
 
-		If DIRR570(cRootPath+cBarraSrv+"SPOOL"+cBarraSrv)
+		If U_DIRR570(cRootPath+cBarraSrv+"SPOOL"+cBarraSrv)
 			OLE_SaveAsFile(oWord,cRootPath+cBarraSrv+"SPOOL"+cBarraSrv+cArqSaida,,,.f.,oleWdFormatDocument)
 		Else
 			OLE_SaveAsFile(oWord,cPathEst+cArqSaida,,,.f.,oleWdFormatDocument)
@@ -301,7 +301,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNT050PROC()
+Static Function MNT050PROC()
 
 	Local cTarefa	:= ""
 	Local cSequen	:= Space(TAMSX3("T5_SEQUENC")[1])
@@ -727,7 +727,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function M050ETAPA()
+Static Function M050ETAPA()
 
 	//Cria linhas para Etapas
 	dbSelectArea(cAliE)
@@ -783,7 +783,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function M050MDOESP()
+Static Function M050MDOESP()
 
 	//Cria linhas para 'MDO e Especialidade'
 	dbSelectArea(cAliD)
@@ -848,7 +848,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function M050PROFER()
+Static Function M050PROFER()
 
 	//Cria linhas para 'Produtos, Ferramentas e Terceiros'
 	dbSelectArea(cAliD)
@@ -926,7 +926,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNT050WORD(cTxt,nLinha,nColuna,nTabela)
+Static Function MNT050WORD(cTxt,nLinha,nColuna,nTabela)
 
 	cLinha		:= AllTrim(STR(nLinha))
 	cColuna	:= AllTrim(STR(nColuna))
@@ -995,7 +995,7 @@ Consistência do Nome do Arquivo
 @version MP12
 /*/
 //---------------------------------------------------------------------
-Function MNT050CO(cCont)
+Static Function MNT050CO(cCont)
 
 	Local lRet := .F.
 	Local cRootPath := ""

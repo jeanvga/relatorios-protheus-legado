@@ -54,9 +54,9 @@ STATIC __lMovEnt05    := CtbIsCube()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR430()
+User Function CTBR430()
 
-CTBR430R4()
+U_CTBR430R4()
 
 Return
 /*/
@@ -78,7 +78,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR430R4()
+User Function CTBR430R4()
 
 Local oReport	
 
@@ -683,7 +683,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function C430R4Proc(WnRel,cString,aSetOfBook,lCusto,lItem,lCLVL,lAnalitico,Titulo,nTamlinha,;
+Static Function C430R4Proc(WnRel,cString,aSetOfBook,lCusto,lItem,lCLVL,lAnalitico,Titulo,nTamlinha,;
 						aCtbMoeda,nTamCta)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -1164,7 +1164,7 @@ Return aRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbGerRazG(oMeter,oText,oDlg,lEnd,cArqTmp,cEntGerIni,cEntGerFim,cMoeda,dDataIni,dDataFim,;
+Static Function CtbGerRazG(oMeter,oText,oDlg,lEnd,cArqTmp,cEntGerIni,cEntGerFim,cMoeda,dDataIni,dDataFim,;
 						aSetOfBook,lNoMov,cSaldo,lAnalitico,cCodPlGer,lCusto,lItem,lClVl,lR4)
 
 Local aSaveArea	:= GetArea()
@@ -1266,7 +1266,7 @@ Return cArqTmp
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbRazGer(oMeter,oText,oDlg,lEnd,cEntGerIni,cEntGerFim,cMoeda,dDataIni,dDataFim,;
+Static Function CtbRazGer(oMeter,oText,oDlg,lEnd,cEntGerIni,cEntGerFim,cMoeda,dDataIni,dDataFim,;
 				  aSetOfBook,lNoMov,cSaldo,lAnalitico,cCodPlGer,lR4)
 
 Local lNoMovDeb, lNoMovCrd
@@ -1737,7 +1737,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbGrvRAZG(cMoeda,cSaldo,cTipo,cContaG,cNormal,cIdent)
+Static Function CtbGrvRAZG(cMoeda,cSaldo,cTipo,cContaG,cNormal,cIdent)
 
 Local cConta
 Local cCusto
@@ -1824,7 +1824,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr430Sint(cConta,cDescSint,cMoeda,cDescConta,cCodPlGer)
+Static Function Ctr430Sint(cConta,cDescSint,cMoeda,cDescConta,cCodPlGer)
       
 Local aSaveArea := GetArea()
 Local nPosCTS					//Guarda a posicao no CT1

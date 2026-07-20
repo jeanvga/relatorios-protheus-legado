@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FATR090()
+User Function FATR090()
 
 Local aArea			:= GetArea()
 Local aEscopoPrj	:= {}
@@ -339,7 +339,7 @@ Return(aModOrigem)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function R090CalcQtd(cEDTPos, nQtdPos, aEscopoPrj)
+Static Function R090CalcQtd(cEDTPos, nQtdPos, aEscopoPrj)
 
 Local aArea 	:= GetArea()
 Local nLe		:= 1
@@ -383,7 +383,7 @@ Return cValToChar( nQuant )
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function R090VldProp()
+Static Function R090VldProp()
 
 
 If	!IsInCallStack("A600SERVICOS")

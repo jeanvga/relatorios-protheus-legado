@@ -15,7 +15,7 @@ Relatório Escala X Efetivo Por Atendente
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function TECR580()                                                        
+User Function TECR580()                                                        
 
 Local cPerg		:= ""
 Local oReport					//Objeto relatorio TReport
@@ -177,7 +177,7 @@ Escala X Efetivo Por Atendente - Cálcula o planejamento realizado
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function AT580TReal(cAlias1)
+Static Function AT580TReal(cAlias1)
 
 local aArea := GetArea()
 Local cRet := IntToHora(SubtHoras( ;
@@ -214,7 +214,7 @@ Escala X Efetivo Por Atendente - Cálcula o tempo de manutenção
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function At580TManC(cAlias1)
+Static Function At580TManC(cAlias1)
 Local aArea	:= GetArea()
 Local cRet		:= "00:00"
 

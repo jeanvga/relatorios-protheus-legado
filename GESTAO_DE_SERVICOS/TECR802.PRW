@@ -14,7 +14,7 @@ Equipamentos x Locais
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function TECR802()
+User Function TECR802()
 Local oReport
 
 #IFDEF TOP

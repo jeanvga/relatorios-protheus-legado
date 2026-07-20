@@ -16,7 +16,7 @@ Edital de convocacao para inscrição do mandato CIPA
 @param   cLoja, Caractere, Parametro usado em modo de prestador
 /*/
 //-------------------------------------------------------------------
-Function MDTR920(cCodMandato, cCliente, cLoja)
+User Function MDTR920(cCodMandato, cCliente, cLoja)
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()

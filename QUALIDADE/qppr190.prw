@@ -25,7 +25,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR190(lBrow,cPecaAuto,cJPEG)
+User Function QPPR190(lBrow,cPecaAuto,cJPEG)
 
 Local oPrint
 Local cFiltro	:= ""

@@ -9,7 +9,7 @@ Relatório de Conciliação de EBTA
 @since 17/08/15
 /*/
 /*--------------------------------------------------------------------------------------------------------------------*/
-Function FINR694()
+User Function FINR694()
 Local oReport
 Local aArea	:= GetArea()
 If TRepInUse()

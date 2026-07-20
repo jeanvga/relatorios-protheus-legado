@@ -2,7 +2,7 @@
 #include "pmsr250.ch"
 
 //-------------------------------------RELEASE 4-------------------------------------//
-Function PMSR250()
+User Function PMSR250()
 	Local oReport
 
 	If PMSBLKINT()

@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MATR922 ()
+User Function MATR922 ()
 	Local	cArqCfp		:=	"RELRIO.CFP"	//Arquivo .CFP que contem o nome das pastas que identificam oa classificacao de determinados produtos.
 	Local	nOpca		:=	0
 	Local 	NomeProg	:= 	"RELRIO"
@@ -290,7 +290,7 @@ Static Function GerQuaCS (lEnd, aTrb)
 			cQuery	+=	"SF2.F2_FILIAL,SF2.F2_DOC,SF2.F2_SERIE,SF2.F2_CLIENTE,SF2.F2_LOJA,SF2.F2_EMISSAO,SD2.D2_TES,SD2.D2_CF,SD2.D2_COD,SD2.D2_QUANT,SD2.D2_UM,SD2.D2_SEGUM,SA1.A1_EST,SA1.A1_PAIS,SB1.B1_CONV "
 			cQuery	+=	"FROM "
 			cQuery	+=	RetSqlName("SF2")+" SF2, "+RetSqlName("SD2")+" SD2, "+RetSqlName("SF4")+" SF4, "+RetSqlName("SA1")+" SA1, "+RetSqlName("SB1")+" SB1 "
-			cQuery	+=	"WHERE 
+			cQuery	+=	"WHERE
 			//
 			//Join SD2
 			cQuery	+=	"SF2.F2_FILIAL='"+xFilial ("SF2")+"' AND "
@@ -1687,8 +1687,8 @@ Static Function EditRel (aArqCfp, nCompLinha)
 		//³Definicao do aHeader utilizado no GETDADOS.³
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 		aAdd (aHeaderX[nX], {STR0110,	"cLinha",	"@!",			003,	0,	".T.",			"û",	"C",	" ",	" "}) //"Linha"
-		aAdd (aHeaderX[nX], {STR0111,	"cCodigo",	"@!",			006,	0,	"VldCod()",		"û",	"C",	" ",	" "}) //"Codigo"
-		aAdd (aHeaderX[nX], {STR0112,	"cCodProd",	"@!",			015,	0,	"VldCodPr()",	"û",	"C",	" ",	" "}) //"Cod. Produto"
+		aAdd (aHeaderX[nX], {STR0111,	"cCodigo",	"@!",			006,	0,	"U_VldCod()",		"û",	"C",	" ",	" "}) //"Codigo"
+		aAdd (aHeaderX[nX], {STR0112,	"cCodProd",	"@!",			015,	0,	"U_VldCodPr()",	"û",	"C",	" ",	" "}) //"Cod. Produto"
 		aAdd (aHeaderX[nX], {STR0113,	"cDescPrd",	"@!",			100,	0,	".T.",			"û" ,	"C",	" ",	" "}) //"Descricao Produto"
 		aAdd (aHeaderX[nX], {STR0120,	"cFator",	"999,999.99",	010,	2,	".T.",			"û" ,	"N",	" ",	" "}) //"Fator Conversao"
  	Next (nX) 	
@@ -1718,7 +1718,7 @@ Static Function EditRel (aArqCfp, nCompLinha)
 		aHeader  := aClone (aHeaderY)
 		aCols    := aClone (aColsY)
 		//
-		aGetDad[nX] := MSGetDados():New (nGd1, nGd2, nGd3, nGd4, nOpcX, "xLinOk", "AlwaysTrue", "", nOpcx!=2, aAlterX[nX], 3,, Len (aColsY),,,,, oFolder:aDialogs[nX])
+		aGetDad[nX] := MSGetDados():New (nGd1, nGd2, nGd3, nGd4, nOpcX, "U_xLinOk", "AlwaysTrue", "", nOpcx!=2, aAlterX[nX], 3,, Len (aColsY),,,,, oFolder:aDialogs[nX])
 		aGetDad[nX]:oBrowse:lDisablePaint := .T.
 		aGetDad[nX]:oBrowse:bDrawSelect 	:= {|| aGetDad[oFolder:nOption]:oBrowse:aAlter := {"cCodigo", "cCodProd"}, aGetDad[oFolder:nOption]:oBrowse:oMother:aAlter := {"cCodigo", "cCodProd"}}
 	Next (nX)
@@ -1922,7 +1922,7 @@ Return (lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function xLinOk ()
+User Function xLinOk ()
 	Local	lRet	:=	.T.
 	//
 	If !(SubStr (AllTrim (aCols[n][2]), 4, 3)$".00") .And. !aCols[n][6]
@@ -1951,7 +1951,7 @@ Return (lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function VldCod ()
+User Function VldCod ()
 	Local	lRet	:=	.T.
 	Local	nX		:=	0
 	//
@@ -1991,7 +1991,7 @@ Return (lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function VldCodPr ()
+User Function VldCodPr ()
 	Local	lRet	:=	.T.
 	//
 	SB1->(DbSetOrder (1))

@@ -19,7 +19,7 @@ Ata de Instalacao e Posse da CIPA
 @return  Nil, Sempre Nulo
 /*/
 //-------------------------------------------------------------------
-Function MDTR928( cCodMandato, lImp, cCliente, cLoja, lUsaPt, cArquivo )
+User Function MDTR928( cCodMandato, lImp, cCliente, cLoja, lUsaPt, cArquivo )
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
@@ -784,7 +784,7 @@ os do mandato.
 @return  Nil, Sempre Nulo
 /*/
 //-------------------------------------------------------------------
-Function MDTR928SEC( cSecrCIPA, cSubsCIPA, cCodMand )
+Static Function MDTR928SEC( cSecrCIPA, cSubsCIPA, cCodMand )
 
 	Local cSecrTNN := ''
 	Local cSubsTNN := ''

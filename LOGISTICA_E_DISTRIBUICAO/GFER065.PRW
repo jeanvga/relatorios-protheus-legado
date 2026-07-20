@@ -25,7 +25,7 @@ GFER065()
 @since 21/05/2010
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER065()
+User Function GFER065()
 	Local oReport := Nil // Objeto que contém o relatório
 
 	Private cAliasGW3  := ""

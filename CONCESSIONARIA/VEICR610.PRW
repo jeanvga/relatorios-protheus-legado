@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR610
+User Function VEICR610
 Local oReport
 Local aArea := GetArea()
 Private cImp := ""
@@ -121,7 +121,7 @@ Return oReport
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VCR610IMP(oReport)
+Static Function VCR610IMP(oReport)
 Local oSection1 := oReport:Section(1)
 Local oSection2 := oReport:Section(2)
 Local oSection3 := oReport:Section(3)
@@ -176,7 +176,7 @@ SetDefault(aReturn,cAlias)
 RptStatus({|lEnd| FS_r610(@lEnd,wnRel,'SA1')},Titulo)
 Return
 /////////////////////////////////
-Function FS_r610()
+Static Function FS_r610()
 Set Printer to &NomeRel
 Set Printer On
 Set device to Printer
@@ -243,7 +243,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_VALR610(cPar01,cPar02)
+Static Function FS_VALR610(cPar01,cPar02)
 Local lRet := .t.
 If cPar01 > cPar02
    Help(" ",1,"DATA2MOATU")

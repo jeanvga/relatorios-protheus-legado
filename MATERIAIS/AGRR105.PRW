@@ -15,7 +15,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function AgrR105
+User Function AgrR105
 
 	Local cDesc1         := "Este programa tem como objetivo imprimir relatorio "
 	Local cDesc2         := "de acordo com os parametros informados pelo usuario."

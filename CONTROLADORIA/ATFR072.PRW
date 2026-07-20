@@ -19,7 +19,7 @@ STATIC aComboATF
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR072()
+User Function ATFR072()
 Local oReport
 Local lTReport	:= TRepInUse()
 Local lDefTop 	:= IfDefTopCTB() // verificar se pode executar query (TOPCONN)
@@ -2174,7 +2174,7 @@ Return cDescription
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GetComboATF(cCampo, cCombo)
+Static Function GetComboATF(cCampo, cCombo)
 Local aArea    := GetArea()		//Guarda a area atual
 Local cBox     := ""			//Conteudo do ComboBox
 Local aBox     := {}			//Array com os dados do Combo

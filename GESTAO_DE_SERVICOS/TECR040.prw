@@ -13,7 +13,7 @@ não estejam cadastrados como Atendentes do Gestão de Serviços na tabela AA1.
 @version P12.1.11
 /*/
 //-------------------------------------------------------------------
-Function TECR040()
+User Function TECR040()
 
 Local oReport
 Private cPerg	:= "TECR040"

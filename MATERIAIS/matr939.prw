@@ -18,7 +18,7 @@ STATIC cDbType := TCGetDB()
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function MATR939
+User Function MATR939
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Definicao das variaveis                                      |
@@ -2730,7 +2730,7 @@ Retorna a origem do frete
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function IniFrete(cAliasSF3)
+Static Function IniFrete(cAliasSF3)
 
 Local cUF		:= ''
 Local cMunic	:= ''

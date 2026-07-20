@@ -17,7 +17,7 @@ Aviso ao Sindicato sobre Eleições CIPA
 @param   cLoja, Caractere, Parâmetro usado no modo de prestador
 /*/
 //-------------------------------------------------------------------
-Function MDTR922(cCodMandato, cCliente, cLoja)
+User Function MDTR922(cCodMandato, cCliente, cLoja)
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
 
@@ -304,7 +304,7 @@ Validacao todos os campos obrigatorios
 @return  Lógico, Sempre .T.
 /*/
 //-------------------------------------------------------------------
-Function fValCpo922()
+Static Function fValCpo922()
 
 	If 	Empty(cEmailTo)
 		Aviso(OemToAnsi(STR0019),OemToAnsi(STR0020),{"Ok"}) //"Atenção"###"Não foi informado o email do destinatário."
@@ -336,7 +336,7 @@ Monta mensagem de envio ao sindicato
 @return  Lógico, Sempre .T.
 /*/
 //-------------------------------------------------------------------
-Function MDTR922MSG( lCabec , cMsgRet )
+Static Function MDTR922MSG( lCabec , cMsgRet )
 	Local cMsgDiaEl, cMensagem
 
 	Default lCabec := .F.
@@ -432,7 +432,7 @@ Função de impressão dos dados do email
 @since   17/10/2006
 /*/
 //-------------------------------------------------------------------
-Function MDTR922IMP()
+Static Function MDTR922IMP()
 	Local Lin := 300
 
 	Private oPrint  := FwMsPrinter():New( OemToAnsi(titulo))

@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR220(lBrow,cPecaAuto,cJPEG)
+User Function QPPR220(lBrow,cPecaAuto,cJPEG)
 Local lPergunte := .F.
 
 Private oPrint
@@ -841,7 +841,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function IniciaPagina(lin)
+Static Function IniciaPagina(lin)
 
 If nEdicao == 3
 	
@@ -1066,7 +1066,7 @@ Return nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function ControlaLinha(lin)
+Static Function ControlaLinha(lin)
 If lin > 2900
 	If nEdicao == 4
 		lin = 2950 

@@ -11,14 +11,14 @@ Romaneio de Separação
 @since   13/10/2006
 /*/
 //----------------------------------------------------------
-Function WmsR310(lPerg,aMVPar)
+User Function WmsR310(lPerg,aMVPar)
 Local oReport
 Private nIndSDB1 := 0
 Default lPerg := .T.
 Default aMVPar := {}
 
 	If SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR311(lPerg,aMVPar)
+		Return U_WMSR311(lPerg,aMVPar)
 	EndIf	
 	
 	If !DlgV001Six(@nIndSDB1)

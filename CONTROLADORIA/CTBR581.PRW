@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbR581()          
+User Function CtbR581()          
 
 Private dFinalA
 Private dFinal
@@ -23,7 +23,7 @@ Private nomeprog	:= "CTBR581"
 Private dPeriodo0
 
 If TRepInUse() 
-	CTBR581R4()
+	U_CTBR581R4()
 EndIf
 
 Return
@@ -43,7 +43,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR581R4()                           
+User Function CTBR581R4()                           
 
 Private cPerg := "CTR581"        
 
@@ -443,7 +443,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR581Esp(oPrint,cDescMoeda,aPosCol,nTamLin)
+Static Function CTR581Esp(oPrint,cDescMoeda,aPosCol,nTamLin)
 
 Local cColuna  		:= "(Em " + cDescMoeda + ")"
 Local aCabecalho    := { Dtoc(dFinal, "ddmmyyyy"), Dtoc(dFinalA, "ddmmyyyy") }
@@ -481,7 +481,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR581ATU(oPrint,cDescMoeda,aPosCol,nTamLin)
+Static Function CTR581ATU(oPrint,cDescMoeda,aPosCol,nTamLin)
 
 Local cColuna  		:= "(Em " + cDescMoeda + ")"
 Local aCabecalho    := { Dtoc(dFinal, "ddmmyyyy") }

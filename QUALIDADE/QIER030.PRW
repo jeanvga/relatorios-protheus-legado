@@ -32,7 +32,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QIER030( aParam, cProg )
+User Function QIER030( aParam, cProg )
 Local aCpos        := {}
 Local aFields      :={STR0001} //"  ITENS CONFIGURAÇÂO"
 Local aItens       := {}
@@ -796,7 +796,7 @@ Static Function PrintReport(oReport,aOrd,lCallInter)
 Local aDest     := {}
 //				Janeiro, Fevereiro,  Março,    Abril,    Maio,    Junho,   Julho,  Agosto,   Setembro,  Outubro,  Novembro, Dezembro//
 Local aMeses   :={STR0070 , STR0071, STR0072 , STR0073 , STR0074, STR0075, STR0076, STR0077, STR0078  , STR0079 , STR0080 , STR0081}
-Local cAcentos  := "€ú‡úŽú?ú…ú†úƒúú?úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+Local cAcentos  := "€ú‡úŽú?úú†úƒúú?úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 Local cAcSubst  := "C,c,A~A 'a' a~a^a 'E' e^e 'i' o^o~o 'O~U' "
 Local cAlias    := ""
 Local cCronica  := ""

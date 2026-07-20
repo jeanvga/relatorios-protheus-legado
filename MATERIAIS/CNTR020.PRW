@@ -27,7 +27,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CNTR020()
+User Function CNTR020()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Variaveis utilizadas para parametros                         ³
@@ -88,8 +88,8 @@ TRCell():New(oSectCab,"CN0_DESCRI","CN0",OemToAnsi(STR0019),,iIf(TamSx3("CN0_DES
 TRCell():New(oSectCab,"CN9_SITUAC","CN9",,,TamSx3("CN9_SITUAC"	)[1],,{|| QA_CBox("CN9_SITUAC",AllTrim(QRYCN9->CN9_SITUAC))})
 TRCell():New(oSectCab,"CN9_DTFIM","CN9",,,TamSx3("CN9_DTFIM")[1])
 TRCell():New(oSectCab,"CN1_DESCRI","CN1","Tipo",,iIf(TamSx3("CN1_DESCRI")[1]>10,10,TamSx3("CN1_DESCRI")[1]))
-TRCell():New(oSectCab,"CN9_VLATU","CN9",,,TamSx3("CN9_VLATU")[1],,{|| QRYCN9->(C020xMoeda(.T.,CN9_NUMERO,CN9_REVISA,"CN9_VLATU"))})
-TRCell():New(oSectCab,"CN9_SALDO","CN9",,,TamSx3("CN9_SALDO")[1],,{|| QRYCN9->(C020xMoeda(.T.,CN9_NUMERO,CN9_REVISA,"CN9_SALDO"))})
+TRCell():New(oSectCab,"CN9_VLATU","CN9",,,TamSx3("CN9_VLATU")[1],,{|| QRYCN9->(U_C020xMoeda(.T.,CN9_NUMERO,CN9_REVISA,"CN9_VLATU"))})
+TRCell():New(oSectCab,"CN9_SALDO","CN9",,,TamSx3("CN9_SALDO")[1],,{|| QRYCN9->(U_C020xMoeda(.T.,CN9_NUMERO,CN9_REVISA,"CN9_SALDO"))})
 
 oSectCab:Cell("CN0_DESCRI"):SetLineBreak()
 oSectCab:Cell("CN1_DESCRI"):SetLineBreak()
@@ -104,8 +104,8 @@ TRCell():New(oSectPla,"CNA_FORNEC","CNA")
 TRCell():New(oSectPla,"CNA_LJFORN","CNA")
 TRCell():New(oSectPla,"CNA_CLIENT","CNA")
 TRCell():New(oSectPla,"CNA_LOJACL","CNA")
-TRCell():New(oSectPla,"CNA_VLTOT","CNA",,,,,{|| QRYCNA->(C020xMoeda(.T.,CNA_CONTRA,CNA_REVISA,"CNA_VLTOT"))})
-TRCell():New(oSectPla,"CNA_SALDO","CNA",,,,,{|| QRYCNA->(C020xMoeda(.T.,CNA_CONTRA,CNA_REVISA,"CNA_SALDO"))})
+TRCell():New(oSectPla,"CNA_VLTOT","CNA",,,,,{|| QRYCNA->(U_C020xMoeda(.T.,CNA_CONTRA,CNA_REVISA,"CNA_VLTOT"))})
+TRCell():New(oSectPla,"CNA_SALDO","CNA",,,,,{|| QRYCNA->(U_C020xMoeda(.T.,CNA_CONTRA,CNA_REVISA,"CNA_SALDO"))})
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Itens das planilhas                                ³
@@ -114,10 +114,10 @@ oSectItm := TRSection():New(oSectPla,OemToAnsi(STR0013),{"CNB"})
 TRCell():New(oSectItm,"CNB_ITEM","CNB")
 TRCell():New(oSectItm,"CNB_PRODUT","CNB",,,nCNBTamPrd)
 TRCell():New(oSectItm,"CNB_QUANT","CNB")
-TRCell():New(oSectItm,"CNB_VLUNIT","CNB",,,,,{|| QRYCNB->(C020xMoeda(.T.,CNB_CONTRA,CNB_REVISA,"CNB_VLUNIT"))})
-TRCell():New(oSectItm,"CNB_VLTOT","CNB",,,,,{|| QRYCNB->(C020xMoeda(.T.,CNB_CONTRA,CNB_REVISA,"CNB_VLTOT"))})
+TRCell():New(oSectItm,"CNB_VLUNIT","CNB",,,,,{|| QRYCNB->(U_C020xMoeda(.T.,CNB_CONTRA,CNB_REVISA,"CNB_VLUNIT"))})
+TRCell():New(oSectItm,"CNB_VLTOT","CNB",,,,,{|| QRYCNB->(U_C020xMoeda(.T.,CNB_CONTRA,CNB_REVISA,"CNB_VLTOT"))})
 TRCell():New(oSectItm,"CNB_DESC","CNB")
-TRCell():New(oSectItm,"CNB_VLDESC","CNB",,,,,{|| QRYCNB->(C020xMoeda(.T.,CNB_CONTRA,CNB_REVISA,"CNB_VLDESC"))})
+TRCell():New(oSectItm,"CNB_VLDESC","CNB",,,,,{|| QRYCNB->(U_C020xMoeda(.T.,CNB_CONTRA,CNB_REVISA,"CNB_VLDESC"))})
 TRCell():New(oSectItm,"CNB_QTDMED","CNB")
 TRCell():New(oSectItm,"CNB_SLDMED","CNB")
 
@@ -130,9 +130,9 @@ oSectCro := TRSection():New(oSectPla,OemToAnsi(STR0014),{"CNF"})
 TRCell():New(oSectCro,"CNF_NUMERO","CNF")
 TRCell():New(oSectCro,"CNF_PARCEL","CNF")
 TRCell():New(oSectCro,"CNF_COMPET","CNF")
-TRCell():New(oSectCro,"CNF_VLPREV","CNF",,,,,{|| QRYCNF->(C020xMoeda(.T.,CNF_CONTRA,CNF_REVISA,"CNF_VLPREV"))})
-TRCell():New(oSectCro,"CNF_VLREAL","CNF",,,,,{|| QRYCNF->(C020xMoeda(.T.,CNF_CONTRA,CNF_REVISA,"CNF_VLREAL"))})
-TRCell():New(oSectCro,"CNF_SALDO","CNF",,,,,{|| QRYCNF->(C020xMoeda(.T.,CNF_CONTRA,CNF_REVISA,"CNF_SALDO"))})
+TRCell():New(oSectCro,"CNF_VLPREV","CNF",,,,,{|| QRYCNF->(U_C020xMoeda(.T.,CNF_CONTRA,CNF_REVISA,"CNF_VLPREV"))})
+TRCell():New(oSectCro,"CNF_VLREAL","CNF",,,,,{|| QRYCNF->(U_C020xMoeda(.T.,CNF_CONTRA,CNF_REVISA,"CNF_VLREAL"))})
+TRCell():New(oSectCro,"CNF_SALDO","CNF",,,,,{|| QRYCNF->(U_C020xMoeda(.T.,CNF_CONTRA,CNF_REVISA,"CNF_SALDO"))})
 TRCell():New(oSectCro,"CNF_DTVENC","CNF")
 TRCell():New(oSectCro,"CNF_PRUMED","CNF")
 TRCell():New(oSectCro,"CNF_DTREAL","CNF")
@@ -144,7 +144,7 @@ oSectCtb := TRSection():New(oSectPla,OemToAnsi(STR0020),{"CNW"})
 TRCell():New(oSectCtb,"CNW_NUMERO","CNW")
 TRCell():New(oSectCtb,"CNW_PARCEL","CNW")
 TRCell():New(oSectCtb,"CNW_DTPREV","CNW")
-TRCell():New(oSectCtb,"CNW_VLPREV","CNW",,,,,{|| QRYCNW->(C020xMoeda(.T.,CNW_CONTRA,CNW_REVISA,"CNW_VLPREV"))})
+TRCell():New(oSectCtb,"CNW_VLPREV","CNW",,,,,{|| QRYCNW->(U_C020xMoeda(.T.,CNW_CONTRA,CNW_REVISA,"CNW_VLPREV"))})
 TRCell():New(oSectCtb,"CNW_HIST","CNW")
 TRCell():New(oSectCtb,"CNW_CC","CNW")
 TRCell():New(oSectCtb,"CNW_DTLANC","CNW")
@@ -266,7 +266,7 @@ While !QRYCN9->(Eof())
 	nTotLinha := MlCount(MSMM(QRYCN9->CN9_CODJUS))
 	oReport:SkipLine()
 	oReport:SkipLine()
-	CR010Box(oReport,STR0017)
+	U_CR010Box(oReport,STR0017)
 	oReport:SkipLine()
 	For nX := 1 To nTotLinha
 		oReport:PrintText(MemoLine(MSMM(QRYCN9->CN9_CODJUS),,nX))
@@ -287,7 +287,7 @@ While !QRYCN9->(Eof())
 		nTotLinha := MlCount(MSMM(QRYCN9->CN9_CODCLA))
 		oReport:SkipLine()
 		oReport:SkipLine()
-		CR010Box(oReport,STR0018)
+		U_CR010Box(oReport,STR0018)
 		For nX := 1 To nTotLinha
 			oReport:PrintText(MemoLine(MSMM(QRYCN9->CN9_CODCLA),,nX))
 			oReport:SkipLine()
@@ -431,7 +431,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CR020Cab(oSectCab)
+Static Function CR020Cab(oSectCab)
 Local cPart   := "%%"
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -496,7 +496,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CR020Pla(oSectPla)
+Static Function CR020Pla(oSectPla)
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Gera query de filtro das planilhas                 ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -536,7 +536,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CR020Itm(oSectItm)
+Static Function CR020Itm(oSectItm)
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Gera query de filtro dos itens das planilhas       ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -574,7 +574,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CR020Cro(oSectCro,lPlanil)
+Static Function CR020Cro(oSectCro,lPlanil)
 Local cPart
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Inclui filtro por planilha, quando houver impressao³
@@ -622,7 +622,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CR020Ctb(oSectCtb,lPlanil)
+Static Function CR020Ctb(oSectCtb,lPlanil)
 Local cPart
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Inclui filtro por planilha, quando houver impressao³
@@ -671,7 +671,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function C020xMoeda(lTReport,cContra,cRev,cCampo)
+User Function C020xMoeda(lTReport,cContra,cRev,cCampo)
 Local dDataRef  := If(lTReport,mv_par10,mv_par14)
 Local nMoedaOri	:= Posicione("CN9",1,xFilial("CN9")+cContra+cRev,"CN9_MOEDA")
 Local nMoedaDes := nMoedaOri
@@ -707,7 +707,7 @@ Return nRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CNR020ClFr(cCnr,cTipo)
+Static Function CNR020ClFr(cCnr,cTipo)
 Local aSaveArea	:= GetArea()
 
 If cCnr=="CNR020"

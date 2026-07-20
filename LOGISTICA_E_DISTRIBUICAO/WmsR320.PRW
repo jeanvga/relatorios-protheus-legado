@@ -9,7 +9,7 @@ Relatorio de enderecos vazios
 @version 1.0
 /*/
 //---------------------------------------------------------------------------
-Function WmsR320()
+User Function WmsR320()
 Local oReport
 	// Interface de impressao
 	oReport:= ReportDef()

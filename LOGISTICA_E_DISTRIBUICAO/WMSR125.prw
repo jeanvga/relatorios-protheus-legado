@@ -14,7 +14,7 @@ para o endereçamento
 @since   24/04/2017
 /*/
 //-----------------------------------------------------------
-Function WMSR125(aLogAux)
+User Function WMSR125(aLogAux)
 Local oReport
 Private nCL := 1
 Private nUT := 1

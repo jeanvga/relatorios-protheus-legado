@@ -19,7 +19,7 @@
 
 //---------------------------------RELEASE 4---------------------------------------//
 
-Function PMSR180(aArrayFlx,aTotais,aMv_Par)
+User Function PMSR180(aArrayFlx,aTotais,aMv_Par)
 
 If PMSBLKINT()
 	Return Nil
@@ -499,7 +499,7 @@ Return( NIL )
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function PMR180_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
+Static Function PMR180_Imp(oReport, aArrayFlx, aTotais, nPeriodo)
 Local aPeriodos := {STR0011,; //"Diario"
 					STR0012,; //"Semanal"
 					STR0013,; //"Decendial"

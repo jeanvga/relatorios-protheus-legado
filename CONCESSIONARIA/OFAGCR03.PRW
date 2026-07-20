@@ -14,9 +14,9 @@
 	@author Vinicius Gati
 	@since 06/10/2017
 /*/
-function OFAGCR03()
+User function OFAGCR03()
 	Local oMdlAtual   := FWModelActive()
-	FWExecView("Consulta de itens com pedidos em aberto", "OFAGCR03", MODEL_OPERATION_UPDATE) // Levantamento Automático
+	FWExecView("Consulta de itens com pedidos em aberto", "U_OFAGCR03", MODEL_OPERATION_UPDATE) // Levantamento Automático
 	FWModelActive(oMdlAtual)
 return
 

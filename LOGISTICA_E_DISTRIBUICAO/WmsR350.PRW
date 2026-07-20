@@ -9,7 +9,7 @@ Relatorio de pedidos sem codigo de servico
 @version 1.0
 /*/
 //---------------------------------------------------------------------------
-Function WmsR350()
+User Function WmsR350()
 Local oReport
 	// Interface de impressao
 	oReport:= ReportDef()

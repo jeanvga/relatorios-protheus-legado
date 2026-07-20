@@ -11,7 +11,7 @@ GFER040()
 @since 14/10/09
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER040()
+User Function GFER040()
 	Local oReport                   //objeto que contem o relatorio
 	Local aArea := GetArea()
 

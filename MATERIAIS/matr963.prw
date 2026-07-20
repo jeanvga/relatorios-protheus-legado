@@ -22,7 +22,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function Matr963()
+User Function Matr963()
 
 Local cReport	:= "MATR963"	//Nome do Programa
 Local cAlias	:= "SF9"		//Alias da tabela

@@ -23,7 +23,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QiPR150()
+User Function QiPR150()
 Local oDlgGet                           
 Local oListBox
 Local aArea		:= {Alias(),IndexOrd(),Recno()}
@@ -219,7 +219,7 @@ Local oSection3 :=oReport:Section(3)
 Local oSection4 :=oReport:Section(4)  
 Local aLinha	:= {},cImpTxt:= '',cImpLinha := '',cTexto:= ''
 Local cArqTxt	:= '',cData:= '',lImpNNC := .T.,nConf,nContNNC:= 0
-Local cAcentos  := '€ú‡úŽú'+chr(65533)+'ú…ú†úƒú ú'+chr(65533)+'úˆú‚ú¡ú“ú”ú¢ú™ú£ú'
+Local cAcentos  := '€ú‡úŽú'+chr(65533)+'úú†úƒú ú'+chr(65533)+'úˆú‚ú¡ú“ú”ú¢ú™ú£ú'
 Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 Local aMeses	:= {STR0015,STR0016,STR0017,STR0018,STR0019,STR0020,STR0021,STR0022,STR0023,STR0024,STR0025,STR0026}		//'Janeiro'###'Fevereiro'###'Marco'###'Abril'###'Maio'###'Junho'###'Julho'###'Agosto'###'Setembro'###'Outubro'###'Novembro'###'Dezembro'
 Local aTxt		:= {},nCont:= 0,cTxt:= ''
@@ -862,7 +862,7 @@ Return .T.
 Static Function A150Imp(lEnd,wnRel,cString)
 Local aLinha	:= {},cImpTxt:= '',cImpLinha := '',cTexto:= ''
 Local cArqTxt	:= '',cData:= '',lImpNNC := .T.,nConf,nContNNC:= 0
-Local cAcentos := '€ú‡úŽú'+chr(65533)+'ú…ú†úƒú ú'+chr(65533)+'úˆú‚ú¡ú“ú”ú¢ú™ú£ú'
+Local cAcentos := '€ú‡úŽú'+chr(65533)+'úú†úƒú ú'+chr(65533)+'úˆú‚ú¡ú“ú”ú¢ú™ú£ú'
 Local cAcSubst := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 Local aMeses	:= {STR0015,STR0016,STR0017,STR0018,STR0019,STR0020,STR0021,STR0022,STR0023,STR0024,STR0025,STR0026}		//'Janeiro'###'Fevereiro'###'Marco'###'Abril'###'Maio'###'Junho'###'Julho'###'Agosto'###'Setembro'###'Outubro'###'Novembro'###'Dezembro'
 Local aTxt		:= {},nPos:= 1,nCont:= 0,nCol:= 85,cTxt:= ''

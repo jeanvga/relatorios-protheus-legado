@@ -22,7 +22,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR114()
+User Function CTBR114()
 
 Local WnRel
 Local aCtbMoeda:={}
@@ -214,7 +214,7 @@ Titulo		:= 	STR0009 + DTOC(mv_par01) + STR0010 +;
 //³ Monta Arquivo Temporario para Impressao   					 ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 MsgMeter({|	oMeter, oText, oDlg, lEnd | ;
-			CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,"                    ","ZZZZZZZZZZZZZZZZZZZZ",;
+			U_CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,"                    ","ZZZZZZZZZZZZZZZZZZZZ",;
 			cMoeda,mv_par01,mv_par02,aSetOfBook,.F.,mv_par05,"6",,,,,,,,)},;
 			STR0003,STR0006)
 
@@ -430,7 +430,7 @@ If mv_par10 == 1
 	Pergunte( "CTR114", .F. )
 EndIf
 If mv_par11 == 1
-	Ctbr010(wnRel,mv_par02,mv_par03)
+	U_Ctbr010(wnRel,mv_par02,mv_par03)
 Endif
 
 If lImpTermos 							// Impressao dos Termos
@@ -532,7 +532,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr114Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo)
+User Function Ctbr114Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo)
 
 oMeter:nTotal := CT2->(RecCount())
 
@@ -549,11 +549,11 @@ While !Eof() .And. CT2->CT2_FILIAL == xFilial() .And. ;
 	EndIF
 
 	If CT2->CT2_DC == "1"
-		Ctbr420Grv(cMoeda,cSaldo,"1","6")
+		U_Ctbr420Grv(cMoeda,cSaldo,"1","6")
 	ElseIf CT2->CT2_DC == "2"
-		Ctbr420Grv(cMoeda,cSaldo,"2","6")
+		U_Ctbr420Grv(cMoeda,cSaldo,"2","6")
 	ElseIf CT2->CT2_DC == "3"     
-		Ctbr420Grv(cMoeda,cSaldo,"3","6")
+		U_Ctbr420Grv(cMoeda,cSaldo,"3","6")
 	EndIf
 	
 	dbSelectArea("CT2")

@@ -40,7 +40,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function PmsImpGantt( cTitulo ,aGantt ,aConfig ,dIni ,dFim ,aCampos ,aDep ,lProject)
+User Function PmsImpGantt( cTitulo ,aGantt ,aConfig ,dIni ,dFim ,aCampos ,aDep ,lProject)
 
 Local lLoop := .T.
 Local lDescricao := .F.
@@ -2544,7 +2544,7 @@ Default nFont 		:= 4
 
 For nCntTxt := 1 To Len(cTexto)
 	// tamanho do texto convertido conforme fonte usada
-	nTamTexto += FontSize( SubStr(cTexto,nCntTxt,1), nFont )
+	nTamTexto += U_FontSize( SubStr(cTexto,nCntTxt,1), nFont )
 	
 	If nTamTexto > nTamMax
 		Exit
@@ -2571,7 +2571,7 @@ Return( cNewTexto )
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function FontSize(cSay,nFonte)
+User Function FontSize(cSay,nFonte)
 Local nSize := 0
 Local nx
 Local aSize := {	{14.793,6.25  ,13.793,11.25	},;

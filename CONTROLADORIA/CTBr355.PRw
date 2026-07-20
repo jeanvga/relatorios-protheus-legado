@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR355()
+User Function CTBR355()
 
 Local oReport		As Object
 Local lOk			As Logical
@@ -25,7 +25,7 @@ Private nomeprog	As Character
 Private m_pag		As Numeric      
 Private aSetOfBook	As Array
 
-If !IsBlind() .And. FunName()=="CTBR355"
+If !IsBlind() .And. FunName()=="U_CTBR355"
 	lRelease24  := (GetRPORelease() >= "12.1.2410")
 
 	Help(" ",1,STR0031,,;//"Ciclo de vida de Software"

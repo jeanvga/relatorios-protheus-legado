@@ -56,7 +56,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr275()
+User Function Ctbr275()
 
 Local aSetOfBook
 Local aCtbMoeda		:= {}
@@ -894,7 +894,7 @@ MS_FLUSH()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Ctbr275Cad(cArqEnt1,cCodigo,cDescEnt,cCodRes,cMoeda)			
+Static Function Ctbr275Cad(cArqEnt1,cCodigo,cDescEnt,cCodRes,cMoeda)			
 
 Local aSaveArea	:= GetArea()
 

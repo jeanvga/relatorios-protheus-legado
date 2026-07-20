@@ -17,7 +17,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function FATR070()
+User Function FATR070()
 
 	Local oReport 
 	Local aPDFields := {"A1_NOME"}
@@ -538,7 +538,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function MontQuery(cSQL,MV_PAR05,MV_PAR06)
+Static Function MontQuery(cSQL,MV_PAR05,MV_PAR06)
 	Local cCliSeg1
 	Local cCliSeg2
 	Local cCliSeg3

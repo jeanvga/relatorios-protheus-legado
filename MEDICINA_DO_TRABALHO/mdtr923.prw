@@ -16,7 +16,7 @@ Impressao das fichas de inscricao CIPA
 @param   cLoja, Caractere, Parâmetro usado no modo de prestador
 /*/
 //-------------------------------------------------------------------
-Function MDTR923(cCodMandato,cCliente,cLoja)
+User Function MDTR923(cCodMandato,cCliente,cLoja)
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
 
@@ -242,7 +242,7 @@ Valida os parametros do grupo de perguntas.
 caso estiver de acordo com a validação
 /*/
 //--------------------------------------------------------------------------
-Function fCipaVal( nOpc )
+Static Function fCipaVal( nOpc )
 
 	Local lRet := .T.
 

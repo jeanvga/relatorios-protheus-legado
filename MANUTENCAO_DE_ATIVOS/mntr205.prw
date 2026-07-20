@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR205(cCODFAM,cTIPMOD,cSEQFAM)
+User Function MNTR205(cCODFAM,cTIPMOD,cSEQFAM)
 
 	//Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
@@ -343,7 +343,7 @@ MV_PAR04 Ate Tipo Modelo?
 @return Lógico, define se o tipo modelo informado é valido
 /*/
 //-------------------------------------------------------------------
-Function MNT205MOD( nType, cTipoMod1, cTipoMod2 )
+Static Function MNT205MOD( nType, cTipoMod1, cTipoMod2 )
 
 	Local lReturn := .T.
 

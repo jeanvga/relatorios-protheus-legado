@@ -9,7 +9,7 @@ Relatório de Prestação de Contas.
 @type       function
 @since      01/11/13
 /*/
-Function FINR677()
+User Function FINR677()
 
 	Local oReport As Object
 

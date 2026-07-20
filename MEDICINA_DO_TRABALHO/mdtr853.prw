@@ -13,7 +13,7 @@ Relatorio Ficha de Reconhecimento dos Ambientes de Trabalho
 @return  Nil, Sempre nulo
 /*/
 //-------------------------------------------------------------------
-Function MDTR853()
+User Function MDTR853()
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM( )
@@ -41,7 +41,7 @@ Montagem do Relatório
 @return  Nil, Sempre nulo
 /*/
 //-------------------------------------------------------------------
-Function MDTREL853()
+Static Function MDTREL853()
 
 	Local wnrel   := "MDTR853"
 	Local limite  := 132

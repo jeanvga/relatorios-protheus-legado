@@ -32,7 +32,7 @@ STATIC lIsRussia	:= If(cPaisLoc$"RUS",.T.,.F.) // CAZARINI - Flag to indicate if
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR432()
+User Function ATFR432()
 
 Local oReport
 
@@ -327,7 +327,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function AFR432SLD(cXFil ,cCodPrj, cRevis, cEtapa ,cItemPrj,cTipoAtf,cTipoSld, dDataRef , nTipoVal , dDataRev  )
+Static Function AFR432SLD(cXFil ,cCodPrj, cRevis, cEtapa ,cItemPrj,cTipoAtf,cTipoSld, dDataRef , nTipoVal , dDataRev  )
 Local nRetValor   := 0
 Local aArea       := GetArea()
 Local aAreaSN1    := SN1->(GetArea())

@@ -25,7 +25,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QIER250()
+User Function QIER250()
 Local oReport	
 Local cPerg     := "QER250" 
 Private cGrupos := ""
@@ -189,7 +189,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function GeraTrab(cTitulo,oTempTable)
+Static Function GeraTrab(cTitulo,oTempTable)
 Local nCntFor			:= 0
 Local aCpo				:= {}
 Local aTRB				:= {}

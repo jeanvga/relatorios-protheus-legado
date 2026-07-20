@@ -12,7 +12,7 @@ Monta as definiçoes do relatorio de Recursos (Atendentes) Não-Alocados.
 @history 17/11/2020, Mário A. cavenaghi - EthosX, Correção de MultiFiliais
 /*/
 //-------------------------------------------------------------------
-Function TECR020()
+User Function TECR020()
 Local oReport := Nil
 Private cPerg	:= "TECR020" 
 

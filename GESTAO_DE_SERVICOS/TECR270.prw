@@ -12,7 +12,7 @@ Static cAutoPerg := "TECR270"
 @return Nil
 /*/
 //-------------------------------------------------------------------------------------
-Function TECR270()
+User Function TECR270()
 
 Local oReport
 Local aArea := GetArea()
@@ -171,7 +171,7 @@ Return
 @return Nil
 /*/
 //------------------------------------------------------------------------------
-Function FsVerifEnt(cEntid)
+Static Function FsVerifEnt(cEntid)
 Local cNomEnt := ""
 
 DbSelectArea(cQry)

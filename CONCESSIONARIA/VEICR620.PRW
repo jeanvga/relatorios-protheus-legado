@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR620
+User Function VEICR620
 
 Private aReturn  := { OemToAnsi(STR0001), 1,OemToAnsi(STR0002), 2, 2, 2,,1 },aCidades:={} //"Etiqueta"###"Codigo Inicial"
 Private oColunas,titulo,wnrel,tamanho:="P"
@@ -186,7 +186,7 @@ MS_FLUSH()
 
 Return                                                                       
 
-Function FS_VALR620(cPar1,cPar2,cPar3)    
+Static Function FS_VALR620(cPar1,cPar2,cPar3)    
 Private cPara := cPar1
 Private cParb := cPar2
 Private cParc := cPar3

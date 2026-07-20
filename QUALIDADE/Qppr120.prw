@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR120(lBrow,cPecaAuto,cJPEG)
+User Function QPPR120(lBrow,cPecaAuto,cJPEG)
 
 Local oPrint
 Local lPergunte := .F.
@@ -49,7 +49,7 @@ oPrint := TMSPrinter():New(STR0001) //"FMEA de Projeto"
 oPrint:SetLandscape()
 
 If GetMV("MV_QVEFMEA",.T.,"3") == "4" //FMEA 4a. EDICAO...
-	QPPR370(@oPrint,lBrow,cPecaAuto,cJPEG,lPergunte)
+	U_QPPR370(@oPrint,lBrow,cPecaAuto,cJPEG,lPergunte)
 Else
 	If Empty(cPecaAuto)
 		If AllTrim(FunName()) == "QPPA120"  .or. AllTrim(FunName()) == "QPPA121"
@@ -189,7 +189,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120A",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)  
 		
        nLinha := 1
@@ -215,7 +215,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120B",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)  
        nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -241,7 +241,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120C",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)  
        nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -263,7 +263,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120D",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -286,7 +286,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		//Recupera texto da chave  
 
 			cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120E",1,8,"QKO",axTextos)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 			axTextos := JustificaTXT(cxTextos,8,.F.,.T.)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -308,7 +308,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 			cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120H",1,8,"QKO",axTextos)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 			axTextos := JustificaTXT(cxTextos,8,.F.,.T.)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -330,7 +330,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 			cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120F",1,17,"QKO",axTextos)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 			axTextos := JustificaTXT(cxTextos,17,.F.,.T.)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -353,7 +353,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 			cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120G",1,17,"QKO",axTextos)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 			axTextos := JustificaTXT(cxTextos,17,.F.,.T.)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -376,7 +376,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 
 		//Recupera texto da chave
 		cxTextos := QK6->QK6_RESP						
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		aAdd(axTextos,DtoC(QK6->QK6_PRAZO))	 // Acrescenta a data PRAZO na ultima linha desta coluna  
 	    nLinha := 1
@@ -739,7 +739,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QExclEnter(cLinTEXTO )
+User Function QExclEnter(cLinTEXTO )
 // Excluir os <ENTER> inseridos pela  rotina
 // Apenas os <ENTER> digitados pelo o usuario serao mantidos. Vide condicao: ( nQuebra == 1 ).
 

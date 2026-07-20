@@ -19,7 +19,7 @@ Impressao de Etiquetas de Embalagem do processo de Montagem de Volume
 @param cLocImp, character, (Local de impressão)
 /*/
 //-----------------------------------------------------------
-Function WMSR410A(cVolume,lMontagem,cLocImp)
+User Function WMSR410A(cVolume,lMontagem,cLocImp)
 Local aDCSArea  := DCS->(GetArea())
 Local aDCTArea  := DCT->(GetArea())
 Local aDCUArea  := DCU->(GetArea())
@@ -108,7 +108,7 @@ Return lRet
 // WMSR410ETI
 // Efetiva a impressão da etiqueta
 //-------------------------------------------------------
-Function WMSR410ETI(aItens,lMontagem,cLocImp)
+Static Function WMSR410ETI(aItens,lMontagem,cLocImp)
 Local nQuebr  := If(Len(aItens) < 11,Len(aItens),11)
 Local nVol    := 1
 Local nVolAtu := 1

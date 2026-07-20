@@ -11,7 +11,7 @@ Enviar Pré-Fatura
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFEA056()
+User Function GFEA056()
 	Local oReport
 	Local aArea := GetArea()
 	Private cAliasGWJ := GetNextAlias()

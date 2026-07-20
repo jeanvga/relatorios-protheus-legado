@@ -10,7 +10,7 @@ GFER070()
 @since 07/06/2010
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER070()
+User Function GFER070()
 	Local oReport  := Nil  //objeto que contém o relatório
 	
 	If TRepInUse() // teste padrão 

@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNTR425()
+User Function MNTR425()
 
 
 	//Armazena variaveis p/ devolucao (NGRIGHTCLICK)
@@ -82,7 +82,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR425IMP(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR425IMP(lEND,WNREL,TITULO,TAMANHO)
 
 	Local nI
 	Local lIntTMS 		:= GetMV("MV_INTTMS")
@@ -378,7 +378,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function MNTR425TMP()
+Static Function MNTR425TMP()
 	lnRegistro := .F.
 
 	cQuery := " SELECT TRX.TRX_FILIAL, TRW.TRW_DESHUB, TRX.TRX_MULTA , TRX.TRX_DTINFR, TRX.TRX_RHINFR, TRX.TRX_NUMAIT, "
@@ -470,7 +470,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R425RESM(cCodMulta)
+Static Function R425RESM(cCodMulta)
 	Local cAliasFIL1 := GetNextAlias()
 	Local cQueryFIL
 
@@ -501,7 +501,7 @@ Return (cAliasFIL1)->TOTVALPGO
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNT425FL()
+Static Function MNT425FL()
 	Local lRet
 
 	If FWModeAccess("TRX",3) != "C"
@@ -530,7 +530,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNT425Gr()
+Static Function MNT425Gr()
 	Local lRet
 
 	If FWModeAccess("TRX",3) != "C"
@@ -566,7 +566,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNTR425DT()
+User Function MNTR425DT()
 
 	Local dVarDeDt  := MV_PAR01
 	Local dVarAteDt := MV_PAR02

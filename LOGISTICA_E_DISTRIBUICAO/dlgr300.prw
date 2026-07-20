@@ -10,11 +10,11 @@ Romaneio de Separação
 @since   18/10/06 - revisão 30/09/14
 /*/
 //----------------------------------------------------------
-Function DLGR300()
+User Function DLGR300()
 Local oReport
 
 If SuperGetMv("MV_WMSNEW",.F.,.F.)
-	Return WMSR300()
+	Return U_WMSR300()
 EndIf
 
 //-- Interface de impressão

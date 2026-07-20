@@ -19,7 +19,7 @@ Ata de Eleição CIPA.
 @return Nil, Sempre Nulo
 /*/
 //---------------------------------------------------------------------
-Function MDTR927( cCodMandato , lImp , cCliente , cLoja , lUsaPt, cArquivo )
+User Function MDTR927( cCodMandato , lImp , cCliente , cLoja , lUsaPt, cArquivo )
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()

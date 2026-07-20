@@ -11,7 +11,7 @@ Relatorio de Status da Prestação de Contas.
 
 @return Nil
 /*/
-Function FINR678()
+User Function FINR678()
 Local oReport	:= Nil
 Local lTReport	:= TRepInUse()
 Local lDefTop	:= IfDefTopCTB() // verificar se pode executar query (TOPCONN)
@@ -185,7 +185,7 @@ Função para identificar a descrição do status da prestação de contas
 
 @return caratere, Descrição do status da prestação de contas
 /*/
-Function FINR678STA(cStatus)
+Static Function FINR678STA(cStatus)
 Local cDescStat := ""
 
 Default cStatus := ""

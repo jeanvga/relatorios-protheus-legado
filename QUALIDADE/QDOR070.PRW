@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QDOR070( cChave, aRegs, cStatus, cEspecie )
+User Function QDOR070( cChave, aRegs, cStatus, cEspecie )
 Local cTitulo	:= STR0001	//"PROTOCOLO DE ENTREGA DE DOCUMENTOS E REGISTROS DA QUALIDADE"
 Local cDesc1    := STR0002      //"Este programa ir  imprimir o Protocolo de Entrega de Documentos"
 Local cDesc2	:= STR0003	//"e Registros da Qualidade, que assegura o recebimento de documentos"
@@ -182,7 +182,7 @@ Static Function R070Cabec( cStatus, cEspecie )
 Local cTexto:="",cImpTxt:="",cImpLinha:=""
 Local aLinhas := {}
 Local nc:=0,nCount:=0
-Local cAcentos  := "€ú‡úúú…ú†úƒú úúˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+Local cAcentos  := "€ú‡úúúú†úƒú úúˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 Local cChave
 Local nTamLin := TamSX3("QA2_TEXTO")[1]

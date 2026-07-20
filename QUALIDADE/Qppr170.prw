@@ -29,7 +29,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR170(lBrow,nChart,cPecaAuto,cJPEG,aGraf64)
+User Function QPPR170(lBrow,nChart,cPecaAuto,cJPEG,aGraf64)
 Local cArqPNG    := ''
 Local cDir	     := GetMv("MV_QDIRGRA")
 Local cGrupo     := ""

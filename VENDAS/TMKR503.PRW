@@ -16,7 +16,7 @@ Static cAtrasoHrs  := ""
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR503()
+User Function TMKR503()
 Local oReport	//Objeto relatorio TReport (Release 4)
 
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -192,7 +192,7 @@ Local aSintetic	:= {}
 Local cWhere	:= ""
 Local cWhereSQL := ""						//Armazena a query SQL Ansi
 Local nPos		:= 0  
-Local cListSU0  := FormatIn( Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
+Local cListSU0  := FormatIn( U_Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
 Local cListSU0E := ""       
 Local bSQLS5	:= {||}
 Local cGrupo	:= ""     

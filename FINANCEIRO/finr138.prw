@@ -16,7 +16,7 @@ Títulos a receber por natureza
 @Since 26/12/2012
 /*/
 //-------------------------------------------------------------------------------------------
-Function Finr138()
+User Function Finr138()
 Local oReport
 Private lExistFKD := TableInDic('FKD')
 
@@ -327,7 +327,7 @@ Gera o arquivo temporário
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F138GerTrb()
+Static Function F138GerTrb()
 
 Local aStruct		As Array
 Local aSaldo		As Array
@@ -579,7 +579,7 @@ While !(cAliasQry)->(Eof())
 	
 	//Rateio Multinatureza
 	If MV_MULNATR .And. SE1->E1_MULTNAT == "1"
-		If !PesqNatSev(cAliasQry,"E1", mv_par09, mv_par10)
+		If !U_PesqNatSev(cAliasQry,"E1", mv_par09, mv_par10)
 			(cAliasQry)->(dbSkip())
 			Loop
 		Endif
@@ -747,7 +747,7 @@ Totaliza as naturezas analíticas nas sintéticas
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F138TotNat()
+Static Function F138TotNat()
 
 Local aStruct		:= {}
 Local cNatureza		:= ""

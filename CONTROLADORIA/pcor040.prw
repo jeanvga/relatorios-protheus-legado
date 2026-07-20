@@ -26,7 +26,7 @@ _F_U_N_C_ÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜ
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PCOR040(lCallPrg, aPerg)
+User Function PCOR040(lCallPrg, aPerg)
 Local aArea			:= GetArea()
 Local aAreaAKO		:= AKO->(GetArea())
 Local aAreaTMPAK1
@@ -57,7 +57,7 @@ Else
 			cR1 := NIL
 			cR2 := NIL
 			lPrintRel := .T.
-			bPrintRel := {||PCOR040(.T.)}
+			bPrintRel := {||U_PCOR040(.T.)}
 			aPerVisao := {Str(MV_PAR02,1), MV_PAR03, MV_PAR04}
 			PCO180EXE("AKN", AKN->(Recno()), 2, cR1, cR2, aPerVisao, lPrintRel, bPrintRel)
 		EndIf
@@ -134,7 +134,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR040Imp(lEnd,oPrint)
+Static Function PCOR040Imp(lEnd,oPrint)
 Local cAlias           := Alias()
 Local aEstrutAKO       := {}, cArqConta
 Local aEstrutTOT       := {}, cArqTotal
@@ -238,7 +238,7 @@ dbSetOrder(3)
 If MsSeek(xFilial()+PadR(cVisGer,Len(AKO->AKO_CODIGO))+"001")
 	While !Eof() .And. 	AKO_FILIAL+AKO_CODIGO+AKO_NIVEL==;
 						xFilial("AKO")+PadR(cVisGer,Len(AKO->AKO_CODIGO))+"001"
-		PCOR040It(AKO_CODIGO,AKO_CO)
+		U_PCOR040It(AKO_CODIGO,AKO_CO)
 		dbSelectArea("AKO")
 		dbSkip()
 	End
@@ -311,7 +311,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR040It(cVisGer,cCO)
+User Function PCOR040It(cVisGer,cCO)
 Local aArea		:= GetArea()
 Local aAreaAKO	:= AKO->(GetArea())
                   
@@ -327,7 +327,7 @@ dbSelectArea("AKO")
 dbSetOrder(2)
 If MsSeek(xFilial()+cVisGer+cCO)
    	While !Eof() .And. AKO->AKO_FILIAL+AKO->AKO_CODIGO+AKO->AKO_COPAI==xFilial("AKO")+cVisGer+cCO
-		PCOR040It(AKO_CODIGO,AKO_CO)
+		U_PCOR040It(AKO_CODIGO,AKO_CO)
 		dbSelectArea("AKO")
 		dbSkip()
 	End

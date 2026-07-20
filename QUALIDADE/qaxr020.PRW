@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                            
-Function QAXR020()
+User Function QAXR020()
 Local oReport
 
 If FindFunction("TRepInUse") .And. TRepInUse()
@@ -42,7 +42,7 @@ If FindFunction("TRepInUse") .And. TRepInUse()
     oReport := ReportDef()
     oReport:PrintDialog()
 Else
-	QAXR020R3()	// Executa versão anterior do fonte
+	U_QAXR020R3()	// Executa versão anterior do fonte
 EndIf
 
 Return
@@ -177,7 +177,7 @@ Return NIL
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QAXR020R3()
+User Function QAXR020R3()
 
 Local cTitulo:= OemToAnsi(STR0001) // "LISTA AUSENCIA TEMPORARIA"
 Local cDesc1 := OemToAnsi(STR0002) // "Este programa ira imprimir uma lista de Ausencia Temporaria"

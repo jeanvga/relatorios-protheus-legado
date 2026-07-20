@@ -14,7 +14,7 @@ Rotina para o processamento do relatorio em FWMSPRINTER.
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function JURRPAD018(dDtIni, dDtFim, cGrpCliente, cCliente, cLoja, cMoeda, cQuebra, cTpDespesa, cRelatorio, lAutomato)
+User Function JURRPAD018(dDtIni, dDtFim, cGrpCliente, cCliente, cLoja, cMoeda, cQuebra, cTpDespesa, cRelatorio, lAutomato)
 	Local aArea := Getarea()
 
 	Local oFont14N := TFont():New("Times New Roman", 9, 14, .T., .T.)

@@ -33,7 +33,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QIER220(cProg,aGravDad)
+User Function QIER220(cProg,aGravDad)
 // ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 // ³ Par„metros para a fun‡„o SetPrint () ³
 // ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -75,7 +75,7 @@ Private lExistLau := IIf(ExistBlock("QIER270R"),.T.,.F.)
 Private cCabec1   := ""
 Private cCabec2   := ""
 
-If AllTrim(FunName()) == "QIER220" 
+If AllTrim(FunName()) == "U_QIER220" 
 
 	If !Pergunte(cPerg,.T.)
   		lEsc := .T.
@@ -219,7 +219,7 @@ If !lEsc
 			//³ impressa, se a opcao for a 2 - somente as nao impressas.     ³
 			//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 			If cMV_PAR06 == 2 //1=Todas 2=Atual
-				If AllTrim(FunName()) == "QIER220"	.or. AllTrim(FunName()) == "QIEA183"
+				If AllTrim(FunName()) == "U_QIER220"	.or. AllTrim(FunName()) == "QIEA183"
 					If QEP->QEP_IMPFIC == "S"
 						dbSkip()
 						Loop
@@ -265,7 +265,7 @@ If !lEsc
 								Else								
 									lImpres := .T.
 									SetWFirstPage(.F.)
-									QIER200("QIER220",lImpres,@nConta,aGravDad,@lReport)
+									U_QIER200("QIER220",lImpres,@nConta,aGravDad,@lReport)
 								EndIf
 							Else
 								If aGravDad <> NIL .and. !Alltrim(FunName()) $ "QIER220.QIEA200"
@@ -312,7 +312,7 @@ If !lEsc
 			//³ impressa, se a opcao for a 2 - somente as nao impressas.     ³
 			//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	   		If cMV_PAR06 == 2 //1=Todas 2=Atual
-				If AllTrim(FunName()) == "QIER220" .or. AllTrim(FunName()) == "QIEA183"
+				If AllTrim(FunName()) == "U_QIER220" .or. AllTrim(FunName()) == "QIEA183"
 					If QEP->QEP_IMPFIC == "S"
 						dbSkip()
 						Loop
@@ -354,7 +354,7 @@ If !lEsc
 					Execblock("QIER240R",.f.,.f.,{"QIER220",cMv_par04,cMv_par05,aVetQEK,aGravDad,lImpFic})
 					SetaPilha()
 				Else
-					QIER240("QIER220",cMv_par04,cMv_par05,aVetQEK,aGravDad,lImpFic)
+					U_QIER240("QIER220",cMv_par04,cMv_par05,aVetQEK,aGravDad,lImpFic)
 				Endif
 			Endif
 		Endif		
@@ -368,7 +368,7 @@ If !lEsc
 					ExecBlock("QIER270R",.F.,.F.,{"QIER220",cMv_par04,cMv_par05,aVetQEK,aGravDad,lImpFic,lEtiqRast})
 					SetaPilha()
 				Else       
-					QIER270("QIER220",cMv_par04,cMv_par05,aVetQEK,lImpFic,lEtiqRast)
+					U_QIER270("QIER220",cMv_par04,cMv_par05,aVetQEK,lImpFic,lEtiqRast)
 				EndIf
 			Endif
 		EndIf

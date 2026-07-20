@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR540()
+User Function VEICR540()
 Local oReport
 Local aArea := GetArea()
 If FindFunction("TRepInUse") .and. TRepInUse()
@@ -80,7 +80,7 @@ Return oReport
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VCR540IMP(oReport)
+Static Function VCR540IMP(oReport)
 Local oSection1 := oReport:Section(1)
 Local oSection2 := oReport:Section(2)
 PERGUNTE("VCR540",.F.)

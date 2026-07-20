@@ -3,7 +3,7 @@
 
 Static cPerg := "TECR013"
 
-Function TECR013()
+User Function TECR013()
 	U_TECR013()
 Return
 

@@ -13,7 +13,7 @@ Relatório de Uso de Veículos,
 Apresenta os veículos por transportador 
 
 -------------------------------------------------------------*/
-Function GFER162()
+User Function GFER162()
 	Local oReport
 	Local aArea := GetArea()
 	Private cAliTransp	

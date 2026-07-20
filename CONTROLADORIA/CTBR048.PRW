@@ -36,7 +36,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr048()
+User Function Ctbr048()
 
 Private titulo		:= ""
 Private nomeprog	:= "CTBR048"
@@ -44,7 +44,7 @@ Private oReport		:= Nil
 Private cPlano		:= GetAdvFval("CT0","CT0_ENTIDA",xFilial("CT0")+"05",1,"01") // Usado pela consulta padrao CV01
 Private cCodigo		:= ""   // Usado pela consulta padrao CV01
 
-CTBR048R4()
+U_CTBR048R4()
 
 Return
 
@@ -63,7 +63,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR048R4()
+User Function CTBR048R4()
 
 CtbCarTxt()
 
@@ -422,7 +422,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTR048OnPrint( lPula, lQbConta, nMaxLin, cTipoAnt, nLinReport )
+Static Function CTR048OnPrint( lPula, lQbConta, nMaxLin, cTipoAnt, nLinReport )
 
 Local lRet := .T.
 
@@ -473,7 +473,7 @@ Return lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ct048Valid(cSetOfBook)
+Static Function Ct048Valid(cSetOfBook)
 
 Local aSaveArea:= GetArea()
 Local lRet		:= .T.

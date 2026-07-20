@@ -18,7 +18,7 @@ Static lQLTDispSVR := Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function QIER020()
+User Function QIER020()
 Local oReport := ReportDef()
 Private cPerg := "QER02A"  
 
@@ -263,6 +263,6 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function Q020VLDX1(cPergun)
+Static Function Q020VLDX1(cPergun)
 //A regra desta função foi removida para permitir a naveção entre os campos através da tecla TAB. Detalhes na DMANQUALI-5932.
 Return(.T.)

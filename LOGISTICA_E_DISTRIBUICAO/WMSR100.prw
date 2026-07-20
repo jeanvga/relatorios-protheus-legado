@@ -4,7 +4,7 @@
 //-------------------------Rotina que permite gerar um relatório do-------------------------//
 //--------------------------------Reabastecimento de Picking--------------------------------//
 //------------------------------------------------------------------------------------------//
-Function WMSR100(aMsg)
+User Function WMSR100(aMsg)
 	
 	Local oReport	
 	Private aMsgLog := aMsg

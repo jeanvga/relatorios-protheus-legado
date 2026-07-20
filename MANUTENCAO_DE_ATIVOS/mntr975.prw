@@ -11,7 +11,7 @@ Relatorio de Despesas com Fornecedor
 @obs uso SigaMNT
 /*/
 //---------------------------------------------------------------------
-Function MNTR975()
+User Function MNTR975()
 	
 	Local WNREL       := "MNTR975"
 	Local LIMITE      := 132
@@ -75,7 +75,7 @@ Chamada do Relatório
 @obs MNTR975
 /*/
 //---------------------------------------------------------------------
-Function MNTR975Imp(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR975Imp(lEND,WNREL,TITULO,TAMANHO)
 	
 	Local nAcu := 0
 	Local oTempTable                        //Tabela Temporaria
@@ -221,7 +221,7 @@ Geracao do arquivo temporario
 @obs MNTA975
 /*/
 //---------------------------------------------------------------------
-Function MNTR975TMP()
+Static Function MNTR975TMP()
 	Local cAliasQry := ""
 
 	cAliasQry := "TETS8"
@@ -342,7 +342,7 @@ Valida o parametro filial
 @obs uso MNTR975
 /*/
 //---------------------------------------------------------------------
-Function MNT975FL(nOpc)
+Static Function MNT975FL(nOpc)
 
 	If (Empty(mv_par03) .And. mv_par04 = 'ZZ')
 		Return .t.
@@ -377,7 +377,7 @@ Totalizador por Fornecedor do campo Valor
 @obs MNTR975
 /*/
 //---------------------------------------------------------------------
-Function MNTR975TOT()
+Static Function MNTR975TOT()
 
 	If Eof() .OR. cFornecAnt != (cTRB)->NOMFOR .OR. cFilAntiga != (cTRB)->FILIAL
 		NgSomaLi(58)

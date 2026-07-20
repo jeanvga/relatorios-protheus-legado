@@ -4,7 +4,7 @@
 Static oFINR4051 := Nil
 Static aRecnos := {}
 
-Function FINR405(aRecFon)
+User Function FINR405(aRecFon)
 Local oReport := Nil
 
 Private aSelFil := {}

@@ -31,7 +31,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GPER042()    
+User Function GPER042()    
 
 	Local oReport 
 	Private nTpImpre:= 0
@@ -53,10 +53,10 @@ Function GPER042()
    			oReport := ReportDef()
 	  		oReport:PrintDialog()
 	  	ElseIf nTpImpre > 0
-			GPER042R3()
+			U_GPER042R3()
 	  	EndIf
 	Else
-		GPER042R3()	
+		U_GPER042R3()	
 	EndIF    
 
 Return
@@ -269,7 +269,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function GPER042R3()
+User Function GPER042R3()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis Locais (Basicas)                            ³
@@ -655,7 +655,7 @@ Return aPolizas
 ±±³ Uso      ³                                                            ³±±
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±*/
-Function fPergGuia(nOpcRadio)
+Static Function fPergGuia(nOpcRadio)
 	Local nOpcAux
 	Local oRadio
 	Local oDlg

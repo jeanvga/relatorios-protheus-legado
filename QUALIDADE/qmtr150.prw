@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QMTR150(lBrow,cPecaAuto,cJPEG)
+User Function QMTR150(lBrow,cPecaAuto,cJPEG)
 
 Local lPergunte := .F.
 Local cFiltro	:= ""
@@ -262,7 +262,7 @@ nPosRec := ASCAN(aHeader,{|x| alltrim(x[2]) = "QM5_REC_WT" })
 //³ Calcula R&R                                                  ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 aFim := {}
-R220CalRR()
+U_R220CalRR()
 
 nPosEns := aScan(aHeader,{|x| AllTrim(x[2]) = "QM5_ENSR"	})
 nPosCic := aScan(aHeader,{|x| AllTrim(x[2]) = "QM5_CICLO"	})

@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEIVR050()
+User Function VEIVR050()
 Private lA1_IBGE := IIf(SA1->(FieldPos("A1_IBGE")) > 0, .t., .f.)
 Private cGruVei  := PadR(AllTrim(GetMv("MV_GRUVEI")), TamSx3("B1_GRUPO")[1], " ")
 
@@ -36,7 +36,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VR050R3()
+Static Function VR050R3()
 Local cPict          := ""
 Local aRet           := {}
 Local aParambox      := {}
@@ -252,7 +252,7 @@ Return(oReport)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEIVR50IMP(oReport)
+Static Function VEIVR50IMP(oReport)
 Local oSection1 := oReport:Section(1)
 Local oSection2 := oReport:Section(2)
 

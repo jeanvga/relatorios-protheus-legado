@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MATR018()
+User Function MATR018()
 Local cReport	:= "MATR018"
 Local cAlias	:= "SBZ"
 Local cTitle	:= OemToAnsi(STR0001)	//Titulo do Relatorio

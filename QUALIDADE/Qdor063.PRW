@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                            
-Function QDOR063(lBat,cDocto,cRv)
+User Function QDOR063(lBat,cDocto,cRv)
 
 	Local oReport := Nil
 
@@ -472,7 +472,7 @@ Função genérica para validar o tipo de distribuição
 @param cTPDIST, character, param_description
 @return return_type, return_description
 /*/
-Function QDORSTR63(cTPDIST)
+Static Function QDORSTR63(cTPDIST)
 
 	Local cSTRDIST := ""
 

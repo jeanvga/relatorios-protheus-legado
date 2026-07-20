@@ -17,7 +17,7 @@ Razão do Plano Referencial
 @obs	 
 */
 //--------------------------------a-----------------------------------
-Function CTBR404()
+User Function CTBR404()
 
 Local oReport 
 Local lTReport	:= TRepInUse()

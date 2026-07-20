@@ -10,7 +10,7 @@ Generico.
 @since 11/12/14                                                            
 @version 1.0
 /*/
-Function GFER056()
+User Function GFER056()
 	Local oReport          //objeto que contem o relatorio
 	Local aArea := GetArea()
 

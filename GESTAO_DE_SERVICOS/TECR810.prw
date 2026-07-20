@@ -11,7 +11,7 @@
 @version	P12   
 */
 //------------------------------------------------------------------------------
-Function TECR810()
+User Function TECR810()
 
 Local oReport := Nil
 Local oCabec  := Nil

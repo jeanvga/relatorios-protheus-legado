@@ -12,7 +12,7 @@ GFER094()
 @since 01/03/13
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER094()
+User Function GFER094()
 	Local   oReport
 	Private cDados
 	Private cFilialIni

@@ -29,7 +29,7 @@ Regras do relatório de Garantias e alvaras
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function JURR098(cCajuri, cFilPro, lAutomato, cNomeRel, cCaminho)
+User Function JURR098(cCajuri, cFilPro, lAutomato, cNomeRel, cCaminho)
 
 Local oFont      := TFont():New("Arial",,-20,,.T.,,,,.T.,.F.) // Fonte usada no nome do relatório
 Local oFontDesc  := TFont():New("Arial",,-12,,.F.,,,,.T.,.F.) // Fonte usada nos textos

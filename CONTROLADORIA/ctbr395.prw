@@ -50,7 +50,7 @@ STATIC 	__oCTBR3951
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Ctbr395()
+User Function Ctbr395()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
@@ -518,7 +518,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTB395Cria(oMeter,oText,oDlg,lEnd,cArqTmp,cOrctoIni,cOrctoFim,;
+Static Function CTB395Cria(oMeter,oText,oDlg,lEnd,cArqTmp,cOrctoIni,cOrctoFim,;
 					cRevisa1,cRevisa2,cCalend,cMoeda)
 
 Local aTamConta	:= TAMSX3("CT1_CONTA")
@@ -636,7 +636,7 @@ Return cArqTmp
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTB395Grv(oMeter,oText,oDlg,lEnd,cArqTmp,cOrctoIni,cOrctoFim,;
+Static Function CTB395Grv(oMeter,oText,oDlg,lEnd,cArqTmp,cOrctoIni,cOrctoFim,;
 					cRevisa1,cRevisa2,cCalend,cMoeda)
 					
 Local aSavearea	:= GetArea() 

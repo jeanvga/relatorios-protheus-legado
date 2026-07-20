@@ -8,14 +8,14 @@
 //-------------------------Rotina que permite gerar um relatório da-------------------------//
 //-------------------------Busca de Endereços Para o Endereçamento--------------------------//
 //------------------------------------------------------------------------------------------//
-Function WMSR120()
+User Function WMSR120()
 
    Local oReport
    Private nOS := 1
    Private nTB := 1
    Private nED := 1
    If SuperGetMv("MV_WMSNEW",.F.,.F.)
-   	Return WMSR121()
+   	Return U_WMSR121()
    EndIf
 
    If Type("aLogEnd") != "A"

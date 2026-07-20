@@ -33,7 +33,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FINR904()
+User Function FINR904()
 Local oReport	:= nil
 
 Private cTitulo	:= STR0001//"Conferencia de Processo de AVP Contas a Receber"

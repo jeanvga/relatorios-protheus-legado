@@ -15,7 +15,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QADR040()
+User Function QADR040()
 LOCAL titulo  	:= OemToAnsi(STR0001)  //"Relacao de Auditores"                    
 LOCAL cDesc1	:= OemToAnsi(STR0002)  //"Emissao do Cadastro de Auditores"
 LOCAL cDesc2	:= OemToAnsi(STR0003)  //"Ira imprimir os dados dos auditores     "
@@ -41,7 +41,7 @@ If TRepInUse()
 	
 	MPReport(nomeprog,"QAA",titulo,cDesc1+cDesc2+cDesc3,aOrd)
 Else
-	Return QADR040R3()	// Executa versão anterior do fonte
+	Return U_QADR040R3()	// Executa versão anterior do fonte
 Endif                
 
 
@@ -76,7 +76,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QADR040R3()
+User Function QADR040R3()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³

@@ -10,7 +10,7 @@ Montagem da tela de processamento
 @since     22/08/2013
 /*/
 //------------------------------------------------------------------------------------------
-Function WMSR450()
+User Function WMSR450()
 Local oReport := Nil
 Local lWmsNew := SuperGetMv("MV_WMSNEW",.F.,.F.)
 
@@ -19,7 +19,7 @@ Private cAliasIni := ""
 Private lAutom    := .F.
 
 	If lWmsNew
-		Return WMSR451()
+		Return U_WMSR451()
 	EndIf
 
 	CriaTemp()

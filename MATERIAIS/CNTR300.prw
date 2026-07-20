@@ -11,7 +11,7 @@ Multas e bonificações aplicadas na medição - POR CONTRATO
 @version P12.00
 */
 //-------------------------------------------------------------------
-Function CNTR300()
+User Function CNTR300()
 Local oReport
 Local oBreakCTRT
 Local oBreakCTRT2

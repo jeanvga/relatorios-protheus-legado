@@ -26,7 +26,7 @@ Regras do relatório de Follow-ups
 
 /*/
 //-------------------------------------------------------------------
-Function JURR132C(cNome)
+User Function JURR132C(cNome)
 
 Local oFont      := TFont():New("Arial",,-20,,.T.,,,,.T.,.F.) // Fonte usada no nome do relatório
 Local oFontDesc  := TFont():New("Arial",,-12,,.F.,,,,.T.,.F.)   // Fonte usada nos textos

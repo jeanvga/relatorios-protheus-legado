@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR502()          
+User Function CTBR502()          
 
 Private dFinalA
 Private dFinal
@@ -23,7 +23,7 @@ Private nomeprog	:= "CTBR502"
 Private dPeriodo0
 Private cRetSX5SL := ""
 
-CTBR502R4()
+U_CTBR502R4()
 
 //Limpa os arquivos temporários 
 CTBGerClean()
@@ -45,7 +45,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR502R4()                           
+User Function CTBR502R4()                           
 
 PRIVATE CPERG	   	:= "CTR510"        
 

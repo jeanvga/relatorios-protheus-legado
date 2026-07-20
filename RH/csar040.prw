@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/  
 
-Function CSAR040()
+User Function CSAR040()
 
 Local oReport
 Local aArea := GetArea()
@@ -158,7 +158,7 @@ If !Empty(mv_par04) //RA_ADMISSA
 EndIf              
            
 cFiltro += Iif(!Empty(cFiltro)," .AND. ","")
-cFiltro += 'RA_SITFOLH $ "'+ " *A*F" + '"	
+cFiltro += 'RA_SITFOLH $ "'+ " *A*F" + '"
     
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Ordem do Relatorio   ³ 

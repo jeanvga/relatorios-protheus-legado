@@ -10,7 +10,7 @@ Impressão DEF Consolidado (todas Filiais agrupadas) por Campo - VCV - Histórico 
 @version 1.0
 @return NIL
 /*/
-Function OFIR201( cCodDEF , dDatDEF )
+User Function OFIR201( cCodDEF , dDatDEF )
 Local oReport
 Default cCodDEF := "" 
 Default dDatDEF := ctod("")

@@ -13,7 +13,7 @@ Movimento diário do caixa
 @since 26/06/2006
 @version 12.1.17
 /*/
-Function FINR020()
+User Function FINR020()
 
 	Local oReport
 
@@ -318,7 +318,7 @@ Gera a tabela temporária para impressão do relatório
 @since 27/08/2013
 @version 12.1.17
 /*/
-Function F020GerTrb(cAliasQry1)
+Static Function F020GerTrb(cAliasQry1)
 
 	Local cQuery	:= ""
 	Local nPosFil	:= 0
@@ -479,7 +479,7 @@ Prepara as filiais selecionadas para uso na query
 @since 27/08/2013
 @version 12.1.17
 /*/
-Function F020AgrFil(aCNPJ, aFil)
+Static Function F020AgrFil(aCNPJ, aFil)
 
 	Local nPosFil	:= 0
 	Local nX		:= 0

@@ -11,7 +11,7 @@ Relátorio Pré-faturas
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER055()
+User Function GFER055()
 
 	Local oReport
 	Local aArea := GetArea()

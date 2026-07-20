@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR501()
+User Function VEICR501()
 Private cPerg := "VCR501"
 Private cPRW  := "VEICR501"
 Private cNomePRW := "VEICR501"
@@ -34,7 +34,7 @@ If Pergunte(cPerg,.t.)
 	If File(__RELDIR+cNomePRW+".##R")
 		Dele File &(__RELDIR+cNomePRW+".##R")
 	EndIf
-	Processa({|| FS_VEICR500(cPerg)})
+	Processa({|| U_FS_VEICR500(cPerg)})
 	Set Printer to
 	Set Device  to Screen
 EndIf
@@ -51,7 +51,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR501TP()
+User Function VEICR1TP()
 Local lRet := .f.
 Local cSX1Perg := PADR("VCR501", Len(SX1->X1_GRUPO))
 If !Empty(MV_PAR01)
@@ -84,7 +84,7 @@ Return(lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEICR501V(cCodCli,cLojCli,cTipAge)
+User Function VEICR01V(cCodCli,cLojCli,cTipAge)
 Private cPerg := "VCR501"
 Private cPRW  := "VEICR501"
 cPerg := PADR(cPerg, Len(SX1->X1_GRUPO))
@@ -125,7 +125,7 @@ If DbSeek( xFilial("VC5") + cTipAge )
 	RecLock("SX1",.f.)
 	X1_CNT01 := cLojCli
 	MsUnlock()
-	Processa({|| FS_VEICR500(cPerg)})
+	Processa({|| U_FS_VEICR500(cPerg)})
 EndIf
 Return
 

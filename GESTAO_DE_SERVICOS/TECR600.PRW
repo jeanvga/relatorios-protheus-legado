@@ -15,7 +15,7 @@ Escala X Região
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function TECR600(nSel)                                                        
+User Function TECR600(nSel)                                                        
 
 Local cPerg		:= ""
 Local oReport					//Objeto relatorio TReport
@@ -191,7 +191,7 @@ Escala X Região - retorna a descrição da região
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function Rt600DReg(cRegiao)
+Static Function Rt600DReg(cRegiao)
 
 cDescReg := ""
 
@@ -215,7 +215,7 @@ Escala X Região - Cálcula o planejamento realizado
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function AT600TReal(cAlias1)
+Static Function AT600TReal(cAlias1)
 
 local aArea 	:= GetArea()
 Local cRet		:= IntToHora(SubtHoras( ;
@@ -252,7 +252,7 @@ Escala X Região - Cálcula o tempo de manutenção
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function At600TManC(cAlias1)
+Static Function At600TManC(cAlias1)
 Local aArea	:= GetArea()
 Local cRet		:= "00:00"
 

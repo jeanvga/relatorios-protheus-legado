@@ -13,7 +13,7 @@ Escala X Cliente ou Contrato
 @version	P12
 /*/
 //--------------------------------------------------------------------------------------------------------------------
-Function TECR610()
+User Function TECR610()
 
 Local cPerg		:= "TECR610"
 Local oReport					//Objeto relatorio TReport
@@ -382,7 +382,7 @@ Escala X Cliente ou Contrato - Cálcula o tempo de manutenção
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function At610TManC(cAlias1)
+Static Function At610TManC(cAlias1)
 Local aArea	:= GetArea()
 Local cRet		:= "00:00"
 
@@ -415,7 +415,7 @@ Escala X Cliente ou Contrato - Cálcula o planejamento realizado
 /*/
 //--------------------------------------------------------------------------------------------------------------------
 
-Function AT610TReal(cAlias1)
+Static Function AT610TReal(cAlias1)
 
 local aArea := GetArea()
 Local cRet := IntToHora(SubtHoras( ;

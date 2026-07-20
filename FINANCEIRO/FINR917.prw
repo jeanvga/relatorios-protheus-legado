@@ -16,7 +16,7 @@ Relatorio Log de Importação SITEF
 /*/
 //-------------------------------------------------------------------
 
-Function FINR917(cIDProc)
+User Function FINR917(cIDProc)
 
 	Local oReport As Object
 

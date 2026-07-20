@@ -18,7 +18,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function OFIGR020()
+User Function OFIGR020()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Declaracao de Variaveis                                             ³
@@ -79,7 +79,7 @@ cMontadora := Fg_Marca("SCANIA",,.F.) // Traz o codigo de montadora padrao da Vo
 cIndice    := CriaTrab(nil,.F.)
 VO1->(DbSetOrder(1)) // por numero de OS
 
- cCondicao += "VG8->VG8_CODMAR=='"+cMontadora+"' .and. Empty(VG8->VG8_NUMRRC) .and. OGR020VO1()" 
+ cCondicao += "VG8->VG8_CODMAR=='"+cMontadora+"' .and. Empty(VG8->VG8_NUMRRC) .and. U_OGR020VO1()" 
 
 // Foi incluso uma chave condicional porque nao existe no arquivo a ser lido, uma chave 
 // que identifique primeiro pecas e depois servicos
@@ -123,7 +123,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function OFIG020IMP(lEnd,wnrel,cString)
+Static Function OFIG020IMP(lEnd,wnrel,cString)
 
 Local nTotSrv  := 0 // Total vlr servico da os
 Local nTotPec  := 0 // Total vlr pecas   da os
@@ -359,7 +359,7 @@ Return
 ±±ÌÍÍÍÍÍÍÍÍÍÍØÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function OGR020VO1()
+User Function OGR020VO1()
 Local lRet := .f.
 If VO1->(dbseek(xFilial('VO1')+VG8->VG8_NUMOSV))
    If !Empty(MV_PAR01) .AND. !Empty(MV_PAR02)

@@ -13,7 +13,7 @@ Imprime o relatorio de Manutencao de Agendas
 @version P12.1.11
 /*/
 //-------------------------------------------------------------------
-Function TECR030()
+User Function TECR030()
 	local oReport          
 	Private cPerg	:= "TECR030"
 	

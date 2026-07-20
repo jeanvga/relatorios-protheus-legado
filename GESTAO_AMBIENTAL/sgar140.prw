@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function SGAR140(nTipoImp)
+User Function SGAR140(nTipoImp)
 Local aNGBEGINPRM := NGBEGINPRM(_nVERSAO)
 Default nTipoImp 	:= 1	
 Private cStartPath := AllTrim(GetSrvProfString("Startpath",""))

@@ -37,7 +37,7 @@ STATIC aTamVal
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Ctbr461()
+User Function Ctbr461()
 Local cProg		:= ""
 Local cCta		:= ""
 Local nX		:= 0
@@ -52,7 +52,7 @@ Local cFilCT1	:= xFilial("CT1")
 Private aRelatorio	:= {}
 Private cSelCta		:= ""
 
-aCtasRel := {{"10","","CTBR462"},{"12","","CTBR461A"},{"14","","CTBR461A"},{"16","","CTBR461A"},{"19","","CTBR461A"},{"40","","CTBR461A"},{"41","","CTBR461A"},{"42","","CTBR463"},{"46","","CTBR463"},{"47","","CTBR463"},{"49","","CTBR461A"},{"50","","CTBR461A"}}
+aCtasRel := {{"10","","CTBR462"},{"12","","U_CTBR461A"},{"14","","U_CTBR461A"},{"16","","U_CTBR461A"},{"19","","U_CTBR461A"},{"40","","U_CTBR461A"},{"41","","U_CTBR461A"},{"42","","CTBR463"},{"46","","CTBR463"},{"47","","CTBR463"},{"49","","U_CTBR461A"},{"50","","U_CTBR461A"}}
 CT1->(DbSetOrder(1))
 
 For nX := 1 To Len(aCtasRel)
@@ -105,7 +105,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Ctbr461A(nOpca,cCta)
+User Function Ctbr461A(nOpca,cCta)
 Local lRet		 	:= .T.
 Local CREPORT		:= ""
 Local CTITULO		:= ""
@@ -180,7 +180,7 @@ If CT1->(msSeek(xFilial("CT1") + cConta1))
 	CTITULO := STR0013
 	CREPORT := STR0013
 
-	If cConta1 == "14
+	If cConta1 == "1
 		CDESC := STR0037 + " " + cConta1 + " - " + "Cuentas por cobrar a accionistas(o socios) y personal."
 	Else
 		CDESC := STR0037 + " " + cConta1 + " " + Lower(Alltrim(CT1->CT1_DESC01))
@@ -1047,7 +1047,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTB461Def(cReport,cTitulo,cPerg,cDesc,cAcao)
+Static Function CTB461Def(cReport,cTitulo,cPerg,cDesc,cAcao)
 Local nX	:= 0
 Local nY	:= 0
 
@@ -1099,7 +1099,7 @@ Return(oReport)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTB461Cab()
+Static Function CTB461Cab()
 Local nX	:= 0
 
 If Type("aRelatorio") <> "A"
@@ -1125,7 +1125,7 @@ Return()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTB461Dim(oReport)
+Static Function CTB461Dim(oReport)
 Local nAreaImp	:= 0
 Local nX		:= 0
 Local nY		:= 0
@@ -1170,7 +1170,7 @@ Return()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTB461Tot(aValores, cTitulo,cConta)
+Static Function CTB461Tot(aValores, cTitulo,cConta)
 Local nX	:= 0
 
 Default aValores	:= {}
@@ -1224,7 +1224,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTB461CabL(oReport,titulo,dDataIni,dDataFim,lFilial)
+Static Function CTB461CabL(oReport,titulo,dDataIni,dDataFim,lFilial)
 Local aCabec	:= {}
 Local cChar		:= chr(160)  // caracter dummy para alinhamento do cabeçalho
 Local nAno		:= YEAR(dDataIni)
@@ -1287,7 +1287,7 @@ Return(Aclone(aCabec))
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Ctb461Pic(nDecimais)
+Static Function Ctb461Pic(nDecimais)
 Local nTamPic		:= 0
 Local nGrpMil		:= 0
 Local nPos			:= 0

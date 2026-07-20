@@ -12,7 +12,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION VEIR020()
+USER FUNCTION VEIR020()
 Local aArea := GetArea()
 FS_VR020Imp()
 RestArea( aArea )
@@ -29,7 +29,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_VR020Imp()
+Static Function FS_VR020Imp()
 Private aReturn := {STR0001, 1, STR0002, 2, 2, 1, "", 1} // Zebrado / Administracao
 Private cPerg   := "VR020"
 Private cTitulo := STR0003		//"Estoque de Veiculos"

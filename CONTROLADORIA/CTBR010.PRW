@@ -24,12 +24,12 @@ STATIC __oTempTable
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr010()
+User Function Ctbr010()
 
 Private titulo		:= ""
 Private nomeprog	:= "CTBR010"
 
-CTBR010R4()
+U_CTBR00R4()
 
 Return
 
@@ -48,7 +48,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR010R4( cMoeda )
+User Function CTBR00R4( cMoeda )
 Local oReport
 Local lExterno	:= ( cMoeda <> Nil )
 
@@ -158,7 +158,7 @@ TRCell():New( oSection1, "CT1_BLOQ"		,"CT1" ,STR0025/*Titulo*/,/*Picture*/,/*Tam
 *³Add por Icaro Queiroz | Claudio - em 24 de Agosto de 2010      ³
 *³Caso seja chamado do CTBR015, imprime as calunas de tipificacao³
 *ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-If Upper( FunName() ) == 'CTBR015'
+If Upper( FunName() ) == 'U_CTBR015'
 
 	oSection11  := TRSection():New( oSection1, "Tipificação", {"CT1"}, aOrdem, .F., .F. ) //"Conta Contábil"
 
@@ -226,7 +226,7 @@ Endif
 //*³Add por Icaro Queiroz | Claudio - em 24 de Agosto de 2010      ³
 //*³Caso seja chamado do CTBR015, imprime as calunas de tipificacao³
 //*ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-If Upper( FunName() ) == 'CTBR015'
+If Upper( FunName() ) == 'U_CTBR015'
 	If 	CT1->( FieldPos( "CT1_TPO01" ) ) > 0 .And.;
 		CT1->( FieldPos( "CT1_TPO02" ) ) > 0 .And.;
 		CT1->( FieldPos( "CT1_TPO03" ) ) > 0 .And.;
@@ -301,7 +301,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function CT10onprint( oReport )
+Static Function CT10onprint( oReport )
 Local lPula	:= Iif( mv_par10 == 1 , .T. , .F. )
 
 IF lPula .And. CT1->CT1_CLASSE == "1"
@@ -328,7 +328,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION AddcFilter( cStrFilter , cStrAdd )
+STATIC FUNCTION AddcFilter( cStrFilter , cStrAdd )
 	LOCAL cCond := " "
 
 	DEFAULT cStrFilter := ""
@@ -364,7 +364,7 @@ RETURN cStrFilter
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr010R3(wnRel,dDataRef,cMoeda)
+User Function Ctbr010R3(wnRel,dDataRef,cMoeda)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³

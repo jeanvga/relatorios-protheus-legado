@@ -24,7 +24,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/  
-Function TMKR029()
+User Function TMKR029()
 Local oReport	//Objeto relatorio TReport (Release 4)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -424,7 +424,7 @@ MakeSqlExpr("TMK029")
 //³Chamo a funcao que monta a parte da query para validar os segmentos de negocios³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 If Mv_Par03 == "SA1" .or. Mv_Par03 == "SUS"
-	TKSegmento(	Mv_Par10,	Mv_Par11,	Mv_Par12,	Mv_Par13,;
+	U_TKSegmento(	Mv_Par10,	Mv_Par11,	Mv_Par12,	Mv_Par13,;
 				Mv_Par14,	Mv_Par15,	Mv_Par16,	Mv_Par17,;
 				Mv_Par03,	"",			@cWhere)
 Endif
@@ -534,7 +534,7 @@ While	(!Eof()) 						.AND.;
 					AllTrim(SUK->UK_COMPRES) 
 			
 			If(!Empty(SUK->UK_CODMEMO)) 
-				aLinhas := TkMemo(SUK->UK_CODMEMO, 170)
+				aLinhas := U_TkMemo(SUK->UK_CODMEMO, 170)
 				nAux	:= Len(aLinhas)
 				For nI := 1 to nAux
 					cResp+= aLinhas[nI]+CRLF+SPACE(10)

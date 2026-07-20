@@ -23,7 +23,7 @@ Static lFWCodFil := FindFunction("FWCodFil")
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FINR139()
+User Function FINR139()
 
 /*Local oReport
 
@@ -31,7 +31,7 @@ If FindFunction("TRepInUse") .And. TRepInUse()
 	oReport := ReportDef()
 	oReport:PrintDialog()
 Else*/
-	Return FINR139R3() // Executa versão anterior do fonte
+	Return U_FINR139R3() // Executa versão anterior do fonte
 //Endif
 
 Return
@@ -52,7 +52,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function FINR139R3()
+User Function FINR139R3()
 Local cDesc1 :=OemToAnsi(STR0001)  //"Imprime os titulos a receber com o número "
 Local cDesc2 :=OemToAnsi(STR0002)  //"da NF-e"
 Local cDesc3 :=""
@@ -497,7 +497,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function fr139IndR()
+Static Function fr139IndR()
 Local cString
 
 cString := 'E1_FILIAL=="'+xFilial("SE1")+'".And.'

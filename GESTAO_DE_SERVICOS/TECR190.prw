@@ -12,7 +12,7 @@ Elabora o relatorio de Extrato Locação
 //-------------------------------------------------------------------
 Static cAutoPerg := "TECR190"
 
-Function TECR190()
+User Function TECR190()
 	Local oReport	:= Nil
 	Private cPerg	:= "TECR190" 
 

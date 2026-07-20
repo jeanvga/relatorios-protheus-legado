@@ -25,7 +25,7 @@
 ±±ÌÍÍÍÍÍÍÍÍÍÍØÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¹±±
 ±±ºUso       ³SIGALOJA                                                    º±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function LojR210()
+User Function LojR210()
 Local aArea			:= GetArea()			// Armazena o posicionamento atual
 Local aAreaSA1		:= SA1->(GetArea())	// Armazena o posicionamento do SA1
 Local lRet			:= .T.
@@ -791,7 +791,7 @@ Return cRetorno
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PesqDAVOS()
+Static Function PesqDAVOS()
 Local cAlias	   := "SL1"
 Local cNumDAVOS	   := SL1->L1_DVOSORI
 Local cFilial	   := SL1->L1_FILIAL

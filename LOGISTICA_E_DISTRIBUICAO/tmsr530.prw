@@ -11,7 +11,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TMSR530()
+User Function TMSR530()
 
 Local oReport
 Local aArea := GetArea()
@@ -261,7 +261,7 @@ If lIdent
 	cWhere	+= " "                 
 	
 Else
-	cSelect	+= " DG_DOC,DG_EMISSAO,DG_CODDES,DT7_DESCRI,DG_CODVEI,DA3_DESC,DG_FILORI,DG_VIAGEM,DG_CONTA,
+	cSelect	+= " DG_DOC,DG_EMISSAO,DG_CODDES,DT7_DESCRI,DG_CODVEI,DA3_DESC,DG_FILORI,DG_VIAGEM,DG_CONTA
 	cSelect	+= " DG_ITEMCTA,DG_CC,DG_STATUS,DG_TOTAL,DG_SALDO,A2_NOME, DG_VALCOB "
 
 	cJoin   += " "

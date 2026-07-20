@@ -25,7 +25,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR130(lBrow,cPecaAuto,cJPEG)
+User Function QPPR130(lBrow,cPecaAuto,cJPEG)
 
 Local oPrint
 Local lPergunte := .F.
@@ -51,7 +51,7 @@ oPrint := TMSPrinter():New(STR0001) //"FMEA de Processo"
 oPrint:SetLandscape()
 
 If GetMV("MV_QVEFMEA",.T.,"3") == "4" //FMEA 4a. EDICAO...
-	QPPR380(@oPrint,lBrow,cPecaAuto,cJPEG,lPergunte)
+	U_QPPR380(@oPrint,lBrow,cPecaAuto,cJPEG,lPergunte)
 Else
 	If Empty(cPecaAuto)
 		If AllTrim(FunName()) == "QPPA130" .or. AllTrim(FunName()) == "QPPA131"
@@ -198,7 +198,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		//Recupera texto da chave
 
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130A",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 
 		nLinha := 1
@@ -223,7 +223,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130B",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos)
@@ -248,7 +248,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		//Recupera texto da chave
         
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130C",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos) // Efeito de Falha Potencial
@@ -272,7 +272,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave	
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130D",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos) // Causa/Mecanismo Potencial da Falha
@@ -296,7 +296,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130E",1,8,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 		axTextos := JustificaTXT(cxTextos,8,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos) // Controles atuais do processo
@@ -320,7 +320,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130H",1,8,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 		axTextos := JustificaTXT(cxTextos,8,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos) // Controles atuais do projeto Deteccao
@@ -344,7 +344,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130F",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos) // Acoes Recomendadas
@@ -368,7 +368,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 		cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130G",1,17,"QKO",axTextos)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		nLinha := 1
 		For nxCont := 1 To Len(axTextos) // Acoes Tomadas
@@ -391,7 +391,7 @@ Do While !Eof() .and. QK8->QK8_PECA+QK8->QK8_REV == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 		cxTextos := QK8->QK8_RESP						// Responsavel
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := JustificaTXT(cxTextos,17,.F.,.T.)
 		aAdd(axTextos,DtoC(QK8->QK8_PRAZO))				// // Acrescenta a data PRAZO na ultima linha desta coluna
 	 

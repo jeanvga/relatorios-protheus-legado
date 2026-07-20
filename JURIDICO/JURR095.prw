@@ -53,7 +53,7 @@ Relatório de Assuntos Jurídicos
 
 /*/
 //-------------------------------------------------------------------
-Function JURR095(cAssJur, cUser, cThread, cParams, cCfgRel, lAutomato, cNomerel, cCaminho, cJsonRel)
+User Function JURR095(cAssJur, cUser, cThread, cParams, cCfgRel, lAutomato, cNomerel, cCaminho, cJsonRel)
 
 If !lAutomato
 	Processa({|| JURRel095(cAssJur, cUser, cThread, cParams, cCfgRel, lAutomato, cNomerel, cCaminho, cJsonRel)},STR0031,STR0032) //"Aguarde" # "Emitindo relatório"
@@ -97,7 +97,7 @@ Regras do relatório de Assuntos Jurídicos
 
 /*/
 //-------------------------------------------------------------------
-Function JURRel095(cAssJur, cUser, cThread, cParams, cCfgRel, lAutomato, cNomerel, cCaminho, cJsonRel)
+Static Function JURRel095(cAssJur, cUser, cThread, cParams, cCfgRel, lAutomato, cNomerel, cCaminho, cJsonRel)
 Local cQuery     := ""
 Local nI         := 0
 Local aRelat     := {}
@@ -2374,7 +2374,7 @@ Campos a serem exibidos na tela
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function J95NznCpo(cTipoAs,cTabela,cCfgRel)
+Static Function J95NznCpo(cTipoAs,cTabela,cCfgRel)
 
 Local cSQL      := ''
 Local aArea     := GetArea()

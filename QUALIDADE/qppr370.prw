@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QPPR370(oPrint,lBrow,cPecaAuto,cJPEG,lPergunte)
+User Function QPPR370(oPrint,lBrow,cPecaAuto,cJPEG,lPergunte)
 Local aLayout	 := {"A","B","C","D","E","F"}
 Local aPergs     := {}
 Local aRetPergs  := {}
@@ -261,7 +261,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
    		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120A",1,16,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 16)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 16)
 		axTextos := QbArTxt(cxTextos)  
 
         nLinha := 1
@@ -289,7 +289,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120I",1,15,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 15)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 15)
 		axTextos := QbArTxt(cxTextos)  
 	
         nLinha := 1
@@ -317,7 +317,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120B",1,14,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 14)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 14)
 		axTextos := QbArTxt(cxTextos)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -345,7 +345,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120C",1,14,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 14)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 14)
 		axTextos := QbArTxt(cxTextos)
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -370,7 +370,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120D",1,12,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 12)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 12)
 		axTextos := QbArTxt(cxTextos)
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -395,7 +395,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120E",1,10,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 10)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 10)
 		axTextos := QbArTxt(cxTextos)
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -420,7 +420,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120H",1,8,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 		axTextos := QbArTxt(cxTextos)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -445,7 +445,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		axTextos := {}     
 		//Recupera texto da chave  
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120F",1,17,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 		axTextos := QbArTxt(cxTextos)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -471,11 +471,11 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
 		//Recupera texto da chave  
 		If cLayout =='F'
 			cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120G",1,13,"QKO",axTextos,.F.)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 13)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 13)
 			axTextos := QbArTxt(cxTextos)
 		Else
 			cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120G",1,17,"QKO",axTextos,.F.)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 			axTextos := QbArTxt(cxTextos)
 		Endif
         nLinha := 1
@@ -501,7 +501,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
         axTextos := {}     
 		//Recupera texto da chave       //CAUSA
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120J",1,8,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 		axTextos := QbArTxt(cxTextos)  
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -526,7 +526,7 @@ Do While !Eof() .and. QK6->QK6_PECA+QK6->QK6_REV == cPecaRev
          axTextos := {}     
 		//Recupera texto da chave  //MODOS DE FALHA
 		cxTextos := QO_Rectxt(QK6->QK6_CHAVE1,"QPPA120K",1,8,"QKO",axTextos,.F.)
-		cxTextos := QADIVFRA( QExclEnter(cxTextos), 8)
+		cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 8)
 		axTextos := QbArTxt(cxTextos)
         nLinha := 1
 		For nxCont := 1 To Len(axTextos)		
@@ -1053,7 +1053,7 @@ Return aRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QbArTxt(cTexto)
+Static Function QbArTxt(cTexto)
 
 Local nCr
 Local aTexto := {}

@@ -11,7 +11,7 @@ Termo de retirada de material
 @version P12.00
 */
 //-------------------------------------------------------------------
-Function MATR107()
+User Function MATR107()
 Local oReport
 Local oBreakSol
 Local oBreakNum
@@ -145,7 +145,7 @@ Retorna o Status da SA
 @param aLiasSCP - Query SCP
 /*/
 
-Function ScPStatus(aLiasSCP)
+Static Function ScPStatus(aLiasSCP)
 
 Local cRetorno := ""
 Local aRetCod  := {}

@@ -11,14 +11,14 @@ para o apanhe
 @since   17/10/06 - revisão 18/09/14
 /*/
 //-----------------------------------------------------------
-Function WMSR111(aLogAux)
+User Function WMSR111(aLogAux)
 Local oReport
 Private nOS := 2
 Private nTB := 1
 Private nED := 1
 Private aLogSld := aLogAux
 	If !SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR110()
+		Return U_WMSR110()
 	EndIf
 
 	If Type("aLogSld") != "A"

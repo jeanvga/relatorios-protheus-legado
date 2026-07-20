@@ -20,7 +20,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/ 
 
-Function TMKR027()
+User Function TMKR027()
 
 Local oReport	//Objeto relatorio TReport (Release 4)
 

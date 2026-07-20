@@ -11,7 +11,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR047()
+User Function TMKR047()
 	Local oReport	:= Nil				// Objeto Report
 	Local aArea 	:= GetArea()		// Salva a area 
 	Local aPDFields	:= {}

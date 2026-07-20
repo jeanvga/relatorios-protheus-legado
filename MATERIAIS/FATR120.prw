@@ -16,7 +16,7 @@ Relatório de Faturamento Real por Agrupador.
 @since   23/03/2015  
 /*/
 //-------------------------------------------------------------------
-Function FATR120()
+User Function FATR120()
 	Local oReport   := Nil
 	Local aPDFields	:= {}
 	If cPaisLoc == "BRA"
@@ -438,7 +438,7 @@ Static Function PrintReport( oReport )
 						cSQLInsert += " TB3_PROD	,TB3_QUANT,TB3_TOTAL,TB3_GRUPO, "
 						cSQLInsert += " TB3_GRDES,TB3_CC,TB3_ITEMCC,TB3_CLVL, "
 						cSQLInsert += " TB3_CONTA,TB3_PAIS,TB3_INSS,TB3_PIS, "
-						cSQLInsert += " TB3_COFINS,TB3_ISS )
+						cSQLInsert += " TB3_COFINS,TB3_ISS 
 						cSQLInsert += " VALUES "
 													
 					EndIf

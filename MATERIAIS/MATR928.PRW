@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Matr928()
+User Function Matr928()
 
 Local wnRel		:= ""
 Local cString	:= "SF3"
@@ -187,7 +187,7 @@ While !(cAlias)->(Eof())
 		Loop
 	EndIf
 
-	lRet	:=	VldMTR928(cAlias,lQuery,@cRD,cMVRDR928)
+	lRet	:=	U_VldMTR928(cAlias,lQuery,@cRD,cMVRDR928)
 	If !lRet
 		(cAlias)->(dbSkip())
 		Loop
@@ -350,7 +350,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function VldMTR928 (cAlias,lQuery,cRD,cMVRDR928)
+User Function VldMTR928 (cAlias,lQuery,cRD,cMVRDR928)
 
 Local lRet			:=	.T.
 	

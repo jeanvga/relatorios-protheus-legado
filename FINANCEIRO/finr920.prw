@@ -10,7 +10,7 @@ Relacao de titulos a pagar pendente liberacao.
 @version 12
 /*/
 //-----------------------------------------------------------------------
-Function Finr920()
+User Function Finr920()
 
 Local cDesc1		:= STR0001 //"Imprime relação de titulos a pagar mostrando quais "
 Local cDesc2		:= STR0002 //"titulos ja foram liberados ou que ainda estão "

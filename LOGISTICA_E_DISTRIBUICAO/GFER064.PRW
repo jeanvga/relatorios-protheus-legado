@@ -6,7 +6,7 @@
 @Since 15/10/2014
 @Version 1.0
 /*/ 
-Function GFER064()
+User Function GFER064()
 	Local oReport
 	Private cCmpnt     := "" // código do componente                        
 	Private cTipoValor := "" // Tipo do campo para comparação               
@@ -42,7 +42,7 @@ Static Function ReportDef()
 	Private cAli := ""
 	
 	oReport := TReport():New("GFER064","Relatório Comparativo entre Tarifas de Frete",;
-							    "GFER064A",{|oReport| Iif(GFR63VLPER("GFER064A",.F.),ReportPrint(oReport),oReport:CancelPrint())},"")
+							    "GFER064A",{|oReport| Iif(U_GFR63VLPER("GFER064A",.F.),ReportPrint(oReport),oReport:CancelPrint())},"")
 							    
 	oReport:SetLandscape()
 	oReport:HideParamPage()

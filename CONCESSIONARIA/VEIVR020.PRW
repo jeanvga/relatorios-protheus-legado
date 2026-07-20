@@ -19,7 +19,7 @@
 */
 #Include "protheus.ch"
 #Include "FileIO.ch"
-Function VEIVR020
+User Function VEIVR020
 
 Private aRotina := MenuDef()
 Private cCadastro := OemToAnsi(STR0003) //"Copia de Proposta de Venda de Veiculos"
@@ -55,7 +55,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION VR020COP()
+USER FUNCTION VR020COP()
 ////////////////////
 Local bCampo4		:= { |nCPO| Field(nCPO) }
 Local nCntFor := 0
@@ -195,7 +195,7 @@ Return
 */
 Static Function MenuDef()
 Local aRotina := {	{STR0001,"AxPesqui"		,0,1},; 		// Pesquisar
-					{OemToAnsi(STR0002), "VR020COP",0,2},; //"Emitir Copia"
+					{OemToAnsi(STR0002), "U_VR020COP",0,2},; //"Emitir Copia"
 					{STR0009,"VXA018LEG"	,0,4,2,.f.},;	// Legenda
 					{STR0010,"VXA018PESQ"	, 0, 1 }}		// Pesq.Avancada
 

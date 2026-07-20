@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */      
-Function MNTR755() 
+User Function MNTR755() 
 
 	Private 	nTGFILJAN := 0
 	Private 	nTGFILFEV := 0
@@ -80,7 +80,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR755IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR755IMP(lEND,WNREL,TITULO,TAMANHO) 
 	Local	nPETOTCARa := 0
 	Local	nPETOTMNTa := 0
 	Local	nPETOTFILa := 0
@@ -357,7 +357,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR755VAL() 
+Static Function MNTR755VAL() 
 
 	If !Empty(MV_PAR02) .AND. !Empty(MV_PAR03)
 		If MV_PAR02 > MV_PAR03
@@ -381,7 +381,7 @@ Return .t.
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function MNTR755TMP()
+Static Function MNTR755TMP()
 	cAliasQry := GetNextAlias()
 	cQuery := " SELECT TRH.TRH_FILIAL, TRH.TRH_DTACID, TRH.TRH_NUMSIN, TRH.TRH_VALGUI, TRH.TRH_VALANI "
 	cQuery += " FROM " + RetSqlName("TRH")+" TRH "
@@ -495,7 +495,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R755CAR(cCodSin)
+Static Function R755CAR(cCodSin)
 	Local cAliasQry
 	Local cQuery
 	Local nTotCarga := 0
@@ -536,7 +536,7 @@ Return nTotCarga
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R755MNT(cCodSin)
+Static Function R755MNT(cCodSin)
 	Local aOldArea := GetArea()
 	Local cAliasQry := GetNextAlias()
 	Local cQuery
@@ -595,7 +595,7 @@ Return nPrejuMNT
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R755Outros(cCodSin)
+Static Function R755Outros(cCodSin)
 	Local cAliasQry, cQuery
 	Local nSoma := 0
 
@@ -694,7 +694,7 @@ Return nSoma
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function MNR755FL(nOpc)
+User Function MNR755FL(nOpc)
 	Local cVERFL
 
 	cVERFL := Mv_Par02
@@ -732,7 +732,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR755ANO()
+Static Function MNTR755ANO()
 
 	cAno := AllTrim(Str(MV_PAR01))
 	If Len(cAno) != 4

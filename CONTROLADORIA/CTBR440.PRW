@@ -26,7 +26,7 @@ Static _aSelFil := NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR440(cCustoIni, cCustoFim, dDataIni, dDataFim, cMoeda, cSaldo,;
+User Function CTBR440(cCustoIni, cCustoFim, dDataIni, dDataFim, cMoeda, cSaldo,;
 			cBook, cContaIni, cContaFim, lItem, cItemIni, cItemFim, lCLVL,;
 			cCLVLIni, cCLVLFim,lSalLin,aSelFil)
 
@@ -1031,7 +1031,7 @@ Return (lDeixa)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TamCpoMask( cCodigo , cMascara )
+Static Function TamCpoMask( cCodigo , cMascara )
 Local nTamanho
 
 // codigo não informado pelo programador

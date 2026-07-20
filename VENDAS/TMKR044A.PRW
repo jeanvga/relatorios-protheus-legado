@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function TMKR044A(lEnd,wnrel,cString,nomeprog,Titulo,oExplorer,aEmpCont)
+User Function TMKR044A(lEnd,wnrel,cString,nomeprog,Titulo,oExplorer,aEmpCont)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Variaveis utilizadas para Impressao Do Cabecalho e Rodape    ³
@@ -35,16 +35,16 @@ Local cDescPro	:= ""		// Guarda o resultado da pesquisa na base de dados
 Local cDescOco	:= ""		// Guarda o resultado da pesquisa na base de dados
 Local cDescSol	:= ""		// Guarda o resultado da pesquisa na base de dados
 Local aLinhas	:= {}		// Guarda as linhas do campo memo que deverão ser impressas
-Local aUC_Operaca	:= TkSx3Box("UC_OPERACA")	// Busca as opcoes do campo no dicionario
-Local aUC_Status	:= TkSx3Box("UC_STATUS")	// Busca as opcoes do campo no dicionario
-Local aUD_Status	:= TkSx3Box("UD_STATUS")	// Busca as opcoes do campo no dicionario
-Local aUO_Atendim	:= TkSx3Box("UO_ATENDIM")	// Busca as opcoes do campo no dicionario
-Local aACD_Estac	:= TkSx3Box("ACD_ESTAC")	// Busca as opcoes do campo no dicionario
-Local aUZ_Tipo		:= TkSx3Box("UZ_TIPO")		// Busca as opcoes do campo no dicionario
-Local aUH_Bound		:= TkSx3Box("UH_BOUND")		// Busca as opcoes do campo no dicionario
-Local aUZ_Formato	:= TkSx3Box("UZ_FORMATO")	// Busca as opcoes do campo no dicionario
-Local aUZ_ArmResp	:= TkSx3Box("UZ_ARMRESP")	// Busca as opcoes do campo no dicionario
-Local aACD_TipExp	:= TkSx3Box("ACD_TIPEXP")	// Busca as opcoes do campo no dicionario
+Local aUC_Operaca	:= U_TkSx3Box("UC_OPERACA")	// Busca as opcoes do campo no dicionario
+Local aUC_Status	:= U_TkSx3Box("UC_STATUS")	// Busca as opcoes do campo no dicionario
+Local aUD_Status	:= U_TkSx3Box("UD_STATUS")	// Busca as opcoes do campo no dicionario
+Local aUO_Atendim	:= U_TkSx3Box("UO_ATENDIM")	// Busca as opcoes do campo no dicionario
+Local aACD_Estac	:= U_TkSx3Box("ACD_ESTAC")	// Busca as opcoes do campo no dicionario
+Local aUZ_Tipo		:= U_TkSx3Box("UZ_TIPO")		// Busca as opcoes do campo no dicionario
+Local aUH_Bound		:= U_TkSx3Box("UH_BOUND")		// Busca as opcoes do campo no dicionario
+Local aUZ_Formato	:= U_TkSx3Box("UZ_FORMATO")	// Busca as opcoes do campo no dicionario
+Local aUZ_ArmResp	:= U_TkSx3Box("UZ_ARMRESP")	// Busca as opcoes do campo no dicionario
+Local aACD_TipExp	:= U_TkSx3Box("ACD_TIPEXP")	// Busca as opcoes do campo no dicionario
 Local aArray		:= {}						// Array com os dados específicos
 Local aPDFields		:= {}
 
@@ -60,64 +60,64 @@ MsSeek(xFilial("SU5") + aEmpCont[1][3])
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Funcao que incrementa a linha e verifica a quebra de pagina³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay __PrtFatLine()
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay STR0001 //"D A D O S   D O   C O N T A T O"
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay __PrtFatLine()
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0002,25) //"Código do contato"
 @ nLi,PCol()+1	PSay PadR(SU5->U5_CODCONT,80)
 @ nLi,Limite/2	PSay PadR(STR0003,25) //"Nome do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_CONTAT,"U5_CONTAT"),80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0004,25) //"Endereço do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_END,"U5_END"),80)
 @ nLi,Limite/2	PSay PadR(STR0005,25) //"Bairro do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_BAIRRO,"U5_BAIRRO"),80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0006,25) //"Município do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_MUN,"U5_MUN"),80)
 @ nLi,Limite/2	PSay PadR(STR0007,25) //"CEP do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_CEP,"U5_CEP"),80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0008,25) //"UF do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_EST,"U5_EST"),80)
 @ nLi,Limite/2	PSay PadR(STR0009,25) //"DDD do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_DDD,"U5_DDD"),80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0010,25) //"Telefone Residencial"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_FONE,"U5_FONE"),80)
 @ nLi,Limite/2	PSay PadR(STR0011,25) //"Telefone Celular"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_CELULAR,"U5_CELULAR"),80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0012,25) //"Fax do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_FAX,"U5_FAX"),80)
 @ nLi,Limite/2	PSay PadR(STR0013,25) //"Telefone Comercial"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_FCOM1,"U5_FCOM1"),80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay PadR(STR0014,25) //"e-mail do contato"
 @ nLi,PCol()+1	PSay PadR(FATPDObfuscate(SU5->U5_EMAIL,"U5_EMAIL"),80)
 @ nLi,Limite/2	PSay PadR(STR0015,25) //"Home Page do contato"
 @ nLi,PCol()+1	PSay PadR(SU5->U5_URL,80)
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay __PrtThinLine()
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay STR0016 //"Entidade  Código  Nome                            Endereço                        Município             UF  CEP         Fone Cial        e-mail                          Home Page                       DDD"
 
-TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 @ nLi,000		PSay __PrtThinLine()
 
 DbSelectArea("AC8")
@@ -127,7 +127,7 @@ While	!Eof()								.AND.;
 		AC8->AC8_FILIAL == xFilial("AC8")	.AND.;
 		AC8->AC8_CODCON == SU5->U5_CODCONT
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR(AC8->AC8_ENTIDA,8)
 	@ nLi,PCol()+2	PSay PadR(AC8->AC8_CODENT,TkEntTam(AC8->AC8_ENTIDA)[1])
 	@ nLi,PCol()+2	PSay PadR(TkEntidade(AC8->AC8_ENTIDA, AC8->AC8_CODENT, 1,,.T.),30)		// Nome
@@ -154,10 +154,10 @@ EndIf
 If ValType(aArray) == "A" .And. Len(aArray) > 0
 	
 	// Atendimentos do contato
-	TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay __PrtFatLine()
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay STR0017 //"A T E N D I M E N T O S   D O   C O N T A T O"
 	
 	DbSelectArea("SUC")
@@ -165,10 +165,10 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 	For nJ := 1 to Len(aArray)
 		MsSeek(xFilial("SUC") + aArray[nJ][1])
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtFatLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0018,25) //"Código do Atendimento"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_CODIGO,6)
 		@ nLi,Limite/3	PSay PadR(STR0019,25) //"Data do Atendimento"
@@ -186,7 +186,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 			cDesc := STR0021 //"Não informado no atendimento..."
 		EndIf
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0002,25) //"Código do Contato"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_CODCONT,6)
 		@ nLi,Limite/3	PSay PadR(STR0003,25) //"Nome do Contato"
@@ -195,7 +195,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 		DbSelectArea("SX2")
 		DbSetOrder(1)
 		If MsSeek(SUC->UC_ENTIDAD)
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			@ nLi,000		PSay PadR(STR0022,25) //"Descrição da Entidade"
 			@ nLi,PCol()+1	PSay PadR(X2NOME(),46)
 			@ nLi,Limite/3	PSay PadR(STR0023,25) //"Nome da Empresa"
@@ -217,7 +217,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 			cDesc := STR0021 //"Não informado no atendimento..."
 		EndIf
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0024,25) //"Código do Operador"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_OPERADO,6)
 		@ nLi,Limite/3	PSay PadR(STR0025,25) //"Nome do Operador"
@@ -235,14 +235,14 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 		Else
 			cDesc := STR0021 //"Não informado no atendimento..."
 		EndIf	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0026,25) //"Código da Mídia"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_MIDIA,6)
 		@ nLi,Limite/3	PSay PadR(STR0027,25) //"Descrição da Mídia"
 		@ nLi,PCol()+1	PSay PadR(cDesc,118)
 		DbSelectArea("SUC")
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0028,25) //"Tipo da Ligação"
 		@ nLi,PCol()+1	PSay PadR(IIF(!Empty(SUC->UC_OPERACA),aUC_Operaca[Val(SUC->UC_OPERACA)],""),43)
 		@ nLi,Limite/3	PSay PadR(STR0029,25) //"Status do Atendimento"
@@ -259,7 +259,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 		Else
 			cDesc := STR0021 //"Não informado no atendimento..."
 		EndIf	                    
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0030,25) //"Código da Comunicação"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_TIPO,6)
 		@ nLi,Limite/3	PSay PadR(STR0031,25) //"Descrição da Comunicação"
@@ -277,7 +277,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 		Else
 			cDesc := STR0021 //"Não informado no atendimento..."
 		EndIf	                    
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0032,25) //"Código da Campanha"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_CODCAMP,6)
 		@ nLi,Limite/3	PSay PadR(STR0033,25) //"Descrição da Campanha"
@@ -285,27 +285,27 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 		DbSelectArea("SUC")
 	
 					
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0034,25) //"Data do Retorno"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_PENDENT,10)
 		@ nLi,Limite/3	PSay PadR(STR0035,25) //"Hora do Retorno"
 		@ nLi,PCol()+1	PSay PadR(SUC->UC_HRPEND,8)
 	
-		aLinhas := TkMemo(SUC->UC_CODOBS, 195)
+		aLinhas := U_TkMemo(SUC->UC_CODOBS, 195)
 		For nI := 1 to Len(aLinhas)
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			If nI == 1
 				@ nLi,000		PSay PadR(STR0036,25) //"Observação"
 			Endif
 			@ nLi,26 PSay aLinhas[nI]
 		Next nI
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000 PSay __PrtThinLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay PadR(STR0037, Limite) //"Item  Assunto                              Produto                         Ocorrência                      Ação                                                Responsável      Dt Ação     Status        Execução"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000 PSay __PrtThinLine()
 		
 		DbSelectArea("SUD")
@@ -368,7 +368,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 			
 			DbSelectArea("SUC")
 			
-			TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+			U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 			@ nLi,000		PSay PadR(SUD->UD_ITEM,4)
 			@ nLi,PCol()+2	PSay PadR(cDescAss,35)
 			@ nLi,PCol()+2	PSay PadR(cDescPro,30)
@@ -379,14 +379,14 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 			@ nLi,PCol()+2	PSay PadR(IIF(!Empty(SUD->UD_STATUS),aUD_Status[Val(SUD->UD_STATUS)],""),12)
 			@ nLi,PCol()+2	PSay PadR(SUD->UD_DTEXEC,10)
 			If !Empty(SUD->UD_OBS)
-				TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+				U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 				@ nLi,000		PSay PadR(STR0038,30) //"Observação do atendimento"
 				@ nLi,PCol()+1	PSay PadR(SUD->UD_OBS,190)
 			Endif
 			If !Empty(SUD->UD_CODEXEC)
-				aLinhas := TkMemo(SUD->UD_CODEXEC, 190)
+				aLinhas := U_TkMemo(SUD->UD_CODEXEC, 190)
 				For nI := 1 to Len(aLinhas)
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					If nI == 1
 						@ nLi,000 PSay PadR(STR0039,30) //"Complemento da execução"
 					Endif
@@ -397,7 +397,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 			DbSelectArea("SUD")
 			DbSkip()
 		End
-		TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		
 	Next nJ
 Endif
@@ -412,10 +412,10 @@ EndIf
 If ValType(aArray) == "A" .And. Len(aArray) > 0
 	
 	// Campanha do contato
-	TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,nMax+1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay __PrtFatLine()
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay STR0040 //"C A M P A N H A S   D O   C O N T A T O"
 	
 	DbSelectArea("SUO")
@@ -423,52 +423,52 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 	For nJ := 1 to Len(aArray)
 		MsSeek(xFilial("SUO") + aArray[nJ][1])
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtFatLine()
 	
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0041 + Alltrim(SUO->UO_CODCAMP) //"Campanha               : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0042 + SUO->UO_DESC //"Título                 : "
 		@ nLi,110	PSAY STR0043 + SUO->UO_OBJETIV //"Objetivo               : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0044 + DTOC(SUO->UO_DTINI ) //"Data Inicial           : "
 		@ nLi,110	PSAY STR0045 + DTOC(SUO->UO_DTFIM ) //"Data Final             : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0046 + SUO->UO_TIPO + " - " + Iif(SUO->UO_TIPO == "2",STR0047,STR0048) //"Tipo                   : "###"Ativo"###"Receptivo"
 		@ nLi,110	PSay STR0049 + IIF(!Empty(SUO->UO_ATENDIM),aUO_Atendim[Val(SUO->UO_ATENDIM)],"") //"Atendimento            : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0050 + SUO->UO_PUBALVO //"Publico Alvo           : "
 		@ nLi,110	PSAY STR0051 + Alltrim(Posicione("SX5",1,xFilial("SX5") + "T6" + SUO->UO_PUBALVO,"X5DESCRI()")) //"Descrição              : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0052 + FATPDObfuscate(SUO->UO_RESP,"UO_RESP") //"Responsável            : "
 		@ nLi,110	PSAY STR0053 + FATPDObfuscate(SUO->UO_COORDEN,"UO_COORDEN") //"Coordenador            : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0054 + SUO->UO_DEPTO //"Departamento           : "
 		@ nLi,110	PSAY STR0055 + AllTrim(Transform(SUO->UO_META     ,PesqPict("SUO","UO_META"))) //"Meta de Contato        : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0056 + AllTrim(Transform(SUO->UO_METAOP   ,PesqPict("SUO","UO_METAOP"))) //"Meta por Operador      : "
 		@ nLi,110	PSAY STR0057 + AllTrim(Transform(SUO->UO_CUSTO    ,PesqPict("SUO","UO_CUSTO"))) //"Custo                  : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0058 + AllTrim(Transform(SUO->UO_PREVEND   ,PesqPict("SUO","UO_PREVEND"))) //"ROI                    : "
 		@ nLi,110	PSAY STR0059 + AllTrim(Transform(SUO->UO_RETORNO   ,PesqPict("SUO","UO_RETORNO"))) //"%ROI                   : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0060 + AllTrim(Transform(SUO->UO_PRELEAD   ,PesqPict("SUO","UO_PRELEAD"))) //"Novos Leads Previstos  : "
 		@ nLi,110	PSAY STR0061 + AllTrim(Transform(SUO->UO_TOTSUC    ,PesqPict("SUO","UO_TOTSUC"))) //"% Sucesso              : "
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000	PSAY STR0062 + AllTrim(Transform(SUO->UO_TOTFRA    ,PesqPict("SUO","UO_TOTFRA"))) //"% Fracasso             : "
 		
-		TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nli,000 PSAY  __PrtFATLine()
 		
 		DbSelectArea("SUW")
@@ -487,27 +487,27 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 				DbSetOrder(1)
 				If DbSeek(xFilial("SUZ") + SUW->UW_CODSCRI)
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0063 + SUZ->UZ_CODSCRI //"Script                 : "
 					@ nLi,110	PSAY STR0042 + SUZ->UZ_DESC //"Título                 : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0064 + SUZ->UZ_TEMPO //"Tempo Médio Atendimento: "
 					@ nLi,110	PSay STR0065 + IIF(!Empty(SUZ->UZ_TIPO),aUZ_Tipo[Val(SUZ->UZ_TIPO)],"") //"Tipo de Atendimento    : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,005	PSay STR0066 + IIF(!Empty(SUZ->UZ_FORMATO),aUZ_Formato[Val(SUZ->UZ_FORMATO)],"") //"Formato                : "
 					@ nLi,110	PSay STR0067 + IIF(!Empty(SUZ->UZ_ARMRESP),aUZ_ArmResp[Val(SUZ->UZ_ARMRESP)],"") //"Armazena Resposta      : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0068 + AllTrim(Transform( SUZ->UZ_SCORMIN  ,PesqPict("SUZ","UZ_SCORMIN"))) //"Score Minimo           : "
 					@ nLi,110	PSAY STR0069 + SUZ->UZ_PROCMIN + " - " + SubStr(Posicione("SX5",1,xFilial("SX5") + "E3" + SUZ->UZ_PROCMIN,"X5DESCRI()"),1,40) //"Ação para score Minimo : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0070 + AllTrim(Transform( SUZ->UZ_SCORMAX  ,PesqPict("SUZ","UZ_SCORMAX"))) //"Score Maximo           : "
 					@ nLi,110	PSAY STR0071 + SUZ->UZ_PROCMAX + " - " + SubStr(Posicione("SX5",1,xFilial("SX5") + "E3" + SUZ->UZ_PROCMAX,"X5DESCRI()"),1,40) //"Ação para score Maximo : "
 					
-					TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,000 PSAY  __PrtFATLine()
 					
 				EndIf
@@ -522,15 +522,15 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 				DbSetOrder(1)
 				If DbSeek(xFilial("SUH") + SUW->UW_MIDIA)
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0072 + SUH->UH_MIDIA //"Mídia                  : "
 					@ nli,110 	PSAY STR0051 + SUH->UH_DESC //"Descrição              : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0046 + Posicione("SX5",1,xFilial("SX5")+"T4"+SUH->UH_TIPO ,"X5_DESCRI") //"Tipo                   : "
 					@ nLi,110	PSay STR0073 + IIF(!Empty(SUH->UH_BOUND),aUH_Bound[Val(SUH->UH_BOUND)],"") //"Tipo de Ligação        : "
 					
-					TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,000 PSAY  __PrtFATLine()
 	
 				EndIf
@@ -545,16 +545,16 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 				DbSetOrder(1)
 				If DbSeek(xFilial("SB1") + SUW->UW_PRODUTO)
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0074 + SB1->B1_COD //"Produto                : "
 					@ nli,110 	PSAY STR0051 + SB1->B1_DESC //"Descrição              : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 	PSAY STR0046 + Posicione("SX5",1,xFilial("SX5")+"02"+SB1->B1_TIPO ,"X5_DESCRI") //"Tipo                   : "
 					@ nli,110 	PSAY STR0075 + SB1->B1_UM //"Unidade                : "
 				EndIf
 				
-				TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+				U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 				@ nli,000 PSAY  __PrtFATLine()
 			Endif
 			
@@ -567,50 +567,50 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 				DbSetOrder(1)
 				If DbSeek(xFilial("ACD") + SUW->UW_CODEVE)
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,005	PSAY STR0076 + AllTrim(ACD->ACD_CODIGO) //"Evento                 : "
 					@ nLi,110	PSAY STR0051 + AllTrim(ACD->ACD_DESC) PICTURE PesqPict("ACD","ACD_DESC") //"Descrição              : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,005	PSAY STR0077 + AllTrim(ACD->ACD_TEMA) PICTURE PesqPict("ACD","ACD_TEMA") //"Tema                   : "
 					@ nLi,110	PSay STR0078 + IIF(!Empty(ACD->ACD_TIPEXP),aACD_TipExp[Val(ACD->ACD_TIPEXP)],"") //"Exposição              : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,005	PSAY STR0079 + Alltrim(If(ACD->ACD_GRATUI = "1",STR0080,STR0081)) //"Gratuito               : "###"Sim"###"Não"
 					@ nLi,110	PSAY STR0082 + TRANSFORM(ACD->ACD_PRECO, PesqPict("ACD","ACD_PRECO")) //"Preço                  : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,005	PSAY STR0083 + Alltrim(ACD->ACD_LOCAL)  PICTURE PesqPict("ACD","ACD_LOCAL") //"Local                  : "
 					@ nLi,110	PSAY STR0084 + AllTrim(ACD->ACD_END) PICTURE PesqPict("ACD","ACD_END") //"Endereço               : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005	PSAY STR0085 + Alltrim(ACD->ACD_MUN) PICTURE PesqPict("ACD","ACD_MUN") //"Município              : "
 					@ nli,110	PSAY STR0086 + AllTrim(ACD->ACD_EST) PICTURE PesqPict("ACD","ACD_EST") //"Estado                 : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005	PSAY STR0087 + AllTrim(ACD->ACD_PAIS) PICTURE PesqPict("ACD","ACD_PAIS") //"País                   : "
 					@ nli,110	PSAY STR0088 + AllTrim(ACD->ACD_TEL) PICTURE PesqPict("ACD","ACD_TEL") //"Telefone               : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005	PSAY STR0089 + AllTrim(ACD->ACD_HPAGE) PICTURE PesqPict("ACD","ACD_HPAGE") //"Home Page              : "
 					@ nli,110	PSAY STR0090 + AllTrim(ACD->ACD_EMAIL) PICTURE PesqPict("ACD","ACD_EMAIL") //"E-mail                 : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005	PSAY STR0091 + TRANSFORM(ACD->ACD_DTINI,PesqPict("ACD","ACD_DTINI")) //"Data Inicio            : "
 					@ nli,110	PSAY STR0092 + TRANSFORM(ACD->ACD_DTFIM,PesqPict("ACD","ACD_DTFIM")) //"Data Termino           : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005	PSAY STR0093 + TRANSFORM(ACD->ACD_HRINI,PesqPict("ACD","ACD_HRINI")) //"Hora Inicio            : "
 					@ nli,110	PSAY STR0094 + TRANSFORM(ACD->ACD_HRFIM,PesqPict("ACD","ACD_HRFIM")) //"Hora Termino           : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nLi,005	PSay STR0095 + IIF(!Empty(ACD->ACD_ESTAC),aACD_Estac[Val(ACD->ACD_ESTAC)],"") //"Estacionamento         : "
 					@ nli,110	PSAY STR0084 + AllTrim(ACD->ACD_ENDEST)PICTURE PesqPict("ACD","ACD_ENDEST") //"Endereço               : "
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005 PSAY  __PrtThinLine()
 					
-					TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,005	PSAY STR0096 //"Grade                Tema                                       Hr.Ini Hr.Fim Data      Sala         Palestrante                     Empresa"
 					
 					DbSelectArea("ACE")
@@ -620,7 +620,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 							ACE->ACE_FILIAL == xFilial("ACE") 	.AND.;
 							ACE->ACE_CODIGO == ACD->ACD_CODIGO
 						
-						TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+						U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 						@ nli,005 PSAY AllTrim(ACE->ACE_GRADE )PICTURE PesqPict("ACE","ACE_GRADE" )	//GRADE
 						@ nli,032 PSAY AllTrim(ACE->ACE_TEMA  )PICTURE PesqPict("ACE","ACE_TEMA"  )	//TEMA
 						@ nli,074 PSAY AllTrim(ACE->ACE_HRINI )PICTURE PesqPict("ACE","ACE_HRINI" )	//HORA INICIAL
@@ -634,7 +634,7 @@ If ValType(aArray) == "A" .And. Len(aArray) > 0
 						DbSkip()
 					End
 					
-					TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+					U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 					@ nli,010 PSAY  __PrtThinLine()
 				Endif
 			Endif

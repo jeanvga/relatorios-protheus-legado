@@ -9,7 +9,7 @@ Kardex p/ Lote Sobre o D13
 @version 1.0
 /*/
 //------------------------------------------------------------
-Function WMSR456()
+User Function WMSR456()
 Local oReport
 	// Permite efetuar validações, apresentar mensagem e abortar o programa quando desejado
 	If !WMSChkPrg(FunName(),"3")

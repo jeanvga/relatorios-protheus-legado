@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTBR590()
+User Function CTBR590()
 
 Local nGetQtVis		:= 0
 Local cGetMoeda		:= CriaVar("CTO_MOEDA",.F.)
@@ -356,7 +356,7 @@ aAdd(aHdVisoes, {;
 		"@!"						 							,;	// 03 - Picture
 		TamSX3("CTN_CODIGO")[1]	   							,;	// 04 - Tamanho
 		TamSX3("CTN_CODIGO")[2]			  					,;	// 05 - Decimal
-		'EXISTCPO("CTN",CLIVRO,1) .And. CTR590Dsc()'		,;	// 06 - Valid
+		'EXISTCPO("CTN",CLIVRO,1) .And. U_CTR590Dsc()'		,;	// 06 - Valid
 		""			  					 						,;	// 07 - Usado
 		"C"			 				   						 	,;	// 08 - Tipo
 		"CTN"	 					  							,;	// 09 - F3
@@ -1114,7 +1114,7 @@ Return aPeriodos
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTR590Dsc()
+User Function CTR590Dsc()
 Local lRet		:= .T.
 
 GDFIELDPUT("CDSCLIV",Alltrim(GETADVFVAL("CTN", "CTN_DESC", XFILIAL("CTN")+GDFIELDGET("CLIVRO",,.T.), 1, "" )))

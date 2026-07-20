@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß           
 */
-Function MATR905()
+User Function MATR905()
 Local   oReport
 
 If TRepInUse()
@@ -26,7 +26,7 @@ If TRepInUse()
 	oReport:= ReportDef()
 	oReport:PrintDialog()
 Else
-	MATR905R3()
+	U_MATR905R3()
 EndIf
 
 Return NIL
@@ -252,7 +252,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MATR905R3()
+User Function MATR905R3()
 
 LOCAL titulo  := STR0001 //"Relacao de Ferramentas"
 LOCAL cString := "SH4"

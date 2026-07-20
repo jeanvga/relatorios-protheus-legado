@@ -13,7 +13,7 @@
 @version	P12   
 /*/
 //------------------------------------------------------------------------------
-Function TECR170()
+User Function TECR170()
 
 Local oReport	//Objeto relatorio TReport
 Local cPerg := "TECR170"
@@ -210,7 +210,7 @@ Função que pertence a consulta especifica SA1SUS.
 @return lRet
 /*/
 //-------------------------------------------------------------------
-Function Rt170F3Ent(lPerg)
+Static Function Rt170F3Ent(lPerg)
 Local lRet		:= .T.
 Local aArea		:= GetArea()
 Local cEnt		:= ""
@@ -245,7 +245,7 @@ Função que retorna conteudo da consulta especifica SA1SUS.
 @return cCodigo
 /*/
 //-------------------------------------------------------------------
-Function Rt170RtEnt(lPerg)
+Static Function Rt170RtEnt(lPerg)
 Local cCodigo	:= ""
 Local cEnt 		:= ""
 Default lPerg 	:= .F.

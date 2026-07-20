@@ -24,7 +24,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function FATR600(cTemplate)
+User Function FATR600(cTemplate)
 
 Local aArea			:= GetArea()						//Guarda area atual
 Local cPais			:= Criavar("AG4_PAIS")				//Pais selecionado
@@ -1034,7 +1034,7 @@ Return(lRet)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function R600TWrd()
+Static Function R600TWrd()
 
 Local lTempWord 	:= SuperGetMv("MV_TEMPWRD",,.T.)   	//Cria um template para proposta comercial.
 Local cPathDot 		:= ' '   								//Caminho onde se encontra os dots salvos no servidor
@@ -1387,7 +1387,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function R600ImpPDF()
+Static Function R600ImpPDF()
 Local lRetorno	:= .F.
 Local cTipImp	:= M->AD1_PROVEN		
 
@@ -1417,7 +1417,7 @@ Return(lRetorno)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ConvPDF(hWord,cPathFinal,cNomeWord,cRevisao)
+Static Function ConvPDF(hWord,cPathFinal,cNomeWord,cRevisao)
 
 Default cRevisao	:= ""
 
@@ -1466,7 +1466,7 @@ caso ao contrario, posiciona diretamente na AG1.
 @version	12.1.6
 /*/
 //------------------------------------------------------------------------------
-Function r600Agrp()
+Static Function r600Agrp()
 Local 	cQuery 		:= ""
 Local 	 lRet       := .F.
 Local   aCampos     := {}
@@ -1549,7 +1549,7 @@ Retorno da consulta específica Regras Comerciais x Dots (AZ1)
 @version	12.1.6
 /*/
 //------------------------------------------------------------------------------
-Function r600RetGr() 
+Static Function r600RetGr() 
 
 Return cR600Agrp
 
@@ -1573,7 +1573,7 @@ Posiciona o modelo .DOT  na tabela AG1 - Se existir cadastrado Regras Comerciais
 @version	12.1.6
 /*/
 //------------------------------------------------------------------------------
-Function r600Posic(cCodigo,oGet1,cDescri) 
+Static Function r600Posic(cCodigo,oGet1,cDescri) 
 Local 	cQuery 	:= ""
 Local   lRet    := .T.
 Local  nCount   := 0

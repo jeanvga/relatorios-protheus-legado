@@ -21,7 +21,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbR070()     
+User Function CtbR070()     
 
 PRIVATE titulo		:= "" 
 PRIVATE nomeprog	:= "CTBR070"
@@ -30,7 +30,7 @@ PRIVATE cPerg		:= "CTR070"
 PRIVATE cMVFil		:= IIF(cPaisLoc == "CHI","MV_PAR25","MV_PAR23")		       
 PRIVATE cPaisLoc	:= GetMv("MV_PAISLOC")
 
-	CTBR070R4()
+	U_CTBR070R4()
 
 Return
 
@@ -49,7 +49,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR070R4()         
+User Function CTBR070R4()         
                    
 Local lGetFil	:= .F.
 Local aArea 	:= GetArea()
@@ -963,7 +963,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr070Skip(cAlias,lAllSL)
+Static Function Ctr070Skip(cAlias,lAllSL)
            
 DEFAULT cAlias := "CT2"
 DEFAULT lAllSL := .F.
@@ -1026,7 +1026,7 @@ Return .F.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr070CT1(cCodCT1)
+Static Function Ctr070CT1(cCodCT1)
 Local aSaveArea := GetArea()
 
 If mv_par08 = 2	
@@ -1058,7 +1058,7 @@ Return cCodCT1
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr070Ctt(cCc)
+Static Function Ctr070Ctt(cCc)
 
 Local aSaveArea := GetArea()
 
@@ -1092,7 +1092,7 @@ Return cCC
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr070Ctd(cItem)
+Static Function Ctr070Ctd(cItem)
 
 Local aSaveArea := GetArea()
 
@@ -1126,7 +1126,7 @@ Return cItem
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr070Cth(cClVl)
+Static Function Ctr070Cth(cClVl)
 
 Local aSaveArea := GetArea()
 

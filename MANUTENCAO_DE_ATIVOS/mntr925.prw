@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */      
-Function MNTR925()  
+User Function MNTR925()  
 	Private cAliasQry  := GetNextAlias()
 	Private lnRegistro := .F.
 
@@ -72,7 +72,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR925IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR925IMP(lEND,WNREL,TITULO,TAMANHO) 
 	Local nI
 	Private cRODATXT := ""
 	Private nCNTIMPR := 0     
@@ -135,7 +135,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function MNTR925TMP()
+Static Function MNTR925TMP()
 	lnRegistro := .F.
 
 	cQuery := " SELECT TS6.TS6_FORNEC, TS6.TS6_LOJA, TS6.TS6_FILIAL, TS6.TS6_SERVIC, "
@@ -189,7 +189,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R925PFORNE()
+Static Function R925PFORNE()
 	Local cQ_FORNEC := ""
 	Local cQ_LOJA   := "" 
 	Local nq_TTFORNEC  := 0
@@ -318,7 +318,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function R925PSERVI()
+Static Function R925PSERVI()
 	Local cQ_SERVIC := ""
 	Local nq_SERVIC := 0
 	Local nG_TOTAL  := 0

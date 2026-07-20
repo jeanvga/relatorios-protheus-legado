@@ -23,7 +23,7 @@ Static lQLTDispSVR := NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */     
-Function Qipr060()
+User Function Qipr060()
 Local oReport	
 
 Private  __cPRODUTO := CriaVar("QP6_PRODUT") //Codigo do Produto, quando a Especificacao for em Grupo      
@@ -39,7 +39,7 @@ If  TRepInUse()
 	oReport := ReportDef()
  	oReport:PrintDialog()
 Else
-	Qipr060R3()
+	U_Qipr060R3()
 EndIf       
 
 Return
@@ -929,7 +929,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */    
-Function Qipr060R3()
+User Function Qipr060R3()
 
 // ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 // ³ Par„metros para a fun‡„o SetPrint () ³

@@ -14,7 +14,7 @@ Static cAutoPerg := "ATR090"
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function TECR090()
+User Function TECR090()
 Private aPergs      := {}
 Private cRetSX1		:= ""
 Private titulo		:= STR0001 //"Relat髍io de Contrato de Servi鏾s"

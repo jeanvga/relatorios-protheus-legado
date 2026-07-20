@@ -15,7 +15,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌*/
 
-Function TMSRR10()
+User Function TMSRR10()
 Local cDesc1  		:= STR0001		//-- "Mercadoria em poder de redespachante"
 Local cDesc2  		:= ""
 Local cDesc3  		:= ""

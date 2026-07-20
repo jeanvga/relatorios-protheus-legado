@@ -11,7 +11,7 @@ Imprime relacao de cargas reprocessadas por filial.
 /*/
 //-------------------------------------------------------------------
 
-Function TMSR240()
+User Function TMSR240()
 
 Local oReport
 Local aArea := GetArea()

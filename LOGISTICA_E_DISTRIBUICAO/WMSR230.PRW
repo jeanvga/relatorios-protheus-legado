@@ -10,7 +10,7 @@ Reabastecimento
 @since   18/10/2006
 /*/
 //----------------------------------------------------------
-Function WMSR230()
+User Function WMSR230()
 Local cMensagem := ""
 	cMensagem := "Rotina descontinuada."+CRLF
 	cMensagem += "Para emitir a listagem de movimentos de reabastecmento pendentes"+CRLF

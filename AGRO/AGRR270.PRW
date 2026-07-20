@@ -21,7 +21,7 @@ Static oArqTemp := Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function AGRR270()
+User Function AGRR270()
 	Local cDesc1        := "Este programa tem como objetivo imprimir relatorio "
 	Local cDesc2        := "de acordo com os parametros informados pelo usuario."
 	Local cDesc3        := "Totalizador por Cliente"

@@ -14,7 +14,7 @@ Relatorio que formaliza a liberacao para pagamento de um titulo a pagar.
 /*/
 //-------------------------------------------------------------------
 
-Function FINR585()
+User Function FINR585()
 
 	Local oReport	:= Nil
 
@@ -174,7 +174,7 @@ Static Function PrintReport(oReport)
 		cQuery += 	" AND SE2.E2_DATACAN = '" + cDtCan + "' "
 
 	ElseIf cStatus == 3 //Cancelados
-		cQuery += 	" AND SE2.E2_SALDO >= 0
+		cQuery += 	" AND SE2.E2_SALDO >= 
 		cQuery += 	" AND SE2.E2_DATACAN != '" + cDtCan + "' "
 	EndIf
 

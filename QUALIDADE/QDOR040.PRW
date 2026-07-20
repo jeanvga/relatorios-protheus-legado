@@ -19,7 +19,7 @@ Static lQLTDispSVR := NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                            
-Function QDOR040()
+User Function QDOR040()
 Local oReport := ReportDef()
 
 lQLTDispSVR := Iif(lQLTDispSVR == Nil, FindFunction("QLTDispSVR"), lQLTDispSVR)
@@ -111,7 +111,7 @@ QDG->(DbSetOrder(1))
 
 MakeAdvplExpr("QDR040")
 
-cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'"
+cFiltro:= 'QDH_FILIAL == "'+xFilial("QDH")+'
 cFiltro+= ' .AND. QDH_STATUS == "L  "'
 cFiltro+= ' .AND. QDH_CANCEL <> "S" .AND. QDH_OBSOL <> "S"'
 cFiltro+= ' .AND. QDH_CODTP >= "'+mv_par01+'" .AND. QDH_CODTP <= "'+mv_par02+'"'

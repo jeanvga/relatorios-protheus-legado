@@ -13,7 +13,7 @@ Relatório de Ocupação de Veículos por Romaneio,
 Mostra o aproveitamento da capacidade dos veículos por Romaneio
 
 -------------------------------------------------------------*/
-Function GFER150()
+User Function GFER150()
 	Local oReport
 	Local aArea := GetArea()
 

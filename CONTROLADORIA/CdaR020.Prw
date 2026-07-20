@@ -19,7 +19,7 @@ Static lFWCodFil := FindFunction("FWCodFil")
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function CDAR020()
+User Function CDAR020()
 
 
 Local nLin       := 80

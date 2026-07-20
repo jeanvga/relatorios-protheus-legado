@@ -9,10 +9,10 @@ Geração e impressão do mapa de separação embalado
 @since   03/05/06 - revisão 17/09/14
 /*/
 //-----------------------------------------------------------
-Function WmsR371()
+User Function WmsR371()
 Local oReport
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
-		Return WmsR370()
+		Return U_WmsR370()
 	EndIf
 	// Interface de impressão
 	oReport := ReportDef()
@@ -44,7 +44,7 @@ Local aTamConv   := TamSx3("B1_CONV")
 	If WmsX312118("D0T","D0T_DESUNI",.T.)
 		TRCell():New(oSection1,'D0T_DESUNI','D0T',/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 	EndIf
-	TRCell():New(oSection1,'DA3_PLACA' ,'DA3', STR0028  ,/*Picture*/,/*Tamanho*/,/*lPixel*/,  {|| W381Placa()             }  ) // Placa do Veiculo
+	TRCell():New(oSection1,'DA3_PLACA' ,'DA3', STR0028  ,/*Picture*/,/*Tamanho*/,/*lPixel*/,  {|| U_W381Placa()             }  ) // Placa do Veiculo
 	TRCell():New(oSection1,'D12_CLIFOR','D12', STR0019  ,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 	TRCell():New(oSection1,'D12_LOJA'  ,'D12',/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 
@@ -166,7 +166,7 @@ Local bSeekQry  := {||.T.}
 
 		// Busca código e descrição do unitizador
 		If WmsArmUnit((cAliasRel)->D12_LOCORI)
-			W381DesUni((cAliasRel)->D12_LOCORI,(cAliasRel)->D12_ENDORI,(cAliasRel)->D12_PRODUT,@cCodUni,@cDesUni)
+			U_W381DesUni((cAliasRel)->D12_LOCORI,(cAliasRel)->D12_ENDORI,(cAliasRel)->D12_PRODUT,@cCodUni,@cDesUni)
 		EndIf
 
 		oSection1:Init()

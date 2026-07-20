@@ -21,7 +21,7 @@
 цддддддддддддеддддддддеддддддедддддддддддддддддддддддддддддддддддддддддд╢
 ЁMauricio T. Ё24/07/14ЁTQDQ59ЁInclusao no Repositorio e no Projeto PontoЁ
 юддддддддддддаддддддддаддддддадддддддддддддддддддддддддддддддддддддддддды*/
-Function PONR200()
+User Function PONR200()
 
 Local aArea		:= GetArea()
 Local aOrd		:= {}

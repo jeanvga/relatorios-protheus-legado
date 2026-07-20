@@ -27,7 +27,7 @@ Return "007162_1"
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR430
+User Function OFIOR430
 	Private aReturn := { "", 1, "", 2, 2, 1, "", 1 } //"Zebrado"###"Administracao"
 	Private cPerg   := "OFR430"
 	Private cTitulo := STR0003 // Contagem Fisica

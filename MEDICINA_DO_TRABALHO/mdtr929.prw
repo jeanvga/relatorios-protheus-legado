@@ -14,7 +14,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 /*/
-Function MDTR929( cCodMandato, lImp, cCliente, cLoja, lUsaPt, cArquivo )
+User Function MDTR929( cCodMandato, lImp, cCliente, cLoja, lUsaPt, cArquivo )
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()

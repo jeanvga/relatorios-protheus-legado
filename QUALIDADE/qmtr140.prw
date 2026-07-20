@@ -28,7 +28,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Qmtr140()
+User Function Qmtr140()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define variaveis                                             ³
@@ -263,7 +263,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140IMP()
+Static Function R140IMP()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -430,7 +430,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MtR140Imp( lEnd, wnRel, cString, nTxtFin,;
+Static Function MtR140Imp( lEnd, wnRel, cString, nTxtFin,;
 						  nInfCom, nInfCIn, nIncs, nIOBS, nILaudo, nIitb, nImpH)
 
 Local Tamanho		:= " "
@@ -1434,7 +1434,7 @@ While ! Eof()
 				cPonto  := " "
 				For nCntFor2 := 1 to len(aMedicoes[nCntFor,nPosIns])
 					If li > 55
-						R030Cab()
+						U_R030Cab()
 						li++
 						lCab := .t.
 					EndIf
@@ -1737,7 +1737,7 @@ While ! Eof()
 							lCab := .t.
 						EndIf
 						If lCab
-							CabNaoConf() // Imprime cabecalho de Nao Conformidade
+							U_CabNaoConf() // Imprime cabecalho de Nao Conformidade
 							lCab := .f.
 							If li > 55
 								R140Cab()
@@ -1762,7 +1762,7 @@ While ! Eof()
 						@ li  ,053 PSAY "|"
 						@ li  ,055 PSAY aMedicoes[nCntFor,nPosNco,nCntFor2,2]
 						@ li  ,096 PSAY "|"
-					 	@ li  ,099 PSAY  LTrim(MTR030QNC(nCntFor,nPosNco,nCntFor2))
+					 	@ li  ,099 PSAY  LTrim(U_MTR030QNC(nCntFor,nPosNco,nCntFor2))
 						@ li  ,131 PSAY "|"
 
 						li++
@@ -1785,14 +1785,14 @@ While ! Eof()
 		If nIItb == 1
 			li+= 2
 			If li > 53
-				r030Cab()
+				U_r030Cab()
 				li+= 2
 			EndIf
 			nCnt := ( 120 - Len(STR0139)) / 2 //Legenda Incerteza do Tipo B
 			@ li,4 PSAY repl("=",112)
 			li++
 			If li > 53
-				r030Cab()
+				U_r030Cab()
 				li+= 2
 			EndIf
 			@ li,4 PSAY "|"
@@ -1800,7 +1800,7 @@ While ! Eof()
 			@ li,115 PSAY "|"
 			li++
 			If li > 53
-				r030Cab()
+				U_r030Cab()
 				li+= 2
 			EndIf
 				
@@ -1808,7 +1808,7 @@ While ! Eof()
 
 			li++
 			If li > 53
-				r030Cab()
+				U_r030Cab()
 				li+= 2
 			EndIf
 
@@ -1822,7 +1822,7 @@ While ! Eof()
 				If !Empty(aItbBox[nx][1])
 					li++            
 					If li > 53
-						r030Cab()
+						U_r030Cab()
 						li+= 2
 					EndIf
 					@ li,4 PSAY "|"
@@ -2037,7 +2037,7 @@ MS_FLUSH()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140CAB()
+Static Function R140CAB()
 
 Local Tamanho := " "
 
@@ -2101,7 +2101,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMR140ImTP(cChaveQMR)
+Static Function QMR140ImTP(cChaveQMR)
 Local lMalha := .F.
 Local aArray 
 Local cInsEsc
@@ -2252,7 +2252,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMR140IPad()
+Static Function QMR140IPad()
 Local lImpCabec := .T.
 Local cTipTol := "1"
 Local cDesc_Labor := ""
@@ -2558,7 +2558,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMR140ICC()
+Static Function QMR140ICC()
 
 li+=1
 @ li,004 PSAY Repl("=",129)
@@ -2605,7 +2605,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMR140IIns(cChaveQM6)
+Static Function QMR140IIns(cChaveQM6)
 Local ni := 1
 
 If cChaveQM6 <> xFilial() + TRB_INSTR + Inverte(TRB_REVINS)
@@ -2953,7 +2953,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMR140Man(cInstrAnt)
+Static Function QMR140Man(cInstrAnt)
 Local lImpCab := .F.
 Local Tamanho := ""
 dbSelectArea("QME")
@@ -3002,7 +3002,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QMR140CabM()
+Static Function QMR140CabM()
 
 li+=2
 @ li,004 PSAY repl("-",52)+">>  " + OemToAnsi(STR0131) +; // "Manutencoes"
@@ -3050,7 +3050,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR140CInc(cText,nLin)
+Static Function MTR140CInc(cText,nLin)
 
 Local nOrd := 0
 Local cDesv := Padc(STR0087,10)
@@ -3154,7 +3154,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR140CEsp(nLin,nCntForM)
+Static Function MTR140CEsp(nLin,nCntForM)
 
 
 
@@ -3227,7 +3227,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR140Carg(aRelResu)
+Static Function MTR140Carg(aRelResu)
 
 Local   nRelResu
 Local   nCntFor2 := 1
@@ -3369,7 +3369,7 @@ Return(aResult)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140NumCol(nCntFor)
+Static Function R140NumCol(nCntFor)
 
 Local nTotCol := 1
 
@@ -3406,7 +3406,7 @@ Return(nTotCol)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140Dif(nVal,nLin,nMin,nMax)
+Static Function R140Dif(nVal,nLin,nMin,nMax)
 
 Local nValor    := 0
 Local nRegistro := QM9->(recno())
@@ -3461,7 +3461,7 @@ return(nValor)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140PerDif(nVal,nLin,nMin,nMax)
+Static Function R140PerDif(nVal,nLin,nMin,nMax)
 
 Local nValor := 0
 Local nOrdem := QM9->(Indexord())
@@ -3511,7 +3511,7 @@ return(nValor)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR140REsP(aRelResu,cEscala,nCntFor)
+Static Function MTR140REsP(aRelResu,cEscala,nCntFor)
 Local nIndice
 
 If !EMPTY(cEscala)
@@ -3558,7 +3558,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR140REsc(aRelResu,cEscala,nCntFor)
+Static Function MTR140REsc(aRelResu,cEscala,nCntFor)
 Local nIndice
 
 If !EMPTY(cEscala)
@@ -3648,7 +3648,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140CM()
+Static Function R140CM()
 
 /*
    ================================================================================================================
@@ -3826,12 +3826,12 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140IMPTXT(cArq,nTipo)
+Static Function R140IMPTXT(cArq,nTipo)
 
 Local Tamanho := " "
 Local nCntFor
 Local nCount
-Local cAcentos  := "€ú‡úŽú?ú…ú†úƒú ú?úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+Local cAcentos  := "€ú‡úŽú?úú†úƒú ú?úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 
 
@@ -3883,7 +3883,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R140InsEsc(cInstr,cEscala)
+Static Function R140InsEsc(cInstr,cEscala)
 Local cOldAlias := Select()
 Local nOrdem := IndexOrd()
 Local nRegistro := Recno()

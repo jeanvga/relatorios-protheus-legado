@@ -25,14 +25,14 @@ Static lAutomato  := IsBlind()
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr051()
+User Function Ctbr051()
 PRIVATE titulo		:= ""
 Private nomeprog	:= "CTBR051"
 Private oReport		:= Nil
 Private cPlano		:= "01" // Usado pela consulta padrao CV01
 Private cCodigo		:= ""   // Usado pela consulta padrao CV01
 
-CTBR051R4()
+U_CTBR051R4()
 
 Return
 
@@ -51,7 +51,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR051R4()
+User Function CTBR051R4()
 //Cria matriz para armazenar os parametros do filtro por entidades
 
 Private nQtdEntid	:= CtbQtdEntd() //sao 4 entidades padroes -> conta /centro custo /item contabil/ classe de valor
@@ -552,7 +552,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTR051OnPrint( lPula, lQbConta, nMaxLin, cTipoAnt, nLinReport )
+Static Function CTR051OnPrint( lPula, lQbConta, nMaxLin, cTipoAnt, nLinReport )
                                                                         
 Local lRet := .T.           
 
@@ -589,7 +589,7 @@ Return lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ct051Valid(cSetOfBook)
+Static Function Ct051Valid(cSetOfBook)
 
 Local aSaveArea:= GetArea()
 Local lRet		:= .T.	
@@ -672,7 +672,7 @@ RETURN CtCGCCabTR(,,,,,dDataFim,titulo,,,,,oReport,,,,,,,,,,dDataIni)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function R051PROC(aEntdIni,aEntdFim,dDataIni,dDataFim,cCodCubo,cMoeda,cTpSald,aSelFil, oObjCubo)
+Static Function R051PROC(aEntdIni,aEntdFim,dDataIni,dDataFim,cCodCubo,cMoeda,cTpSald,aSelFil, oObjCubo)
 Local aDataIni	:= {}
 Local aDataFim	:= {}
 Local cArqTemp	:= ""   

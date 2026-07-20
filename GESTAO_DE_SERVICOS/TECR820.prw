@@ -15,7 +15,7 @@ STATIC aInfEnd  := {}
 @version	P12   
 /*/
 //------------------------------------------------------------------------------
-Function TECR820()
+User Function TECR820()
 
 Local oReport := Nil
 Local oCabec  := Nil
@@ -159,7 +159,7 @@ Return
 @param  	aInfs, Array, lista a ser verificada
 /*/
 //------------------------------------------------------------------------------
-Function ATR820Has( cConteudo, aInfs )
+Static Function ATR820Has( cConteudo, aInfs )
 
 Return ( aScan( aInfs, cConteudo ) > 0 ) 
 
@@ -177,7 +177,7 @@ Return ( aScan( aInfs, cConteudo ) > 0 )
  
 /*/
 //------------------------------------------------------------------------------
-Function ATR820Ins( cConteudo, aInfs )
+Static Function ATR820Ins( cConteudo, aInfs )
 
 aAdd( aInfs, cConteudo )
 

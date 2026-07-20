@@ -15,7 +15,7 @@ Imprime o relatorio de Ficha de Presença
 @history 10/11/2020, Mário A. cavenaghi - EthosX, Inclusão de MultiFilial
 /*/
 //-------------------------------------------------------------------------------------
-Function TECR920()
+User Function TECR920()
 	local oReport
 	Local cPerg	:= "TECR920"
 
@@ -415,7 +415,7 @@ Return aFerias
 @return Nil
 /*/
 //------------------------------------------------------------------------------
-Function At920CriaTab(oTemptable, oTemptabl2)
+Static Function At920CriaTab(oTemptable, oTemptabl2)
 	Local nTam2      := 0
 	Local oExec      := Nil
 	Local cQryAte    := ""

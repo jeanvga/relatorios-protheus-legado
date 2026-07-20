@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function AGRR261()  
+User Function AGRR261()  
 Local	oDlgWord 	:= NIL
 Private	cPerg	 	:= "AGR261"
 Private uDoc   		:= Nil
@@ -49,7 +49,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function AGR261PROC()
+Static Function AGR261PROC()
 Local 	sAlias		:= 	GetArea()
 Local	cNameVar	:=	ReadVar()
 Local 	cTipo			:= "Modelo de Documentos(*.DOT)  |*.DOT | "													

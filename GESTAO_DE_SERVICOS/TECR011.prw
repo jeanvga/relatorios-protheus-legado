@@ -20,7 +20,7 @@ exibindo seus saldos
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function TECR011()
+User Function TECR011()
 	U_TECR011()
 Return
 

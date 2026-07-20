@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                         
-Function QIER200(cProg,lImpres,nConta,aGravDad,lReport)
+User Function QIER200(cProg,lImpres,nConta,aGravDad,lReport)
 	Local cPerg   := Padr("QER200",10)
 	Local oReport := Nil
 

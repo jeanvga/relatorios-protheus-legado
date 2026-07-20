@@ -11,7 +11,7 @@
 Relatório de registro dos dados de entrega e cálculo das indenizações
 
 -------------------------------------------------------------*/
-Function GFER035()
+User Function GFER035()
 	Local oReport
 	Local aArea := GetArea()
 

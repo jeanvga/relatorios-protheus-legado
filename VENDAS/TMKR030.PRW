@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR030()
+User Function TMKR030()
 
 Local oReport				// Objeto utilizado para a criacao do relatorio
 Local aArea := GetArea()   // Armazena a area atual
@@ -30,7 +30,7 @@ If !TRepInUse()
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 	//³Executa versao anterior do fonte³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-	TMKR030R3()
+	U_TMKR030R3()
 Else
     /* Como nao localizei nenhuma pergunta para o relatorio TMK030 vou comentar as linhas abaixo */
     /*
@@ -69,7 +69,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Tmkr030R3()
+User Function Tmkr030R3()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -164,16 +164,16 @@ Local cCabec2	:= "" 			// Label dos itens
 Local cSU0			:= "SU0"						// Gerencia o alias para top e dbf
 Local cSU7			:= "SU7"						// Gerencia o alias para top e dbf
 Local cPosto		:= ""							// Quebra por posto de atendimento
-Local aU0_Bound		:= TkSx3Box("U0_BOUND")			// Busca as opcoes do campo do dd SX3
-Local aU0_TipoCTI	:= TkSx3Box("U0_TIPOCTI")		// Busca as opcoes do campo do dd SX3
-Local aU0_UsaMail	:= TkSx3Box("U0_USAMAIL")		// Busca as opcoes do campo do dd SX3
-Local aU0_UsaAgen	:= TkSx3Box("U0_USAAGEN")		// Busca as opcoes do campo do dd SX3
-Local aU0_Descont	:= TkSx3Box("U0_DESCONT")		// Busca as opcoes do campo do dd SX3
-Local aU0_Acresci	:= TkSx3Box("U0_ACRESCI")		// Busca as opcoes do campo do dd SX3
-Local aU0_AvalCre	:= TkSx3Box("U0_AVALCRE")		// Busca as opcoes do campo do dd SX3
-Local aU0_AvalEst	:= TkSx3Box("U0_AVALEST")		// Busca as opcoes do campo do dd SX3
-Local aU7_TipoAte	:= TkSx3Box("U7_TIPOATE")		// Busca as opcoes do campo do dd SX3
-Local aU7_Vend		:= TkSx3Box("U7_VEND")			// Busca as opcoes do campo do dd SX3
+Local aU0_Bound		:= U_TkSx3Box("U0_BOUND")			// Busca as opcoes do campo do dd SX3
+Local aU0_TipoCTI	:= U_TkSx3Box("U0_TIPOCTI")		// Busca as opcoes do campo do dd SX3
+Local aU0_UsaMail	:= U_TkSx3Box("U0_USAMAIL")		// Busca as opcoes do campo do dd SX3
+Local aU0_UsaAgen	:= U_TkSx3Box("U0_USAAGEN")		// Busca as opcoes do campo do dd SX3
+Local aU0_Descont	:= U_TkSx3Box("U0_DESCONT")		// Busca as opcoes do campo do dd SX3
+Local aU0_Acresci	:= U_TkSx3Box("U0_ACRESCI")		// Busca as opcoes do campo do dd SX3
+Local aU0_AvalCre	:= U_TkSx3Box("U0_AVALCRE")		// Busca as opcoes do campo do dd SX3
+Local aU0_AvalEst	:= U_TkSx3Box("U0_AVALEST")		// Busca as opcoes do campo do dd SX3
+Local aU7_TipoAte	:= U_TkSx3Box("U7_TIPOATE")		// Busca as opcoes do campo do dd SX3
+Local aU7_Vend		:= U_TkSx3Box("U7_VEND")			// Busca as opcoes do campo do dd SX3
 
 
 Local aSetField		:= {}		// Parametros para SetField do alias principal
@@ -185,7 +185,7 @@ DbSelectArea ("SU0")
 DbSetOrder(1)
 SetRegua(RecCount())
 
-TkSelect(cString, @cCampos, @aSetField)
+U_TkSelect(cString, @cCampos, @aSetField)
 
 cSU7 := "SU0"
 cQuery :=	" SELECT	" + cCampos + ", " +;
@@ -234,10 +234,10 @@ While	(!Eof()) .AND.;
 		//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 		//³Funcao que incrementa a linha e verifica a quebra de pagina³
 		//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-		TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtFatLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000			PSay PadR(STR0008,15) //"Posto"
 		@ nLi,PCol()+1		PSay PadR((cSU0)->U0_CODIGO,38) 
 		@ nLi,Limite/4		PSay PadR(STR0009,15) //"Descricao"
@@ -247,7 +247,7 @@ While	(!Eof()) .AND.;
 		@ nLi,Limite/4*3	PSay PadR(STR0011,15) //"Ligacoes"
 		@ nLi,PCol()+1		PSay PadR(IIF(Val((cSU0)->U0_Bound)>0,aU0_Bound[Val((cSU0)->U0_Bound)],""),38)
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000			PSay PadR(STR0012,15) //"Hardware"
 		@ nLi,PCol()+1		PSay PadR(IIF(Val((cSU0)->U0_TIPOCTI)>0,aU0_TipoCTI[Val((cSU0)->U0_TIPOCTI)],""),38)
 		@ nLi,Limite/4		PSay PadR(STR0013,15) //"Linha Externa"
@@ -257,7 +257,7 @@ While	(!Eof()) .AND.;
 		@ nLi,Limite/4*3	PSay PadR(STR0015,15) //"Operad. Fora UF"
 		@ nLi,PCol()+1		PSay PadR((cSU0)->U0_OPEFEST,38)
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000			PSay PadR(STR0016,15) //"Envia e-mail"
 		@ nLi,PCol()+1		PSay PadR(IIF(Val((cSU0)->U0_USAMAIL)>0,aU0_UsaMail[Val((cSU0)->U0_USAMAIL)],""),38)
 		@ nLi,Limite/4		PSay PadR(STR0017,15) //"Envia Tarefa"
@@ -267,7 +267,7 @@ While	(!Eof()) .AND.;
 		@ nLi,Limite/4*3	PSay PadR(STR0019,15) //"Estacao"
 		@ nLi,PCol()+1		PSay PadR((cSU0)->U0_ESTACAO,38)
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000			PSay PadR(STR0020,15) //"Desconto"
 		@ nLi,PCol()+1		PSay PadR(IIF(Val((cSU0)->U0_DESCONT)>0,aU0_Descont[Val((cSU0)->U0_DESCONT)],""),38)
 		@ nLi,Limite/4		PSay PadR(STR0021,15) //"Acrescimo"
@@ -277,13 +277,13 @@ While	(!Eof()) .AND.;
 		@ nLi,Limite/4*3	PSay PadR(STR0023,15) //"Avalia Estoque"
 		@ nLi,PCol()+1		PSay PadR(IIF(Val((cSU0)->U0_AVALEST)>0,aU0_Avalest[Val((cSU0)->U0_AVALEST)],""),38)
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtThinLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay STR0024 //"Codigo   Nome                             Nome Reduzido          Endereco                         Bairro            Cidade            UF   CEP          Atendimento       Vendedor          Reg  Habilidade             Pend"
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,000		PSay __PrtThinLine()
 		
 	Endif
@@ -292,7 +292,7 @@ While	(!Eof()) .AND.;
 	DbSetOrder(1)
 	MsSeek(xFilial("SX5") + "A4" + (cSU7)->U7_HABIL)
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi,000		PSay PadR((cSU7)->U7_COD,6) 
 	@ nLi,PCol()+3	PSay PadR(FATPDObfuscate((cSU7)->U7_NOME,"U7_NOME"),30)		
 	@ nLi,PCol()+3	PSay PadR(FATPDObfuscate((cSU7)->U7_NREDUZ,"U7_NREDUZ"),20)
@@ -312,7 +312,7 @@ While	(!Eof()) .AND.;
 End
 
 If nLi == 0
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 	@ nLi+1,000 PSay STR0025 //"Nao ha informacoes para imprimir este relatorio de acordo com os parametros informados"
 Endif
 

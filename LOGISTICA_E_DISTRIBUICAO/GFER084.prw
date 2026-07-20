@@ -11,7 +11,7 @@ Relatorio de Despesa de Frete por UF e Região
 @since 11/04/13
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER084()
+User Function GFER084()
 	Local oReport := Nil
 
 	If TRepInUse() // teste padrão 

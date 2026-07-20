@@ -4,7 +4,7 @@
 //-------------------------Rotina que permite gerar um relatório da-------------------------//
 //-------------------------------Busca de Saldo Para o Apanhe-------------------------------//
 //------------------------------------------------------------------------------------------//
-Function WMSR110()
+User Function WMSR110()
 
    Local oReport
    Private nOS := 2
@@ -12,7 +12,7 @@ Function WMSR110()
    Private nED := 1
    
    If SuperGetMv("MV_WMSNEW",.F.,.F.)
-   	Return WMSR111()
+   	Return U_WMSR111()
    EndIf
 
    If Type("aLogSld") != "A"

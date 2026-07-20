@@ -25,7 +25,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR450()
+User Function CTBR450()
 
 Local aCtbMoeda	:= {}
 Local WnRel			:= "CTBR450"
@@ -145,7 +145,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR450Imp(lEnd,WnRel,cString,aSetOfBook,Titulo,nTamlinha,aCtbMoeda)
+Static Function CTR450Imp(lEnd,WnRel,cString,aSetOfBook,Titulo,nTamlinha,aCtbMoeda)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
@@ -269,7 +269,7 @@ If lImpLivro
 	//³ Monta Arquivo Temporario para Impressao   					 ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	MsgMeter({|	oMeter, oText, oDlg, lEnd | ;
-				CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
+				U_CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
 				cMoeda,dDataIni,dDataFim,aSetOfBook,lNoMov,cSaldo,"7")},;
 				STR0014,;		// "Criando Arquivo Tempor rio..."
 				STR0006)		// "Emissao do Razao"

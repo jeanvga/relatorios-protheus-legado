@@ -12,7 +12,7 @@ Relatorio de Vacinação por Periodo.
 @return  Lógico, Sempre verdadeiro
 /*/
 //-------------------------------------------------------------------
-Function MDTR900()
+User Function MDTR900()
 
 	Local oReport
 	Local aArea := GetArea()
@@ -77,7 +77,7 @@ Function MDTR900()
 		oReport:SetPortrait()
 		oReport:PrintDialog()
 	Else
-		MDTR900R3()
+		U_MDTR900R3()
 	EndIf
 
 	RestArea(aArea)
@@ -103,7 +103,7 @@ Valida o centro de custo
 @return  lRet, Lógico, verdadeiro se o Centro do Custo for válido
 /*/
 //-------------------------------------------------------------------
-Function ValidCC( deCli, ateCli, deLoja, ateLoja, cCTT, lCTT )
+Static Function ValidCC( deCli, ateCli, deLoja, ateLoja, cCTT, lCTT )
 
 	Local lRet    := .F.
 	Local cRep    := Replicate("Z",nSizeSI3)
@@ -165,7 +165,7 @@ Valida Ficha Médica
 @return  lRet, Lógico, verdadeiro se a fica médica for válida
 /*/
 //-------------------------------------------------------------------
-Function ValidFM( deCli, ateCli, deLoja, ateLoja, cTM0, lTM0 )
+Static Function ValidFM( deCli, ateCli, deLoja, ateLoja, cTM0, lTM0 )
 
 	Local lRet := .F.
 	Local cRep := Replicate("Z",9)
@@ -461,7 +461,7 @@ Valida a pergunta Ate Vacina
 @return  lRet, Lógico, Verdadeiro se a pergunta for válida
 /*/
 //-------------------------------------------------------------------
-Function MDT900Vac()
+Static Function MDT900Vac()
 
 	Local lRet := .T.
 
@@ -484,7 +484,7 @@ Valida a pergunta Ate Ficha Medica
 @return  lRet, Lógico, Verdadeiro se a pergunta for válida
 /*/
 //-------------------------------------------------------------------
-Function MDT900Fic()
+Static Function MDT900Fic()
 
 	Local lRet := .T.
 
@@ -507,7 +507,7 @@ Valida a pergunta Ate Centro de Custo
 @return  lRet, Lógico, Verdadeiro se a pergunta for válida
 /*/
 //-------------------------------------------------------------------
-Function MDT900CC()
+Static Function MDT900CC()
 
 	Local lRet := .T.
 
@@ -756,7 +756,7 @@ e por exame, acumulando os valores por exame.
 @return  Nil, Sempre nulo
 /*/
 //-------------------------------------------------------------------
-Function MDTR900R3()
+User Function MDTR900R3()
 
 	// Define Variaveis
 	Local wnrel   := "MDTR900"
@@ -819,7 +819,7 @@ description
 @return  Nil, Sempre nulo
 /*/
 //-------------------------------------------------------------------
-Function R900Imp( lEnd, wnRel, titulo, tamanho)
+Static Function R900Imp( lEnd, wnRel, titulo, tamanho)
 
 	// Define Variaveis
 	Local cRodaTxt := ""

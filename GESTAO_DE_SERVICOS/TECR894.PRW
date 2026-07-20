@@ -13,7 +13,7 @@ IMpressão do Termo de entrega
 @version	P12.1.23
 /*/
 //------------------------------------------------------------------------------
-Function TECR894(aItProd,lAutomato)
+User Function TECR894(aItProd,lAutomato)
 Local lOk        	:= .F.
 Local aSays      	:= {}
 Local aButtons   	:= {}

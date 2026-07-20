@@ -22,7 +22,7 @@
 ###############################################################################
 ===============================================================================
 */
-Function OFIRVW02()
+User Function OFIRVW02()
 
 Local cDesc1  := STR0001
 Local cDesc2  := STR0002
@@ -467,7 +467,7 @@ if MsgYesNo(STR0065,STR0066)
 	cQuery += " SBM.BM_DESC, SBM.BM_PROORI"
 	cQuery += " FROM "+RetSqlName( "SB2" ) + " SB2 INNER JOIN " + RetSqlName( "SB1" ) + " SB1 ON"
 	cQuery += "    ( SB1.B1_FILIAL = '"+ xFilial("SB1")+ "' AND "
-	cQuery += "      SB1.B1_COD = SB2.B2_COD AND SB1.D_E_L_E_T_=' ' AND
+	cQuery += "      SB1.B1_COD = SB2.B2_COD AND SB1.D_E_L_E_T_=' ' AN
 	cQuery += "      SB1.B1_GRUPO <> '"+ cGruVei +"' AND SB1.B1_GRUPO <> '" + cGruSrv + "') "
 	cQuery += " INNER JOIN "+RetSqlName( "SBM" ) + " SBM ON"
 	cQuery += "    ( SBM.BM_FILIAL = '"+ xFilial("SBM")+ "' AND "

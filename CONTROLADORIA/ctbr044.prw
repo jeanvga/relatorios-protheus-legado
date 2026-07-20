@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ctbr044()
+User Function ctbr044()
 Private titulo		:= ""             
 Private nomeprog	:= "CTBR044"
 Private oReport		:= Nil 
@@ -415,7 +415,7 @@ EndIF
 
 Return .T. 
 
-Function CTR044OnPrint( lPula, lQbConta)
+Static Function CTR044OnPrint( lPula, lQbConta)
                                                                         
 Local lRet := .T.           
 

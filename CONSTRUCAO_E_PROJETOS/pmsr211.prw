@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PMSR211(aOrigem,aComparado,cVersao1,cVersao2)
+User Function PMSR211(aOrigem,aComparado,cVersao1,cVersao2)
 	Local oReport
 
 	If PMSBLKINT()

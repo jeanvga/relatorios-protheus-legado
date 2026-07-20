@@ -23,11 +23,11 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbR330()
+User Function CtbR330()
 PRIVATE titulo		:= "" 
 Private nomeprog	:= "CTBR330"
 
-CTBR330R4()
+U_CTBR330R4()
 
 //Limpa os arquivos temporários 
 CTBGerClean()
@@ -50,7 +50,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR330R4() 
+User Function CTBR330R4() 
 
 //Private cPictVal 	:= PesqPict("CT2","CT2_VALOR")
 Private cSayItem	:= CtbSayApro("CTD")
@@ -460,7 +460,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function R330ValTot(nTipo,cSegAte)
+Static Function R330ValTot(nTipo,cSegAte)
 
 Local nRet	:= 0
            

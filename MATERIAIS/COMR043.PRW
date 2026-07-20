@@ -17,7 +17,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                  
 
-Function COMR043()
+User Function COMR043()
 Local oReport
 Local cPerg1 := "C043P" // por produto
 Local cPerg2 := "C043G" // por grupo

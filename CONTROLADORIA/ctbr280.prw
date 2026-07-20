@@ -19,7 +19,7 @@ Rela‡ao de Movimentos Acumulados p/ CC Extra
 @obs
 */
 //-------------------------------------------------------------------
-Function CTBR280()
+User Function CTBR280()
 
 Private cAliasCT1, cAliasCTT
 Private Li := 0
@@ -28,7 +28,7 @@ If ( !AMIIn(34) )		// Acesso somente pelo SIGACTB
 	Return
 EndIf
 
-CTBR280R4()
+U_CTBR280R4()
 
 //Limpa os arquivos temporários
 CTBGerClean()
@@ -48,7 +48,7 @@ Relatorio de alocacao de recursos
 @obs
 */
 //-------------------------------------------------------------------
-Function CTBR280R4()
+User Function CTBR280R4()
 
 Local aArea		:= GetArea()
 Local cPerg  := "CTR280"
@@ -633,7 +633,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function CTR280Qry(aPeriodos,cMoeda,cTpSaldo,cContaIni,cContaFim,cCustoIni,cCustoFim,aSetOfBook,lVlrZerado,cString,cFILUSU,lImpAntLP,dDataLP)
+Static Function CTR280Qry(aPeriodos,cMoeda,cTpSaldo,cContaIni,cContaFim,cCustoIni,cCustoFim,aSetOfBook,lVlrZerado,cString,cFILUSU,lImpAntLP,dDataLP)
 Local aSaveArea	:= GetArea()
 Local cQuery	:= ""
 Local nColunas	:= 0

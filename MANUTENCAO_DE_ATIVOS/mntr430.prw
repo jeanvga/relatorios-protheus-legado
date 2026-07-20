@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */      
-Function MNTR430() 
+User Function MNTR430() 
  
 	Private cAliasQry  := GetNextAlias()
 	Private NOMEPROG := "MNTR430"
@@ -66,7 +66,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR430IMP(lEND,WNREL,TITULO,TAMANHO) 
+Static Function MNTR430IMP(lEND,WNREL,TITULO,TAMANHO) 
 	Local nI
 	Local lIntTMS := GetMV("MV_INTTMS")
 	Private cRODATXT := ""
@@ -238,7 +238,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function MNR430FL(nOpc)
+User Function MNR430FL(nOpc)
 	Local cVERFL
 
 	cVERFL := Mv_Par03
@@ -276,7 +276,7 @@ Return .t.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MNT430DT()
+Static Function MNT430DT()
 	If  MV_PAR02 < MV_PAR01
 		MsgStop(STR0030)  //"Data final não pode ser inferior à data inicial!"
 		Return .F.  
@@ -296,7 +296,7 @@ Return .T.
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MNTR430TMP()
+Static Function MNTR430TMP()
 
 	cQuery := " SELECT TRX.TRX_FILIAL, TRX.TRX_DTINFR, TRX.TRX_RHINFR, TRX.TRX_NUMAIT, "
 	cQuery += "        TRX.TRX_PLACA , TRX.TRX_LOCAL , TRX.TRX_UFINF , TRX.TRX_CODINF, "

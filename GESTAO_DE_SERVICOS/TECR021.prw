@@ -13,7 +13,7 @@ Monta as definiçoes do Relatorio de Check-In / Check-Out Gestão de Serviços
 @version P12.1.20
 /*/
 //-------------------------------------------------------------------
-Function TECR021()
+User Function TECR021()
 	Local oReport := Nil
 	Private cPerg	:= "TECR021" 
 

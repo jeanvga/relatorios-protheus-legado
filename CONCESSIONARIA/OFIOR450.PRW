@@ -85,7 +85,7 @@ static nPosORIPAR  := Iif(cPaisLoc == "BRA", 69, 70)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR450
+User Function OFIOR450
 	Local oReport
 	Private lVO1DATSTA  := VO1->(FieldPos("VO1_DATSTA")) > 0
 	Private aEmp      := FwLoadSM0()

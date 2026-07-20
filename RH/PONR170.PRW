@@ -8,7 +8,7 @@ Relatório de horas de sobreaviso
 @author Allyson Mesashi
 @since 10/03/2021
 /*/
-Function PONR170()
+User Function PONR170()
 
 Local	aArea 		:= GetArea()
 Local	oReport   

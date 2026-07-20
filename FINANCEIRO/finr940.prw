@@ -16,7 +16,7 @@ Relação de Titulos a Receber com Retenção PIS / COFINS e CSLL
 @since   24/06/2015
 /*/
 //-------------------------------------------------------------------
-Function FINR940()
+User Function FINR940()
 
 Pergunte( "FIN940", .F. )
 ReportDef()            
@@ -585,7 +585,7 @@ Return ( nTotAbImp )
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FVPccBxCr(cChave,nPis,nCofins,nCsll) 
+Static Function FVPccBxCr(cChave,nPis,nCofins,nCsll) 
 
 Local aArea := GetArea()
 

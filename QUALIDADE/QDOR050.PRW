@@ -17,7 +17,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QDOR050()
+User Function QDOR050()
 Local oReport
 
 If TRepInUse()
@@ -26,7 +26,7 @@ If TRepInUse()
 	oReport := ReportDef()
 	oReport:PrintDialog()
 Else
-    Return QDOR050R3()	// Executa versão anterior do fonte
+    Return U_QDOR050R3()	// Executa versão anterior do fonte
 EndIf
 
 Return
@@ -261,7 +261,7 @@ Return NIL
 ±±ÀÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR050R3()
+User Function QDOR050R3()
 
 Local cTitulo:= OemToAnsi(STR0001) //"PENDENCIAS"
 Local cDesc1 := OemToAnsi(STR0002) //"Este programa ir  imprimir uma rela‡„o das pendˆncias de cada"
@@ -557,7 +557,7 @@ Return lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QDOR50SEL(cSeekQDH,cSel)
+Static Function QDOR50SEL(cSeekQDH,cSel)
 Local lRet		:=.T.
 
 If QDH->(DbSeek(cSeekQDH))
@@ -587,7 +587,7 @@ Return(lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QDOR50FIL(cTPPend,dDTLIM)
+Static Function QDOR50FIL(cTPPend,dDTLIM)
 Local lRet	 :=.T.
 Local cDtVig   := GetMv("MV_QIMPENL",.f.,"1") // Habilita Impressao da Pendecia de leitura de doc. vencidos 1=Sim / 2=Nao   
 

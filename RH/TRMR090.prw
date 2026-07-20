@@ -21,7 +21,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TRMR090()
+User Function TRMR090()
 
 Local oReport
 Local aArea := GetArea()             
@@ -242,7 +242,7 @@ oSection1:Print()	 //Imprimir
 
 Return Nil   
 
-Function RetSm0()
+Static Function RetSm0()
 Local cRet := SM0->M0_CODFIL
 
 cRet := Xfilial("RA2",cRet)

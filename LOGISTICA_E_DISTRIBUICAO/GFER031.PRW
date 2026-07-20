@@ -11,7 +11,7 @@ Relatório de Contrato Autônomo
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER031()                                	
+User Function GFER031()                                	
                                                        
 
 Local oReport

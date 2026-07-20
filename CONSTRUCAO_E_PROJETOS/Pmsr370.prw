@@ -27,7 +27,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function PMSR370(cPeriodo,aCol1,aCol2,aCol3,aCol4,aCol5,aCol6,aCol7,aCol8,sHeadTReport)
+User Function PMSR370(cPeriodo,aCol1,aCol2,aCol3,aCol4,aCol5,aCol6,aCol7,aCol8,sHeadTReport)
 Local oReport
 
 oReport := ReportDef(cPeriodo,aCol1,aCol2,aCol3,aCol4,aCol5,aCol6,aCol7,aCol8,sHeadTReport)

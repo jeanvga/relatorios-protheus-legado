@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR600
+User Function OFIOR600
 
 Local cDesc1      := STR0001 //Impressao do agendamento
 Local cDesc2      := ""
@@ -53,7 +53,7 @@ PERGUNTE("OFR600",.F.)
 
 SetDefault(aReturn,cAlias)
 
-RptStatus( { |lEnd| ImpOR600(@lEnd,cNomeRel,cAlias) } , cTitulo )
+RptStatus( { |lEnd| U_ImpOR600(@lEnd,cNomeRel,cAlias) } , cTitulo )
 
 If aReturn[5] == 1
 	OurSpool( cNomeRel )
@@ -74,7 +74,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ImpOR600(lEnd,cNomeRel,cAlias)
+User Function ImpOR600(lEnd,cNomeRel,cAlias)
 
 Local cObs        := ""
 Local nPos        := 0
@@ -417,7 +417,7 @@ While !TMPVSO->( Eof() )
 			cQuery += " Left  Join " + RetSqlName("VZY") + " VZY ON ( VZY.VZY_FILIAL = '"+xfilial('VZY')+"' And VZY.VZY_CODVZW = VZW.VZW_CODIGO AND VZY.d_e_l_e_t_ = '  '   ) "	
 			cQuery += " WHERE "
 			cQuery += "   VZW.VZW_FILIAL = '"+xFilial("VZW")+"' AND VZW.VZW_NUMOSV = '"+cNumOsv+"' AND VZY.VZY_ORIGEM = '008' AND VZW.D_E_L_E_T_ = ' '"
-			TCQuery cQuery New Alias "TMPVZW
+			TCQuery cQuery New Alias "TMPVZ
 
 			dDatCheg := stod(TMPVZW->VZY_DATREG)
 		Endif
@@ -558,7 +558,7 @@ EndIf
 Return( nLin )
 
 /////////////////////////
-Function Ofr600vhor(nPar)
+Static Function Ofr600vhor(nPar)
 ////////////////////////
 Local lRet := .t.
 if nPar == 1

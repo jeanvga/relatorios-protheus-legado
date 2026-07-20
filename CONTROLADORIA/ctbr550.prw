@@ -29,12 +29,12 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR550()
+User Function CTBR550()
 
 PRIVATE Titulo		:= ""
 Private NomeProg	:= "CTBR550"
 
-CTBR550R4()
+U_CTBR550R4()
 
 
 If _oCTBR5501 <> Nil
@@ -59,7 +59,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR550R4() 
+User Function CTBR550R4() 
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Interface de impressao                                                  ³
@@ -880,7 +880,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbGerFCon(oMeter,oText,oDlg,lEnd,cArqTmp,cContaIni,cContaFim,;
+Static Function CtbGerFCon(oMeter,oText,oDlg,lEnd,cArqTmp,cContaIni,cContaFim,;
                     cCustoIni,cCustoFim,cItemIni,cItemFim,cCLVLIni,cCLVLFim,;
                     cMoeda,dDataIni,dDataFim,aSetOfBook,lNoMov,cSaldo,lJunta,;
                     lAnalit)
@@ -985,7 +985,7 @@ Return cArqTmp
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbFCon(oMeter,oText,oDlg,lEnd,cContaIni,cContaFim,cCustoIni,cCustoFim,;
+Static Function CtbFCon(oMeter,oText,oDlg,lEnd,cContaIni,cContaFim,cCustoIni,cCustoFim,;
 				 cItemIni,cItemFim,cCLVLIni,cCLVLFim,cMoeda,dDataIni,dDataFim,;
 				 aSetOfBook,lNoMov,cSaldo,lJunta)
 
@@ -1157,7 +1157,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbGrvFCon(lJunta,cMoeda,cSaldo,cTipo,cAliasQry)
+Static Function CtbGrvFCon(lJunta,cMoeda,cSaldo,cTipo,cAliasQry)
 
 Local aAreaCT1 := {}
 Local cConta
@@ -1295,7 +1295,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR550Sint(cConta,cDescSint,cMoeda,cDescConta,cCodRes)
+Static Function CTR550Sint(cConta,cDescSint,cMoeda,cDescConta,cCodRes)
 
 Local aSaveArea := GetArea()
 

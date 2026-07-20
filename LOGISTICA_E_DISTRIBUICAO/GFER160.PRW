@@ -13,7 +13,7 @@ Relatório de Frete Frota Dedicada
 
 -------------------------------------------------------------*/
 
-Function GFER160()
+User Function GFER160()
 	Local oReport
 	Local aArea := GetArea()
 	Private cAliTransp	

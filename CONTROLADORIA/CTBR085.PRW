@@ -30,7 +30,7 @@ Relacao Lancamentos Classificados por Sublote/Doc.Fiscal
 @obs	 
 */
 //-------------------------------------------------------------------
-Function CTBR085()
+User Function CTBR085()
 
 Local aCtbMoeda	:= {}
 Local lOk 		:= .T.
@@ -195,7 +195,7 @@ Local lUseDocHis	:= X3USADO("CTC_DOCHIS")
 //� Monta Arquivo Temporario para Impressao   					 �
 //읕컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴켸
 MsgMeter( {|	oMeter, oText, oDlg, lEnd | ;
-			CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
+			U_CTBR420Raz(oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
 					    cMoeda,dDataIni,dDataFim,aSetOfBook,.F.,cSaldo,"3",.T.,cLoteIni,cLoteFim,;
 						 cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,oLanc:GetAdvPlExp('CT1'))},;
 						  STR0008,;//"Criando Arquivo Tempor쟲io..."

@@ -12,7 +12,7 @@ aItens[x]
 			[4] Código (TFF_COD , TFG_COD, TFH_COD, TFI_COD)
 			[5] Código da TFJ
 */
-Function TECR012()
+User Function TECR012()
 	U_TECR012()
 Return
 
@@ -810,6 +810,6 @@ Return TecDaysIn(dDtIni, dDtFim, dSelectD, dSelectAt)
 @return aItens 
 /*/
 //--------------------------------------------------------------------------------------
-Function ATR012CLR()
+Static Function ATR012CLR()
 
 Return aItens := {}

@@ -15,7 +15,7 @@ STATIC cRngFilSA2 := NIL
 // 07/01/13 | Marcos Berto	    | Títulos a Pagar por Natureza
 // #########################################################################################
 
-Function Finr158()
+User Function Finr158()
 
 Local oReport
 
@@ -331,7 +331,7 @@ Gera o arquivo temporário
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F158GerTrb()
+Static Function F158GerTrb()
 
 Local aStruct		:= {}
 Local aSaldo		:= {}
@@ -538,7 +538,7 @@ If lCreate
 	
 		//Rateio Multinatureza
 		If MV_MULNATP .And. (cAliasQry)->E2_MULTNAT == "1"
-		   	If !PesqNatSev(cAliasQry,"E2", mv_par09, mv_par10)
+		   	If !U_PesqNatSev(cAliasQry,"E2", mv_par09, mv_par10)
 				(cAliasQry)->(dbSkip())
 				Loop
 			Endif
@@ -693,7 +693,7 @@ Totaliza as naturezas analíticas nas sintéticas
 
 /*/
 //------------------------------------------------------------------------------------------
-Function F158TotNat()
+Static Function F158TotNat()
 
 Local aStruct		:= {}
 Local cNatureza	:= ""

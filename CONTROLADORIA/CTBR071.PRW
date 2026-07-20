@@ -10,6 +10,6 @@
 //쿐fetuado o desvio da fun豫o da ctbr071 para a ctbr070                       �
 //읕컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴켸
 */
-Function CtbR071()
-	Ctbr070()
+User Function CtbR071()
+	U_Ctbr070()
 Return

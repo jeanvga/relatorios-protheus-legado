@@ -17,7 +17,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function PCOR002()
+User Function PCOR002()
 
 Local cReport	:= "PCOR002"				// Nome do Programa
 Local cAlias	:= "AK6"					// Alias da tabela

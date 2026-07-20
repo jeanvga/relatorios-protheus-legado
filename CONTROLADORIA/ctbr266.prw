@@ -21,12 +21,12 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr266()     
+User Function Ctbr266()     
 
 /*	Bops 104398
 O relatorio CTBR266() tem exatamente a mesma funcionalidade e o mesmo layout do CTBR265(). Sendo assim, o CTBR266() 
 passara a chamar o CTBR265(), pois este ultimo possui 1 pergunta a mais. Futuramente o CTBR266() sera descontinuado.
 */
-	CTBR265()
+	U_CTBR265()
 Return
 

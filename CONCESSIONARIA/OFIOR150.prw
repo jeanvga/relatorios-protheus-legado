@@ -12,7 +12,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR150(lAuto)
+User Function OFIOR150(lAuto)
 
 Private cPerg      := "OFR150"
 Private nPassagem  := 0
@@ -127,7 +127,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIR150IMP(lEnd,wNRel,cAlias,oReport,oSection1,oSection2,oSection3,oSection4,oSection5,oSection6,oSection7,oSection8,oSection9,oSection10,oSection11,oSection12,oSection13,oSection14,oSection15,oSection16)
+Static Function OFIR150IMP(lEnd,wNRel,cAlias,oReport,oSection1,oSection2,oSection3,oSection4,oSection5,oSection6,oSection7,oSection8,oSection9,oSection10,oSection11,oSection12,oSection13,oSection14,oSection15,oSection16)
 
 Local nLin := 1
 Local cTitulo , cabec1 , cabec2 , nomeprog , tamanho , nCaracter , cCabPec , cCabSrv , cOKPeca , cOKServico , cChaInt
@@ -1103,7 +1103,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_IDENTVEIC()
+Static Function FS_IDENTVEIC()
 lRet := .t.
 
 cPar := "MV_PAR09"
@@ -1126,7 +1126,7 @@ Return(lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OF150VALID()
+Static Function OF150VALID()
 Local nPos := 0
 ctt := mv_par13
 

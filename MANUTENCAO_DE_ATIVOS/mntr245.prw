@@ -10,7 +10,7 @@ Relatorio de Analise de Desenho
 @version P11/P12
 /*/
 //-------------------------------------------------------------------
-Function MNTR245()
+User Function MNTR245()
 
 	Local cString    := "TQS"
 	Local cDesc1     := STR0001 //"Relatório de Análise de Desenho"

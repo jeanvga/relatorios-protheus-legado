@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                                            
-Function QDOR061(lBat)
+User Function QDOR061(lBat)
 Local oReport
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -32,7 +32,7 @@ If TRepInUse()
     oReport := ReportDef(oReport,lBat)
     oReport:PrintDialog()
 Else
-	Return QDOR061R3(lBat)	// Executa versão anterior do fonte
+	Return U_QDOR061R3(lBat)	// Executa versão anterior do fonte
 EndIf
 
 Return
@@ -347,7 +347,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR061R3(lBat)
+User Function QDOR061R3(lBat)
 
 Local cTitulo 	:= OemToAnsi(STR0001) // "AVISO DE RECEBIMENTO DE DOCUMENTOS E REGISTROS DA QUALIDADE"
 Local cDesc1   := OemToAnsi(STR0002) // "Este programa ir  imprimir o Aviso de Recebimento de Documentos"

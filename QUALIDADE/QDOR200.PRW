@@ -29,7 +29,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDOR200()
+User Function QDOR200()
 
 Local oQDC, oQDG1, oQAD, oQDJ2, oQD1
 Local oDlgFolder
@@ -375,7 +375,7 @@ ACTIVATE MSDIALOG oDlgFolder;
                   QDG->(dbSetOrder(1)),QDG->(dbSeek(QDJ->QDJ_FILIAL+QDJ->QDJ_DOCTO+QDJ->QDJ_RV+QDJ->QDJ_TIPO+QDJ->QDJ_FILMAT+QDJ->QDJ_DEPTO)),;
                   FQD200Muda(nAtu,@oQDH,@oQAA,@oQDC,@oQAD,@oQDG,@oQDJ,@oQD1,@oQDG1,@oQDJ2),;
                   EnchoiceBar(oDlgFolder,;
-                            {||IF(FQDR200OK(),(FQDR200Imp(),oDlgFolder:End(),@oQD1,@oQDG,@oQDG1,@oQDJ2,@aQD1List,@aQDGList,@aQDJ2List),"")},;
+                            {||IF(U_FQDR200OK(),(FQDR200Imp(),oDlgFolder:End(),@oQD1,@oQDG,@oQDG1,@oQDJ2,@aQD1List,@aQDGList,@aQDJ2List),"")},;
                             {||oDlgFolder:End(),@oQD1,@oQDG,@oQDG1,@oQDJ2,@aQD1List,@aQDGList,@aQDJ2List},,aButtons))
 
 
@@ -413,7 +413,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQDR200OK()
+User Function FQDR200OK()
 
 Local lRet := .T.
 
@@ -461,7 +461,7 @@ Return lRet
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200CONF(aQD1List,aQDGList,aQDJ2List)
+Static Function FQD200CONF(aQD1List,aQDGList,aQDJ2List)
 
 Local cMsg    := ""
 Local cFiltro := ""
@@ -525,7 +525,7 @@ Return .T.
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDA200SELE(lOpcao,nItem,aArray)
+Static Function QDA200SELE(lOpcao,nItem,aArray)
 
 Local lRet:= hNo
 
@@ -559,7 +559,7 @@ Return lRet
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200MARQDG(lPastatus,lMarkAll)
+Static Function FQD200MARQDG(lPastatus,lMarkAll)
 
 Local nPos  := 0
 Local nPosJ := aScan(aQDJ,QDJ->(Recno()) )
@@ -751,7 +751,7 @@ Return .T.
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200Muda(nAtu,oQDH,oQAA,oQDC,oQAD,oQDG,oQDJ,oQD1,oQDG1,oQDJ2)
+Static Function FQD200Muda(nAtu,oQDH,oQAA,oQDC,oQAD,oQDG,oQDJ,oQD1,oQDG1,oQDJ2)
 
 QDG->(dbSetOrder(1))
 QAA->(dbSetOrder(3))
@@ -793,7 +793,7 @@ Return .T.
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQDR200Imp()
+Static Function FQDR200Imp()
 
 Local nC        := 0
 Local aQPath    := QDOPATH()
@@ -1106,7 +1106,7 @@ QAA->(dbSetorder(1))
 					Endif
 
 					If lChProto
-   QDOR062()
+   U_QDOR062()
 					Endif
 
 aData  := DIRECTORY(cQPathTrm+"*.CEL")
@@ -1143,7 +1143,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200PRT(cAlias,aPrtMat)
+Static Function FQD200PRT(cAlias,aPrtMat)
 
 Local cPRT_FILIAL := aPrtMat[1]
 Local cPRT_DOCTO  := aPrtMat[2]
@@ -1190,7 +1190,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQDR200OQDJ(oQDJ,oQDG)
+Static Function FQDR200OQDJ(oQDJ,oQDG)
 
 QDG->(dbSetOrder(1))
 	If QDG->(dbSeek(QDJ->QDJ_FILIAL+QDJ->QDJ_DOCTO+QDJ->QDJ_RV+QDJ->QDJ_TIPO+QDJ->QDJ_FILMAT+QDJ->QDJ_DEPTO))
@@ -1221,8 +1221,8 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200QD1C(aQD1List)
-Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "'
+Static Function FQD200QD1C(aQD1List)
+Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "
 Local cQuery     := ""
 Local oQLTQueryM := Nil
 
@@ -1304,8 +1304,8 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200QDGC(aQDGList)
-Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "'
+Static Function FQD200QDGC(aQDGList)
+Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "
 Local cQuery     := ""
 Local oQLTQueryM := Nil
 
@@ -1382,9 +1382,9 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function FQD200QDJ2(aQDJ2List)
+Static Function FQD200QDJ2(aQDJ2List)
 Local aArea      := {}
-Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "'
+Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "
 Local cQuery     := ""
 Local oQLTQueryM := Nil
 
@@ -1475,7 +1475,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function QDR200Pesq(aQD1List,aQDGList,aQDJ2List)
+Static Function QDR200Pesq(aQD1List,aQDGList,aQDJ2List)
 
 Local nReg:= 0
 Local nOrd:= 0
@@ -1551,7 +1551,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Qa_PesquiF()
+Static Function Qa_PesquiF()
 Local oDlg, oCbx, cOrd, oBigGet
 Local cAlias, ni
 Local nMaiorStr, cCpofil, dCampo
@@ -1994,7 +1994,7 @@ Local cFiltroQDC := ""
 Local cFiltroQDG := ""
 Local cFiltroQDH := ""
 Local cKey       := ""
-Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "'
+Local cQAAQDH    := "QDH.QDH_FILDEP = '" + cMatFil+ "
 Local cQuery     := ""
 Local oQLTQueryM := Nil
 

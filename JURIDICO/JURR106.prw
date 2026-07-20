@@ -30,7 +30,7 @@ Regras do relatório de Follow-ups
 
 /*/
 //-------------------------------------------------------------------
-Function JURR106(cUser, cThread, lAndam, lAutomato, cNomeRel)
+User Function JURR106(cUser, cThread, lAndam, lAutomato, cNomeRel)
 
 Local oFont      := TFont():New("Arial",,-20,,.T.,,,,.T.,.F.) // Fonte usada no nome do relatório
 Local oFontDesc  := TFont():New("Arial",,-12,,.F.,,,,.T.,.F.)   // Fonte usada nos textos

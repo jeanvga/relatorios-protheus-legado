@@ -10,7 +10,7 @@ Relatorio de Bens enviados para Terceiros
 @type function
 /*/
 //---------------------------------------------------------------------
-Function MNTR825()
+User Function MNTR825()
 
 	Local aNGBEGINPRM  := NGBEGINPRM()
 
@@ -47,7 +47,7 @@ Function MNTR825()
 		oReport:SetPortrait()
 		oReport:PrintDialog()
 	Else
-		MNTR825R3()
+		U_MNTR825R3()
 	EndIf
 
 	RestArea(aArea)
@@ -238,7 +238,7 @@ Geração do Arquivo Temporario
 @type function
 /*/
 //---------------------------------------------------------------------
-Function MNTR825TRB()
+Static Function MNTR825TRB()
 
 	Local aDBF
 
@@ -450,7 +450,7 @@ Return .t.
 @type function
 /*/
 //---------------------------------------------------------------------
-Function MNTR825R3()
+User Function MNTR825R3()
 
 	Local WNREL      := "MNTR825"
 	Local LIMITE     := 132
@@ -599,7 +599,7 @@ Valida o parametro ate data
 @type function
 /*/
 //---------------------------------------------------------------------
-Function MNTR825DT()
+User Function MNTR825DT()
 
 	If  MV_PAR04 < MV_PAR03
 		MsgStop(STR0041) //"Data final não pode ser inferior à data inicial!"
@@ -617,7 +617,7 @@ Retorna se o bem esta em terceiro
 @type function
 /*/
 //---------------------------------------------------------------------
-Function R825BEM()
+Static Function R825BEM()
 
 	dbSelectArea("ST9")
 	dbSetOrder(01)

@@ -22,13 +22,13 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR190()
+User Function CTBR190()
 PRIVATE titulo		:= "" 
 Private nomeprog	:= "CTBR190"
 PRIVATE aSelFil	:= {}
 PRIVATE lTodasFil := .F.
 
-CTBR190R4()
+U_CTBR190R4()
 
 //Limpa os arquivos temporários 
 CTBGerClean()
@@ -50,7 +50,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR190R4() 
+User Function CTBR190R4() 
 Local cPerg	   		:= "CTR190"			       
 Local cArqTmp
 

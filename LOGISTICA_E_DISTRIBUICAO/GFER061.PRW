@@ -12,7 +12,7 @@ Relátorio Tabela de Frete
 /*/
 //-------------------------------------------------------------------
 
-Function GFER061()
+User Function GFER061()
 
 Local oReport
 Local aArea := GetArea()

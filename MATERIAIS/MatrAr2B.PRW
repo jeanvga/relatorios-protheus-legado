@@ -69,7 +69,7 @@ Static aConfSFB:= {}
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MatrAr2B()
+User Function MatrAr2B()
 Local I:=0
 Local   lError  :=.T.
 Local   nLoop := 0
@@ -190,7 +190,7 @@ Private aComp	:= {}
       MV_PAR05 := cMVPAR05
 Return
 
-Function Automato(oReport,oSection,oTotal1,oTotal2,oTotal3,oTotal4,oTotal5,oTotal6,oTotal7,oTotal8,oSectionP)
+Static Function Automato(oReport,oSection,oTotal1,oTotal2,oTotal3,oTotal4,oTotal5,oTotal6,oTotal7,oTotal8,oSectionP)
 	Local cReport := "MATRAR2B"
 	Local cTitulo	:= STR0001 //"Emissao do Livro Fiscal de Vendas"
 	Local cDesc		:= STR0004 //"El objetivo de este programa es imprimir el Libro Fiscal de Vendas."
@@ -1953,6 +1953,6 @@ Static Function InitReport()
 	
 Return
 
-Function Compania()
+Static Function Compania()
 	Local aComp := {}
 Return aComp

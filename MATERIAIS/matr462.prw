@@ -17,7 +17,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MATR462()
+User Function MATR462()
 Local wnrel
 Local titulo	:=STR0001 //"Mapas de Produtos Controlados"
 Local cDesc1	:=STR0002 //"Emiss„o dos mapas civil de compra, venda e mapa do Exercito"

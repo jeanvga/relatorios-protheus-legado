@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ATFR051()
+User Function ATFR051()
 Private nInpcOri:=0
 Private oReport,oSection1,oSection11,oSection2,oSection3
 Private aTotais:={}
@@ -367,7 +367,7 @@ EndIf
 
 Return(nTxMed)
 
-Function Atf051Dt(dDtFimDp,dDtAquis,cBaixaAt,dDtBaixa)
+Static Function Atf051Dt(dDtFimDp,dDtAquis,cBaixaAt,dDtBaixa)
 
 Local nMes:= 0
 

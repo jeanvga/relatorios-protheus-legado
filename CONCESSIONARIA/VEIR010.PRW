@@ -8,7 +8,7 @@
 	@author Andre Luis Almeida
 	@since 01/02/2021
 /*/
-Function VEIR010( cGruNeg , cCodCli , cLojCli , cRegCli , cMunCli , cUFMCli )
+User Function VEIR010( cGruNeg , cCodCli , cLojCli , cRegCli , cMunCli , cUFMCli )
 Local oReport
 Local aArea   := GetArea()
 Default cGruNeg := ""
@@ -26,7 +26,7 @@ Private cP_UFMCli  := cUFMCli // Parametros para filtro
 Private lFazPerg   := Empty( cP_GruNeg + cP_CodCli + cP_LojCli + cP_RegCli + cP_MunCli + cP_UFMCli ) // Se não passou parametro, faz a pergunte
 Private lVC3SEGMOD := ( VC3->(ColumnPos("VC3_SEGMOD")) > 0 )
 Private cCodMarca  := FMX_RETMAR(GetNewPar("MV_MIL0006","")) // 28 da VX5
-Private aFrotas    := VR0100021_Levanta() // Frotas ativas -> [1] Grupos de Modelos da Marca Pricipal / [2] Totalizadores Marca Principal, Outras Marcas e Total
+Private aFrotas    := U_VR0100021_Levanta() // Frotas ativas -> [1] Grupos de Modelos da Marca Pricipal / [2] Totalizadores Marca Principal, Outras Marcas e Total
 //
 If lFazPerg
 	Pergunte("VEIR010",.f.)
@@ -56,7 +56,7 @@ TRCell():New(oSection1,"NOM",,GetSX3Cache("A1_NOME"   ,"X3_TITULO"),GetSX3Cache(
 TRCell():New(oSection1,"REG",,GetSX3Cache("A1_REGIAO" ,"X3_TITULO"),GetSX3Cache("A1_REGIAO" ,"X3_PICTURE"),GetSX3Cache("A1_REGIAO" ,"X3_TAMANHO"),,{|| nRegCli } )
 TRCell():New(oSection1,"MUN",,GetSX3Cache("VAM_DESCID","X3_TITULO"),GetSX3Cache("VAM_DESCID","X3_PICTURE"),GetSX3Cache("VAM_DESCID","X3_TAMANHO"),,{|| nMunCli } )
 TRCell():New(oSection1,"EST",,GetSX3Cache("VAM_ESTADO","X3_TITULO"),GetSX3Cache("VAM_ESTADO","X3_PICTURE"),GetSX3Cache("VAM_ESTADO","X3_TAMANHO"),,{|| nEstCli } )
-VR0100031_MontaColunas(@oSection1,aFrotas,.t.) // Frotas
+U_VR0100031_MontaColunas(@oSection1,aFrotas,.t.) // Frotas
 oReport:SetTotalInLine(.f.)
 oReport:SetLandScape()
 oReport:DisableOrientation()
@@ -76,7 +76,7 @@ Local nPos      := 0
 Local nCntFor   := 0
 Local cQuery    := ""
 Local cQAlias   := "SQLVC3"
-Local cTitRel   := VR0100051_CarregaVariaveisFiltros()
+Local cTitRel   := U_VR0100051_CarregaVariaveisFiltros()
 Private nCodCli := ""
 Private nLojCli := ""
 Private nNomCli := ""
@@ -98,7 +98,7 @@ cQuery += "       SUM(VC3.VC3_QTDFRO) AS QTD "
 cQuery += "  FROM "+RetSqlName("VC3")+" VC3"
 cQuery += "  JOIN "+RetSqlName("SA1")+" SA1 ON SA1.A1_FILIAL='"+xFilial("SA1")+"' AND SA1.A1_COD=VC3.VC3_CODCLI AND SA1.A1_LOJA=VC3.VC3_LOJA AND SA1.D_E_L_E_T_=' '"
 cQuery += "  JOIN "+RetSqlName("VAM")+" VAM ON VAM.VAM_FILIAL='"+xFilial("VAM")+"' AND VAM.VAM_IBGE=SA1.A1_IBGE AND VAM.D_E_L_E_T_=' '"
-cQuery += VR0100061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Frotas
+cQuery += U_VR0100061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Frotas
 cQuery += " GROUP BY SA1.A1_COD , SA1.A1_LOJA , SA1.A1_NOME ,"
 cQuery += "          SA1.A1_REGIAO , VAM.VAM_DESCID , VAM.VAM_ESTADO ,"
 cQuery += "          VC3.VC3_CODMAR , VC3.VC3_MODVEI "
@@ -168,7 +168,7 @@ Return Nil
 	@author Andre Luis Almeida
 	@since 01/02/2021
 /*/
-Function VR0100021_Levanta()
+User Function VR0100021_Levanta()
 Local aRet    := {{},{}}
 Local cQuery  := ""
 Local cQAlAux := "SQLAUX"
@@ -205,7 +205,7 @@ Return aClone(aRet)
 	@author Andre Luis Almeida
 	@since 01/02/2021
 /*/
-Function VR0100031_MontaColunas(oSec,aAux,lTotaliza)
+User Function VR0100031_MontaColunas(oSec,aAux,lTotaliza)
 Local nCntFor := 0
 Local cPictur := "@E 999999"
 Local nTamanh := 6
@@ -229,7 +229,7 @@ Return
 	@author Andre Luis Almeida
 	@since 01/02/2021
 /*/
-Function VR0100041_ValidPerg(cValid)
+Static Function VR0100041_ValidPerg(cValid)
 Local lRet     := .f.
 Local lLimpa01 := .t. // Limpar variaveis pois é somente possivel um parametro por vez
 Local lLimpa02 := .t. // Limpar variaveis pois é somente possivel um parametro por vez
@@ -278,7 +278,7 @@ Return lRet
 	@author Andre Luis Almeida
 	@since 01/02/2021
 /*/
-Function VR0100051_CarregaVariaveisFiltros()
+User Function VR0100051_CarregaVariaveisFiltros()
 Local cTitRel := ""
 If lFazPerg // Utilizou a Pergunte ? --> Se sim, utilizar os Parametros / Se não, utilizar os Parametros passados na chamada do Relatorio
 	cP_GruNeg := MV_PAR01 // Grupo de Negocio
@@ -315,7 +315,7 @@ Return cTitRel
 	@author Andre Luis Almeida
 	@since 02/02/2021
 /*/
-Function VR0100061_Monta_WHERE_SQL()
+User Function VR0100061_Monta_WHERE_SQL()
 Local cQuery := ""
 cQuery += " WHERE VC3.VC3_FILIAL='"+xFilial("VC3")+"'"
 cQuery += "   AND VC3.VC3_DATVEN=' '"

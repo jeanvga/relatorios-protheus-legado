@@ -16,7 +16,7 @@ Static oArqTemp
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function AGRR101()
+User Function AGRR101()
 	Local cDesc1         := "Este programa tem como objetivo imprimir relatorio "
 	Local cDesc2         := "de acordo com os parametros informados pelo usuario."
 	Local cDesc3         := "Resumo de Compromissos - Fixacoes"

@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR210(lBrow,cPecaAuto,cJPEG)
+User Function QPPR210(lBrow,cPecaAuto,cJPEG)
 
 Local oPrint
 Local lPergunte := .F.
@@ -161,7 +161,7 @@ Do While !Eof() .and. QK4->QK4_PECA+QK4->QK4_REV == cPecaRev
 	oPrint:Say(lin,0445,Subs(QK4->QK4_CMC,1,3)	,oFontCou08)
 
 	oPrint:Say(lin,0511,Subs(QK4->QK4_NUMPAD,1,7)	,oFontCou08)
-	oPrint:Say(lin,0650,Dt4To2(QK4->QK4_DTPAD),oFontCou08)
+	oPrint:Say(lin,0650,U_Dt4To2(QK4->QK4_DTPAD),oFontCou08)
 	oPrint:Say(lin,0805,Subs(QK4->QK4_TIPMAT,1,17),oFontCou08)
 	oPrint:Say(lin,1105,Subs(QK4->QK4_FONMAT,1,17),oFontCou08)
 
@@ -264,7 +264,7 @@ oPrint:Say(245,2010,STR0011,oFont08 ) //"Nivel de Alteracao Eng."
 oPrint:Say(275,2010,QK3->QK3_NIVALT,oFontCou08 )
 
 oPrint:Say(245,2810,STR0012,oFont08 ) //"Data"
-oPrint:Say(275,2810,Dt4To2(QK3->QK3_DTALTE),oFontCou08 )
+oPrint:Say(275,2810,U_Dt4To2(QK3->QK3_DTALTE),oFontCou08 )
 
 
 // 3a Linha
@@ -407,13 +407,13 @@ oPrint:Say(2190,1110,STR0059,oFont08 )    //"Telefone"
 oPrint:Say(2220,1110,Subs(QK3->QK3_TELFOR,1,16),oFontCou08 )
 
 oPrint:Say(2190,1410,STR0012,oFont08 ) //"Data"
-oPrint:Say(2220,1410,Dt4To2(QK3->QK3_DTAFOR),oFontCou08 )
+oPrint:Say(2220,1410,U_Dt4To2(QK3->QK3_DTAFOR),oFontCou08 )
 
 oPrint:Say(2190,1610,STR0060,oFont08 )    //"Assinatura do Representando do Cliente"
 oPrint:Say(2220,1610,QK3->QK3_ASSCLI,oFontCou08 )
 
 oPrint:Say(2190,2810,STR0012,oFont08 )    //"Data"
-oPrint:Say(2220,2810,Dt4To2(QK3->QK3_DTACLI),oFontCou08 )
+oPrint:Say(2220,2810,U_Dt4To2(QK3->QK3_DTACLI),oFontCou08 )
 
 //Construcao do quadriculado do cabecalho
 oPrint:Line( 235, 30, 235, 3000 )   	// horizontal

@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function OFIOR250
+User Function OFIOR250
 
 	if cPaisLoc == "BRA"
 		OOR250018_RelatorioBrasil()
@@ -91,7 +91,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ImpORM_250(lEnd,wNRel,cAlias)
+Static Function ImpORM_250(lEnd,wNRel,cAlias)
 
 local nj := 0
 local ni := 0
@@ -153,7 +153,7 @@ Private lAbortPrint := .f.
 aAdd(aOOpeOutV,{ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0, 0, 0, 0})   // Outras Operacoes Veiculos Novos
 aAdd(aOOpeOutU,{ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0, 0, 0, 0})   // Outras Operacoes Veiculos Usados
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	Set Printer to &cNomeRel
 	Set Printer On
 	Set Device  to Printer
@@ -169,7 +169,7 @@ cCabPec := FS_ImpRM_250(cCabPec)
 cCabSrv := STR0005
 cCabSrv := FS_ImpRM_250(cCabSrv)
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	SetRegua(20)
 	nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	If ( strzero(month(MV_PAR01),2)+strzero(year(MV_PAR01),4) # strzero(month(MV_PAR02),2)+strzero(year(MV_PAR02),4) )
@@ -318,7 +318,7 @@ cString := Transform(aTotal[1,1],"@E 999,999,999.99") ;// Venda Total
 + Transform(aTotal[1,15],"@E 99,999,999.99") ;// Resultado Final
 + Transform(aTotal[1,16]/aTotal[1,17],"@E 999,999,999.9") //;// Prz Medio
 //							+ Transform((aTotal[1,18]/aTotal[1,1])*100,"@E 9999.9")	// % Desc
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	IncRegua()
 	cCabPri := STR0077
 	cCabPri := FS_ImpRM_250(cCabPri)
@@ -353,7 +353,7 @@ If MV_PAR09 == 1
 	
 	//								+ Transform(If(aTotal[1,1]-aTotDev[1,1]==0,0,aTotal[1,15]),"@E 99,999,999.99") ;// Resultado Final
 	
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		@ nLin++ , 00 psay STR0045 + FS_ImpRM_250(cString)
 	Else
 		nLin++
@@ -362,7 +362,7 @@ If MV_PAR09 == 1
 	EndIf
 EndIf
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	@ nLin++ , 00 psay Repl("*",220)
 	IncRegua()
 	If lAbortPrint
@@ -588,7 +588,7 @@ If MV_PAR06 # 1
 EndIf
 
 //Gera OFIO250_CLI e OFIOR250_ITE (Total)
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	/// Cria Arquivo TXT por Cliente (Venda/LucroBruto) ///
 	nTXTAux1 := nTXTAux2 := 0
 	aSort(aTXTCli,1,,{|x,y| x[2] > y[2] })
@@ -692,7 +692,7 @@ If FunName() == "OFIOR250"
 EndIf
 
 //Gera OFIO250_CLI_P e OFIOR250_ITE_P (Sem considerar Garantia)
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	/// Cria Arquivo TXT por Cliente (Venda/LucroBruto) ///
 	nTXTAux1 := nTXTAux2 := 0
 	aSort(aTXTCli,1,,{|x,y| x[2] > y[2] })
@@ -843,7 +843,7 @@ Public ntotu := 0
 //   O U T R A S   V E N D A S   //
 ///////////////////////////////////
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	IncRegua()
 EndIf
 
@@ -859,7 +859,7 @@ dbUseArea( .T., "TOPCONN", TcGenQry(,,cQuery), cAliasSF2, .T., .T. )
 
 While !((cAliasSF2)->(Eof()))
 	
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nCont ++
 		If nCont == 400
 			IncRegua()
@@ -1890,7 +1890,7 @@ cQuery += "SF1.D_E_L_E_T_=' '"
 dbUseArea( .T., "TOPCONN", TcGenQry(,,cQuery), cAliasSF1, .T., .T. )
 
 While !((cAliasSF1)->(Eof()))
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nCont ++
 		If nCont == 400
 			IncRegua()
@@ -2031,7 +2031,7 @@ While !((cAliasSF1)->(Eof()))
 							DbSeek( xFilial("VOI") + VO3->VO3_TIPTEM , .f. )
 						Endif
 						
-						If FunName() == "OFIOR250"
+						If FunName() == "U_OFIOR250"
 							nMes := aScan(aTXTMes,{|x| x[1] == strzero(month(VEC->VEC_DATVEN),2)+strzero(year(VEC->VEC_DATVEN),4) })
 						EndIf
 						
@@ -2067,7 +2067,7 @@ While !((cAliasSF1)->(Eof()))
 						If nTXTAux1 == 0
 							//						aAdd(aTXTCli,{ SF2->F2_CLIENTE + SF2->F2_LOJA + cTipGar, (-1) * ( nVlrDev ) , space(12) , (-1) * ( nVlrDev - ( nImpDev + (cAliasSD1)->D1_CUSTO ) ) , space(12) , len(aTXTCli)+1,VOI->VOI_SITTPO })
 							aAdd(aTXTCli,{ SF2->F2_CLIENTE + SF2->F2_LOJA , (-1) * ( nVlrDev ) , space(12) , (-1) * ( nVlrDev - ( nImpDev + (cAliasSD1)->D1_CUSTO ) ) , space(12) , len(aTXTCli)+1,VOI->VOI_SITTPO })
-							If FunName() == "OFIOR250"
+							If FunName() == "U_OFIOR250"
 								//							If VOI->VOI_SITTPO != "2" // se nao for garantia
 								aAdd(aTXTCliA,{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,VOI->VOI_SITTPO})
 								//								nTXTAux1 := len(aTXTCliA)
@@ -2081,7 +2081,7 @@ While !((cAliasSF1)->(Eof()))
 							aTXTCli[nTXTAux1,2] -= nVlrDev
 							aTXTCli[nTXTAux1,4] -= nVlrDev - ( nImpDev + (cAliasSD1)->D1_CUSTO )
 						EndIf
-						If FunName() == "OFIOR250"
+						If FunName() == "U_OFIOR250"
 							If nMes > 0
 								If VOI->VOI_SITTPO != "2" // se nao for garantia
 									If Len(aTXTCliA) < nTXTAux1
@@ -2110,7 +2110,7 @@ While !((cAliasSF1)->(Eof()))
 						nTXTAux1 := aScan(aTXTIte,{|x| x[1] == SB1->B1_GRUPO + SB1->B1_CODITE })
 						If nTXTAux1 == 0
 							aAdd(aTXTIte,{ SB1->B1_GRUPO + SB1->B1_CODITE , (-1) * ( nVlrDev ) , space(12) , (-1) * ( nVlrDev - ( nImpDev + (cAliasSD1)->D1_CUSTO ) ) , space(12) , len(aTXTIte)+1 , VOI->VOI_SITTPO,nQtdDev})
-							If FunName() == "OFIOR250"
+							If FunName() == "U_OFIOR250"
 								//							If VOI->VOI_SITTPO != "2" // se nao for garantia
 								aAdd(aTXTIteA,{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0})
 								//								nTXTAux1 := len(aTXTIteA)
@@ -2125,7 +2125,7 @@ While !((cAliasSF1)->(Eof()))
 							aTXTIte[nTXTAux1,4] -= nVlrDev - ( nImpDev + (cAliasSD1)->D1_CUSTO )
 							aTXTIte[nTXTAux1,8] -= nQtdDev
 						EndIf
-						If FunName() == "OFIOR250"
+						If FunName() == "U_OFIOR250"
 							If nMes > 0
 								If VOI->VOI_SITTPO != "2" // se nao for garantia
 									If Len(aTXTIteA) < nTXTAux1
@@ -2302,7 +2302,7 @@ Static Function FS_OR25AV(aTotVei,aGrpVei,aNumVei)
 //    V  E  I  C  U  L  O  S     //
 ///////////////////////////////////
 local ni := 0
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	
 	@ nLin++ , 00 psay STR0008 + cCabVei
@@ -2364,7 +2364,7 @@ If MV_PAR04 >= 2
 	cMudou  := "9"
 	cMudou2 := "9"
 	For ni:=1 to Len(aNumVei)
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont ++
 			If nCont == 400
 				IncRegua()
@@ -2377,7 +2377,7 @@ If MV_PAR04 >= 2
 			EndIf
 		EndIf
 		If nLin >= 60
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -2411,7 +2411,7 @@ If MV_PAR04 >= 2
 			cMudou  := aNumVei[ni,1]
 			cMudou2 := aNumVei[ni,2]
 			nPos := aScan(aGrpVei,{|x| x[1] + x[2] == cMudou + cMudou2 })
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin++
 				cString :=       Transform(aGrpVei[nPos,3],"@E 999,999,999.99") ;	// Venda Total
 				+ Transform(aGrpVei[nPos,4],"@E 99999,999.99") ;		// Impostos
@@ -2473,7 +2473,7 @@ If MV_PAR04 >= 2
 		EndIf
 		If MV_PAR04 >= 3
 			If aNumVei[ni,18] > 0
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					cString :=  Transform(aNumVei[ni,4],"@E 999,999,999.99") ;	// Venda Total
 					+ Transform(aNumVei[ni,5],"@E 99999,999.99") ;	// Impostos
 					+ Transform(aNumVei[ni,6],"@E 99999,999.99") ;	// ICMS
@@ -2525,7 +2525,7 @@ If MV_PAR04 >= 2
 					
 				EndIf
 			Else
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					@ nLin++ , 00 psay STR0076 + Transform(aNumVei[ni,4],"@E 9999,999,999.99") 	// Venda Total: Faturamento Direto
 				Else
 					nLin++
@@ -2535,7 +2535,7 @@ If MV_PAR04 >= 2
 		EndIf
 	Next
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("-",220)
 Else
@@ -2565,7 +2565,7 @@ local xx := 0
 ///////////////////////////////////
 //        P  E  C  A  S          //
 ///////////////////////////////////
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	
 	//	aTotPec[1, 8] := aTotPec[1,1]-aTotPec[1,2]-aTotPec[1,6]
 	//	aTotPec[1,14] := aTotPec[1,8]-aTotPec[1,7]-aTotPec[1,9]
@@ -2652,7 +2652,7 @@ If MV_PAR04 >= 2
 		If (aNumpec[ni,4]==0) .and. Mv_Par09 == 1
 			loop
 		Endif
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont ++
 			If nCont == 400
 				IncRegua()
@@ -2665,7 +2665,7 @@ If MV_PAR04 >= 2
 			EndIf
 		EndIf
 		If nLin >= 60
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -2692,7 +2692,7 @@ If MV_PAR04 >= 2
 				//				aGrpPBO[nPos, 9] := aGrpPBO[nPos, 2]-aGrpPBO[nPos, 3]-aGrpPBO[nPos, 7]+aGrpPBO[nPos,13]+aGrpPBO[nPos,14]
 				//				aGrpPBO[nPos,12] := aGrpPBO[nPos, 9]-aGrpPBO[nPos, 8]-aGrpPBO[nPos,10]
 				//				aGrpPBO[nPos,15] := aGrpPBO[nPos,12]
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					nLin++
 					cString := Transform(aGrpPBO[nPos,2],"@E 999,999,999.99");//Venda Total
 					+ Transform(aGrpPBO[nPos,3],"@E 99999,999.99") ;	// Impostos
@@ -2747,7 +2747,7 @@ If MV_PAR04 >= 2
 			EndIf
 			If aGrpPBO[2,2] > 0 .and. aNumPec[ni,1] == "O"
 				nPos := 2
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					nLin++
 					cString := Transform(aGrpPBO[nPos,2],"@E 999,999,999.99");//Venda Total
 					+ Transform(aGrpPBO[nPos,3],"@E 99999,999.99") ;	// Impostos
@@ -2817,7 +2817,7 @@ If MV_PAR04 >= 2
 				cTipo := STR0022
 			EndIf
 			nPos := aScan(aGrpPec,{|x| x[16] == cMudou2 })
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin++
 				if nPos # 0
 					cString := Transform(aGrpPec[nPos,2],"@E 999,999,999.99");// Venda Total
@@ -2884,7 +2884,7 @@ If MV_PAR04 >= 2
 					Else
 						cImpDpto := "   " + Iif(!Empty(aDpto[nPos,1]),aDpto[nPos,1],"--") + " " + left(Iif(left(aDpto[nPos,16],3)#"...",aDpto[nPos,16],"")+repl(".",20),20)
 					EndIf
-					If FunName() == "OFIOR250"
+					If FunName() == "U_OFIOR250"
 						cString := Transform(aDpto[nPos,2],"@E 999,999,999.99") ;	// Venda Total
 						+ Transform(aDpto[nPos,3],"@E 99999,999.99") ;	// Impostos
 						+ Transform(aDpto[nPos,4],"@E 99999,999.99") ;	// ICMS
@@ -2941,7 +2941,7 @@ If MV_PAR04 >= 2
 		
 		If (MV_PAR04 >= 3 .and. ((!Empty(alltrim(aNumPec[ni,2]))) .and. (!Empty(alltrim(aNumPec[ni,3]))) .and. (aNumPec[ni,4] # 0)))
 			If .t. //( aNumPec[ni,1]+aNumPec[ni,2] # "BDEV" )
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					cString := Transform(aNumPec[ni,4],"@E 999,999,999.99") ;	// Venda Total
 					+ Transform(aNumPec[ni,5],"@E 99999,999.99") ;	// Impostos
 					+ Transform(aNumPec[ni,6],"@E 99999,999.99") ;	// ICMS
@@ -2996,7 +2996,7 @@ If MV_PAR04 >= 2
 		EndIf
 	Next
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("-",220)
 Else
@@ -3027,7 +3027,7 @@ Local cImpDpto := ""
 ///////////////////////////////////
 //    S  E  R  V  I  C  O  S     //
 ///////////////////////////////////
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay STR0023 + cCabSrv
 	cString := Transform(aTotSrv[1,1],"@E 999,999,999.99"); // Venda Total
@@ -3085,7 +3085,7 @@ If MV_PAR04 >= 2
 	aSort(aNumSrv,1,,{|x,y| x[1]+x[17]+x[2] < y[1]+y[17]+y[2]})
 	cMudou := "9"
 	For ni:=1 to Len(aNumSrv)
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont++
 			If nCont == 400
 				IncRegua()
@@ -3098,7 +3098,7 @@ If MV_PAR04 >= 2
 			EndIf
 		EndIf
 		If nLin >= 60
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -3128,7 +3128,7 @@ If MV_PAR04 >= 2
 			EndIf
 			cMudou := aNumSrv[ni,1]
 			nPos := aScan(aGrpSrv,{|x| x[1] == cMudou })
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin++
 				cString := Transform(aGrpSrv[nPos,2],"@E 999,999,999.99"); // Venda Total
 				+ Transform(aGrpSrv[nPos,3],"@E 99999,999.99");	// Impostos
@@ -3186,7 +3186,7 @@ If MV_PAR04 >= 2
 				cDpto := aNumSrv[ni,17]
 				nPos := aScan(aDpto,{|x| x[1]+x[17]+x[18] == cDpto+"S"+aNumSrv[ni,1] })
 				cImpDpto := "   " + Iif(!Empty(aDpto[nPos,1]),aDpto[nPos,1],"--") + " " + left(Iif(left(aDpto[nPos,16],3)#"...",aDpto[nPos,16],"")+repl(".",20),20)
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					cString := Transform(aDpto[nPos,2],"@E 999,999,999.99") ;	// Venda Total
 					+ Transform(aDpto[nPos,3],"@E 99999,999.99") ;	// Impostos
 					+ space(12) ;
@@ -3241,7 +3241,7 @@ If MV_PAR04 >= 2
 			EndIf
 		EndIf
 		If MV_PAR04 >= 3
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				cString := Transform(aNumSrv[ni,4],"@E 999,999,999.99") ;	// Venda Total
 				+ Transform(aNumSrv[ni,5],"@E 99999,999.99") ;	// Impostos
 				+ space(12);
@@ -3314,7 +3314,7 @@ Static Function FS_M_OR25AA(aDesAce)
 ///////////////////////////////////
 
 If nLin >= 50
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin := 1
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	Else
@@ -3325,7 +3325,7 @@ If nLin >= 50
 		fwrite(outputfile,"Arquivo: \RELATO\_R250_"+cFil+".##r"+CHR(13)+CHR(10))
 	EndIf
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("-",220)
 	nLin++
@@ -3342,7 +3342,7 @@ Else
 	fwrite(outputfile," "+CHR(13)+CHR(10))
 EndIf
 If MV_PAR04 >= 2
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		@ nLin++ , 04 psay aDesAce[2,1] + Transform(aDesAce[2,2],"@E 999,999,999.99") + space(35) + Transform(aDesAce[2,3],"@E 9999,999.99") + Transform(aDesAce[2,4],"@E 9999,999.99")
 		@ nLin++ , 04 psay aDesAce[3,1] + Transform(aDesAce[3,2],"@E 999,999,999.99") + space(35) + Transform(aDesAce[3,3],"@E 9999,999.99") + Transform(aDesAce[3,4],"@E 9999,999.99")
 		@ nLin++ , 04 psay aDesAce[4,1] + Transform(aDesAce[4,2],"@E 999,999,999.99") + space(35) + Transform(aDesAce[4,3],"@E 9999,999.99") + Transform(aDesAce[4,4],"@E 9999,999.99")
@@ -3376,7 +3376,7 @@ Static Function FS_OR25AO(aTotOOpe,aOOpeSrv,aOOpeOut)
 ///////////////////////////////////
 
 If nLin >= 58
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin := 1
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	Else
@@ -3387,7 +3387,7 @@ If nLin >= 58
 		fwrite(outputfile,"Arquivo: \RELATO\_R250_"+cFil+".##r"+CHR(13)+CHR(10))
 	EndIf
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	@ nLin++ , 00 psay Repl("-",220)
 	nLin++
 	@ nLin++ , 00 psay STR0035 + cCabTot
@@ -3446,7 +3446,7 @@ Else
 	
 EndIf
 If MV_PAR04 >= 2
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		//		Manoel - 27/11/2008 - usando o campos Cst/Dsp Fix para mostrar Result ST - nao subtrai do RESFIN e sim do LUCBRU
 		//		nLucBru := aOOpeSrv[1,01]-aOOpeSrv[1,02]-aOOpeSrv[1,07]
 		//		nLucLiq := nLucBru-aOOpeSrv[1,08]-aOOpeSrv[1,10]-aOOpeSrv[1,11]
@@ -3614,7 +3614,7 @@ If MV_PAR04 >= 2
 	EndIf
 EndIf
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("-",220)
 Else
@@ -3644,7 +3644,7 @@ Static Function FS_OR25AM(aTotAtiMob,aNumAtiMob)
 local ni := 0
 aSort(aNumAtiMob,1,,{|x,y| x[1]+x[2] < y[1]+y[2]})
 If nLin >= 58
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin := 1
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	Else
@@ -3655,7 +3655,7 @@ If nLin >= 58
 		fwrite(outputfile,"Arquivo: \RELATO\_R250_"+cFil+".##r"+CHR(13)+CHR(10))
 	EndIf
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay STR0046 + STR0048
 	@ nLin++ , 00 psay STR0047 + Transform(aTotAtiMob[1,3],"@E 99,999,999.99") + Transform(aTotAtiMob[1,4],"@E 99999,999.99") + Transform(aTotAtiMob[1,5],"@E 99999,999.99") + space(11) + Transform(aTotAtiMob[1,6],"@E 9999,999.99") + Transform(aTotAtiMob[1,7],"@E 9999,999.99") + Transform(aTotAtiMob[1,8],"@E 99,999,999.99")
@@ -3667,7 +3667,7 @@ Else
 EndIf
 If MV_PAR04 >= 2
 	If Len(aNumAtiMob) > 0
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nLin++
 		Else
 			nLin++
@@ -3675,7 +3675,7 @@ If MV_PAR04 >= 2
 		EndIf
 	EndIf
 	For ni:=1 to Len(aNumAtiMob)
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont ++
 			If nCont == 400
 				IncRegua()
@@ -3688,7 +3688,7 @@ If MV_PAR04 >= 2
 			EndIf
 		EndIf
 		If nLin >= 58
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -3709,7 +3709,7 @@ If MV_PAR04 >= 2
 			cMudou := aNumAtiMob[ni,1]
 			nPos := aScan(aTotAtiMob,{|x| x[1] == cMudou })
 			If MV_PAR04 >= 3
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					nLin++
 				Else
 					nLin++
@@ -3717,7 +3717,7 @@ If MV_PAR04 >= 2
 				EndIf
 			EndIf
 			If	nPos > 0
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					@ nLin++ , 05 psay aTotAtiMob[nPos,2] + Transform(aTotAtiMob[nPos,3],"@E 99,999,999.99") + Transform(aTotAtiMob[nPos,4],"@E 99999,999.99") + Transform(aTotAtiMob[nPos,5],"@E 99999,999.99") + space(11) + Transform(aTotAtiMob[nPos,6],"@E 9999,999.99") + Transform(aTotAtiMob[nPos,7],"@E 9999,999.99") + Transform(aTotAtiMob[nPos,8],"@E 99,999,999.99")
 				Else
 					nLin++
@@ -3726,7 +3726,7 @@ If MV_PAR04 >= 2
 			EndIf
 		EndIf
 		If MV_PAR04 >= 3
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				@ nLin++ , 08 psay left(aNumAtiMob[ni,2],19) + Transform(aNumAtiMob[ni,3],"@E 99,999,999.99") + Transform(aNumAtiMob[ni,4],"@E 99999,999.99") + Transform(aNumAtiMob[ni,5],"@E 99999,999.99") + space(11) + Transform(aNumAtiMob[ni,6],"@E 9999,999.99") + Transform(aNumAtiMob[ni,7],"@E 9999,999.99") + Transform(aNumAtiMob[ni,8],"@E 99,999,999.99")
 			Else
 				nLin++
@@ -3735,7 +3735,7 @@ If MV_PAR04 >= 2
 		EndIf
 	Next
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("-",220)
 Else
@@ -3766,7 +3766,7 @@ Static Function FS_OR25AD(aTotDev,aNumDev)
 local ni := 0
 aSort(aNumDev,1,,{|x,y| left(x[10],1)+x[12]+x[10]+x[2] < left(y[10],1)+y[12]+y[10]+y[2]})
 If nLin >= 58
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin := 1
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	Else
@@ -3777,7 +3777,7 @@ If nLin >= 58
 		fwrite(outputfile,"Arquivo: \RELATO\_R250_"+cFil+".##r"+CHR(13)+CHR(10))
 	EndIf
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay STR0039 + STR0041
 	@ nLin++ , 00 psay STR0040 + Transform(aTotDev[1,1],"@E 99,999,999.99") + Transform(aTotDev[1,2],"@E 99999,999.99") + Transform(aTotDev[1,3],"@E 99999,999.99") + Transform(aTotDev[1,4],"@E 9999,999.99") + Transform(aTotDev[1,5],"@E 9999,999.99") + Transform(aTotDev[1,6],"@E 9999,999.99") + Transform(aTotDev[1,7],"@E 99,999,999.99") + Transform(aTotDev[1,9],"@E 99,999,999.99") + Transform(aTotDev[1,8],"@E 99,999,999.99") + Transform(((aTotDev[1,8]/aTotDev[1,1])*100),"@E 9999.9")
@@ -3788,14 +3788,14 @@ Else
 	fwrite(outputfile,STR0040 + Transform(aTotDev[1,1],"@E 99,999,999.99") + Transform(aTotDev[1,2],"@E 99999,999.99") + Transform(aTotDev[1,3],"@E 99999,999.99") + Transform(aTotDev[1,4],"@E 9999,999.99") + Transform(aTotDev[1,5],"@E 9999,999.99") + Transform(aTotDev[1,6],"@E 9999,999.99") + Transform(aTotDev[1,7],"@E 99,999,999.99") + Transform(aTotDev[1,8],"@E 99,999,999.99") + Transform(aTotDev[1,9],"@E 99,999,999.99") + Transform(((aTotDev[1,8]/aTotDev[1,1])*100),"@E 9999.9")+CHR(13)+CHR(10))
 EndIf
 If MV_PAR04 >= 3
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin++
 	Else
 		nLin++
 		fwrite(outputfile," "+CHR(13)+CHR(10))
 	EndIf
 	For ni:=1 to Len(aNumDev)
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont ++
 			If nCont == 400
 				IncRegua()
@@ -3808,7 +3808,7 @@ If MV_PAR04 >= 3
 			EndIf
 		EndIf
 		If nLin >= 58
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -3847,7 +3847,7 @@ If MV_PAR04 >= 3
 		ElseIf left(aNumDev[ni,10],2) == "24"
 			cSeekDev := STR0075
 		EndIf
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			@ nLin++ , 01 psay left(cSeekDev+Iif(!Empty(aNumDev[ni,12]),aNumDev[ni,12],"--")+" "+Alltrim(aNumDev[ni,1])+" "+aNumDev[ni,2]+space(25),25)+Transform(aNumDev[ni,3]+aNumDev[ni,14],"@E 999,999,999.99")+Transform(aNumDev[ni,4],"@E 99999,999.99")+Transform(aNumDev[ni,5],"@E 99999,999.99")+Transform(aNumDev[ni,6],"@E 9999,999.99")+Transform(aNumDev[ni,7],"@E 9999,999.99")+Transform(aNumDev[ni,8],"@E 9999,999.99")+Transform(aNumDev[ni,9],"@E 99,999,999.99")+Transform(aNumDev[ni,11],"@E 99,999,999.99")+Transform(((aNumDev[ni,11]/(aNumDev[ni,3]+aNumDev[ni,14]))*100),"@E 9999.9")
 		Else
 			nLin++
@@ -3855,7 +3855,7 @@ If MV_PAR04 >= 3
 		EndIf
 	Next
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("*",220)
 Else
@@ -3885,7 +3885,7 @@ Static Function FS_OR25AE(aTotEnt,aGrpEnt,aNumEnt,aEntrad)
 
 local ni := 0
 If nLin >= 55
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin := 1
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	Else
@@ -3896,7 +3896,7 @@ If nLin >= 55
 		fwrite(outputfile,"Arquivo: \RELATO\_R250_"+cFil+".##r"+CHR(13)+CHR(10))
 	EndIf
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	nLin++
 	@ nLin++ , 00 psay STR0032
@@ -3917,7 +3917,7 @@ aSort(aEntrad,1,,{|x,y| x[1] < y[1]})
 If MV_PAR04 >= 3
 	For ni:=1 to Len(aEntrad)
 		If nLin >= 60
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -3935,7 +3935,7 @@ If MV_PAR04 >= 3
 			EndIf
 		EndIf
 		If !Empty(alltrim(aEntrad[ni,1]))
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				@ nLin++ , 04 psay aEntrad[ni,1] + "  " + aEntrad[ni,2] + "  " + Transform(aEntrad[ni,3],"@E 99,999,999.99")
 			Else
 				nLin++
@@ -3946,7 +3946,7 @@ If MV_PAR04 >= 3
 EndIf
 cMudou := "9"
 For ni:=1 to Len(aNumEnt)
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nCont ++
 		If nCont == 400
 			IncRegua()
@@ -3959,7 +3959,7 @@ For ni:=1 to Len(aNumEnt)
 		EndIf
 	EndIf
 	If nLin >= 60
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nLin := 1
 			nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 			nLin++
@@ -3980,7 +3980,7 @@ For ni:=1 to Len(aNumEnt)
 		cMudou := aNumEnt[ni,1]
 		nPos := aScan(aGrpEnt,{|x| x[1] == cMudou })
 		If MV_PAR04 >= 3
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin++
 			Else
 				nLin++
@@ -3988,7 +3988,7 @@ For ni:=1 to Len(aNumEnt)
 			EndIf
 		EndIf
 		If	nPos > 0
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				@ nLin++ , 02 psay aGrpEnt[nPos,2] + " " + Transform(aGrpEnt[nPos,3],"@E 99,999,999.99")
 			Else
 				nLin++
@@ -3997,7 +3997,7 @@ For ni:=1 to Len(aNumEnt)
 		EndIf
 	EndIf
 	If (MV_PAR04 >= 3 .and. !Empty(alltrim(aNumEnt[ni,2])))
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			@ nLin++ , 04 psay aNumEnt[ni,2] + "  " + left(aNumEnt[ni,3],30) + "  " + Transform(aNumEnt[ni,4],"@E 99,999,999.99")
 		Else
 			nLin++
@@ -4005,7 +4005,7 @@ For ni:=1 to Len(aNumEnt)
 		EndIf
 	EndIf
 Next
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("*",220)
 Else
@@ -4030,7 +4030,7 @@ Return
 Static Function FS_OR25AC(aTotCon,aTotPag,aGrpPag,aPecSrvOfi,aConPagNF)
 local ni := 0
 Local nVlrExt := nVlrInt := 0
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 Else
 	nLin := 2
@@ -4060,7 +4060,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 	+ Transform(aTotCon[1,15],"@E 99,999,999.99") ;// Resultado Final
 	+ Transform(aTotCon[1,16]/aTotCon[1,17],"@E 999,999,999.9") //; // Prz Medio
 	//	+ Transform((aTotCon[1,18]/aTotCon[1,1])*100,"@E 9999.9")	// % Desc
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin+=2
 		@ nLin++ , 62 psay STR0025
 		nLin+=2
@@ -4087,7 +4087,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 		Else // Interna
 			nVlrInt += aConPagNF[ni,6]
 		EndIf
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont ++
 			If nCont == 400
 				IncRegua()
@@ -4100,7 +4100,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 			EndIf
 		EndIf
 		If nLin >= 60
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin := 1
 				nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 				nLin++
@@ -4124,7 +4124,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 			nPos := aScan(aGrpPag,{|x| x[1] == cMudou })
 			If MV_PAR04 >= 3
 				nLin++
-				If FunName() # "OFIOR250"
+				If FunName() # "U_OFIOR250"
 					fwrite(outputfile," "+CHR(13)+CHR(10))
 				EndIf
 			EndIf
@@ -4154,7 +4154,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 			+ Transform(aGrpPag[nPos,17],"@E 99,999,999.99") ;// Resultado Final
 			+ Transform(aGrpPag[nPos,18]/aGrpPag[nPos,19],"@E 999,999,999.9") //; // Prz Medio
 			//			+ Transform((aGrpPag[nPos,20]/aGrpPag[nPos,3])*100,"@E 9999.9")	// % Desc
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				nLin++
 				@ nLin++ , 00 psay cGrpPag + " " + FS_ImpRM_250(cString)
 			Else
@@ -4171,7 +4171,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 				nPos := aScan(aTotPag,{|x| x[1] + x[2] == cMudou + cMudou2 })
 				If MV_PAR04 >= 3
 					nLin++
-					If FunName() # "OFIOR250"
+					If FunName() # "U_OFIOR250"
 						fwrite(outputfile," "+CHR(13)+CHR(10))
 					EndIf
 				EndIf
@@ -4191,7 +4191,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 				+ Transform(aTotPag[nPos,18],"@E 99,999,999.99") ;// Resultado Final
 				+ Transform(aTotPag[nPos,19]/aTotPag[nPos,20],"@E 999,999,999.9") //; // Prz Medio
 				//				+ Transform((aTotPag[nPos,21]/aTotPag[nPos,4])*100,"@E 9999.9")	// % Desc
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					@ nLin++ , 00 psay "  " + substr(aTotPag[nPos,2],2) + " " + aTotPag[nPos,3] + " "  + FS_ImpRM_250(cString)
 				Else
 					nLin++
@@ -4200,14 +4200,14 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 				EndIf
 				If MV_PAR04 >= 3
 					nLin++
-					If FunName() # "OFIOR250"
+					If FunName() # "U_OFIOR250"
 						fwrite(outputfile," "+CHR(13)+CHR(10))
 					EndIf
 				EndIf
 				cPulou := "JA"
 			EndIf
 			If nLin >= 59
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					nLin := 1
 					nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 					nLin++
@@ -4232,12 +4232,12 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 				If nPos > 0
 					If cPulou # "JA"
 						nLin++
-						If FunName() # "OFIOR250"
+						If FunName() # "U_OFIOR250"
 							fwrite(outputfile," "+CHR(13)+CHR(10))
 						EndIf
 					EndIf
 					cPulou := "NAO"
-					If FunName() == "OFIOR250"
+					If FunName() == "U_OFIOR250"
 						@ nLin++ , 00 psay "    " + aPecSrvOfi[nPos,4] + " " + Transform(aPecSrvOfi[nPos,3],"@E 99,999,999.99")
 					Else
 						nLin++
@@ -4246,7 +4246,7 @@ If MV_PAR06 == 2 .or. MV_PAR06 == 3
 				Endif
 			EndIf
 			cPulou := "NAO"
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				@ nLin++ , 00 psay "     " + aConPagNF[ni,3] + "-" + aConPagNF[ni,4] + " " + aConPagNF[ni,5] + " " + Transform(aConPagNF[ni,6],"@E 99,999,999.99")
 			Else
 				nLin++
@@ -4276,7 +4276,7 @@ ElseIf MV_PAR06 == 4
 	+ Transform(aTotCon[1,15],"@E 99,999,999.99") ;// Resultado Final
 	+ Transform(aTotCon[1,16]/aTotCon[1,17],"@E 999,999,999.9") //; // Prz Medio
 	//	+ Transform((aTotCon[1,18]/aTotCon[1,1])*100,"@E 9999.9")	// % Desc
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin+=2
 		@ nLin++ , 62 psay STR0059
 		nLin+=2
@@ -4296,7 +4296,7 @@ ElseIf MV_PAR06 == 4
 	aSort(aCCVend,1,,{|x,y| x[19]+x[2] < y[19]+y[2]})
 	cMudou := "9"
 	For ni:=1 to Len(aCCVend)
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nCont ++
 			If nCont == 400
 				IncRegua()
@@ -4310,7 +4310,7 @@ ElseIf MV_PAR06 == 4
 		EndIf
 		If ( ( aCCVend[ni,4] + aCCVend[ni,5] + aCCVend[ni,6] + aCCVend[ni,7] + aCCVend[ni,8] + aCCVend[ni,9] + aCCVend[ni,10] ) > 0 )
 			If nLin >= 60
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					nLin := 1
 					nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 					nLin++
@@ -4346,7 +4346,7 @@ ElseIf MV_PAR06 == 4
 				+ Transform(aTotCCV[nPos,16],"@E 99,999,999.99") ;// Resultado Final
 				+ Transform(aTotCCV[nPos,17]/aTotCCV[nPos,18],"@E 999,999,999.9") //; // Prz Medio
 				//				+ Transform((aTotCCV[nPos,19]/aTotCCV[nPos,2])*100,"@E 9999.9")	// % Desc
-				If FunName() == "OFIOR250"
+				If FunName() == "U_OFIOR250"
 					nLin++
 					@ nLin++ , 00 psay aCCVend[ni,19] + "  " + FS_ImpRM_250(cString)
 					nLin++
@@ -4374,7 +4374,7 @@ ElseIf MV_PAR06 == 4
 			+ Transform(aCCVend[ni,18],"@E 99,999,999.99") ;// Resultado Final
 			+ Transform(aCCVend[ni,20]/aCCVend[ni,21],"@E 999,999,999.9")// ; // Prz Medio
 			//			+ Transform((aCCVend[ni,22]/aCCVend[ni,4])*100,"@E 9999.9")	// % Desc
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				@ nLin++ , 00 psay "  " + aCCVend[ni,2] + " " + aCCVend[ni,3] + " "  + FS_ImpRM_250(cString)
 			Else
 				nLin++
@@ -4391,7 +4391,7 @@ ElseIf MV_PAR06 == 4
 	
 EndIf
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay STR0132+Transform(nVlrExt,"@E 999,999,999.99")
 	nLin++
@@ -4424,7 +4424,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function FS_ImpRM_250(cPar)
+Static Function FS_ImpRM_250(cPar)
 local iDisp := 0
 cParStr := cPar
 cParDisp := Alltrim(Upper(Mv_Par10))//"AHIGBCDEFJKLNOP"
@@ -4438,7 +4438,7 @@ For iDisp := 1 To Len(cParDisp)
 		cRet += &("Subs(cParStr,"+nPosic+")")
 	Endif
 Next
-If FunName() # "OFIOR250"
+If FunName() # "U_OFIOR250"
 	cRet := cRet +CHR(13)+CHR(10)
 endif
 Return('')
@@ -4465,7 +4465,7 @@ c0043 := STR0137
 c0044 := STR0138
 
 If nLin >= 50
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nLin := 1
 		nLin := cabec(ctitulo,cabec1,cabec2,nomeprog,tamanho,nCaracter) + 1
 	Else
@@ -4476,7 +4476,7 @@ If nLin >= 50
 		fwrite(outputfile,"Arquivo: \RELATO\_R250_"+cFil+".##r"+CHR(13)+CHR(10))
 	EndIf
 EndIf
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	nLin++
 	@ nLin++ , 00 psay Repl("-",220)
 	nLin++
@@ -4493,7 +4493,7 @@ Else
 	fwrite(outputfile," "+CHR(13)+CHR(10))
 EndIf
 If MV_PAR04 >= 2
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		@ nLin++ , 04 psay aIcmRet[2,1] + Transform(aIcmRet[2,2],"@E 999,999,999.99")
 		@ nLin++ , 04 psay aIcmRet[3,1] + Transform(aIcmRet[3,2],"@E 999,999,999.99")
 		@ nLin++ , 04 psay aIcmRet[4,1] + Transform(aIcmRet[4,2],"@E 999,999,999.99")
@@ -4535,7 +4535,7 @@ Local cAliasVV0 := "SQLVV0"
 ///////////////////////////////////
 
 nCont := 0
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	IncRegua()
 EndIf
 
@@ -4553,7 +4553,7 @@ aAdd(aTotVei,{ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0, 0}
 
 While !((cAliasVV0)->(Eof()))
 	
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nCont ++
 		If nCont == 400
 			IncRegua()
@@ -5233,7 +5233,7 @@ Local nPulaVEC := 0
 //         P  E  C  A  S         //
 ///////////////////////////////////
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	IncRegua()
 EndIf
 
@@ -5273,7 +5273,7 @@ nPulaVEC := Len(aPulaVEC)
 
 While !((cAliasVEC)->(Eof()))
 	
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nCont ++
 		If nCont == 400
 			IncRegua()
@@ -5516,7 +5516,7 @@ While !((cAliasVEC)->(Eof()))
 	
 	////////// TXT com Clientes/Itens //////////
 	If (cAliasVEC)->VEC_BALOFI == "B" .or. VOI->VOI_SITTPO # "3" // NAO CONSTAR INTERNOS
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			nMes := aScan(aTXTMes,{|x| x[1] == strzero(month(stod((cAliasVEC)->VEC_DATVEN)),2)+strzero(year(stod((cAliasVEC)->VEC_DATVEN)),4) })
 		EndIf
 		nTXTVda += nPvalvda
@@ -5533,7 +5533,7 @@ While !((cAliasVEC)->(Eof()))
 		If nTXTAux1 == 0
 			//			aAdd(aTXTCli,{ SD2->D2_CLIENTE + SD2->D2_LOJA + cTipGar, nPvalvda , space(12) , nPlucbru , space(12) , len(aTXTCli)+1, VOI->VOI_SITTPO })
 			aAdd(aTXTCli,{ SD2->D2_CLIENTE + SD2->D2_LOJA , nPvalvda , space(12) , nPlucbru , space(12) , len(aTXTCli)+1, VOI->VOI_SITTPO })
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				//				If VOI->VOI_SITTPO != "2" // se nao for garantia
 				aAdd(aTXTCliA,{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0})
 				//					nTXTAux1 := len(aTXTCliA)
@@ -5547,7 +5547,7 @@ While !((cAliasVEC)->(Eof()))
 			aTXTCli[nTXTAux1,2] += nPvalvda
 			aTXTCli[nTXTAux1,4] += nPlucbru
 		EndIf
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			If nMes > 0
 				If VOI->VOI_SITTPO != "2" // se nao for garantia
 					If Len(aTXTCliA) < nTXTAux1
@@ -5575,7 +5575,7 @@ While !((cAliasVEC)->(Eof()))
 		If nTXTAux1 == 0
 			//			aAdd(aTXTIte,{ (cAliasVEC)->VEC_GRUITE + (cAliasVEC)->VEC_CODITE + cTipGar, nPvalvda , space(12) , nPlucbru , space(12) , len(aTXTIte)+1 , VOI->VOI_SITTPO})
 			aAdd(aTXTIte,{ (cAliasVEC)->VEC_GRUITE + (cAliasVEC)->VEC_CODITE , nPvalvda , space(12) , nPlucbru , space(12) , len(aTXTIte)+1 , VOI->VOI_SITTPO,nQtdVda})
-			If FunName() == "OFIOR250"
+			If FunName() == "U_OFIOR250"
 				//				If VOI->VOI_SITTPO != "2" // se nao for garantia
 				aAdd(aTXTIteA,{0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0})
 				//					nTXTAux1 := len(aTXTIteA)
@@ -5590,7 +5590,7 @@ While !((cAliasVEC)->(Eof()))
 			aTXTIte[nTXTAux1,4] += nPlucbru
 			aTXTIte[nTXTAux1,8] += nQtdVda
 		EndIf
-		If FunName() == "OFIOR250"
+		If FunName() == "U_OFIOR250"
 			If nMes > 0
 				If VOI->VOI_SITTPO != "2" // se nao for garantia
 					If Len(aTXTIteA) < nTXTAux1
@@ -6571,7 +6571,7 @@ Local cAliasVSC := "SQLVSC"
 //    S  E  R  V  I  C  O  S     //
 ///////////////////////////////////
 
-If FunName() == "OFIOR250"
+If FunName() == "U_OFIOR250"
 	IncRegua()
 EndIf
 
@@ -6582,7 +6582,7 @@ cQuery += "FROM "
 cQuery += RetSqlName( "VSC" ) + " VSC "
 cQuery += "WHERE "
 cQuery += "VSC.VSC_FILIAL='"+ xFilial("VSC")+ "' AND VSC.VSC_DATVEN >= '"+dtos(mv_par01)+"' AND VSC.VSC_DATVEN <= '"+dtos(mv_par02)+"' AND "
-cQuery += "VSC.D_E_L_E_T_=' '
+cQuery += "VSC.D_E_L_E_T_=' 
 //ORDER BY VEC.VEC_NUMNFI,VEC.VEC_SERNFI,VEC.VEC_GRUITE,VEC.VEC_CODITE "
 
 dbUseArea( .T., "TOPCONN", TcGenQry(,,cQuery), cAliasVSC, .T., .T. )
@@ -6590,7 +6590,7 @@ dbUseArea( .T., "TOPCONN", TcGenQry(,,cQuery), cAliasVSC, .T., .T. )
 aAdd(aTotSrv,{ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0, 0, 0, 0 })
 While !((cAliasVSC)->(Eof()))
 	
-	If FunName() == "OFIOR250"
+	If FunName() == "U_OFIOR250"
 		nCont ++
 		If nCont == 400
 			IncRegua()
@@ -7039,7 +7039,7 @@ Return
 */
 // Parametro cNomeFun - Nome da Funcao+Parametros
 // Exemplo  cNomeFun := "FS_M_OR25C()" // Para chamar a partir de outro fonte, a funcao FS_M_OR25C()
-Function OR250CHFUN(cNomeFun)
+Static Function OR250CHFUN(cNomeFun)
 
 DEFAULT cNomeFun := ""
 

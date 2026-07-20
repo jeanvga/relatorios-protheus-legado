@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCR150(aAnos,nAnoAtual,nFncTot,nFncBai,nFncPen,nPlnTot,nPlnBai,nPlnPen,nPlnTot,nPlnBai,nPlnPen)
+User Function QNCR150(aAnos,nAnoAtual,nFncTot,nFncBai,nFncPen,nPlnTot,nPlnBai,nPlnPen,nPlnTot,nPlnBai,nPlnPen)
 Local oFont10, oFont10A, oFont15 
 Local lin := 200
 Local cAno:= StrZero(Year(dDataBase),4)

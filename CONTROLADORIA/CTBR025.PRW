@@ -12,7 +12,7 @@
 @obs	 
 */
 //-------------------------------------------------------------------
-Function CTBR025()
+User Function CTBR025()
 
 Local oReport
 Local lTReport	:= TRepInUse()

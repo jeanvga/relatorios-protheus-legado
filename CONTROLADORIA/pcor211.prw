@@ -1,13 +1,13 @@
 #INCLUDE "PCOR211.ch"
 #INCLUDE "PROTHEUS.ch"
 
-Function PCOR211(aOrigem,aComparado,cVersao1,cVersao2,aPerg)
+User Function PCOR211(aOrigem,aComparado,cVersao1,cVersao2,aPerg)
 
-PCOR211R4(aOrigem,aComparado,cVersao1,cVersao2,aPerg)
+U_PCOR211R4(aOrigem,aComparado,cVersao1,cVersao2,aPerg)
 
 Return
 
-Function PCOR211R4(aOrigem,aComparado,cVersao1,cVersao2,aPerg)
+User Function PCOR211R4(aOrigem,aComparado,cVersao1,cVersao2,aPerg)
 Local aArea		:= GetArea()
 
 //OBSERVACAO NAO TIRAR A LINHA ABAIXO POIS VARIAVEL SERA UTILIZADA NA CONSULTA PADRAO AKE1

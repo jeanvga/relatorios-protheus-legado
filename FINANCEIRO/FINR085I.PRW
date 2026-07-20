@@ -14,7 +14,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function FINR085I(cCert,cSerie,lDireto)
+User Function FINR085I(cCert,cSerie,lDireto)
 Local cPerg := "FIN85I"
 Default lDireto := .F.
 

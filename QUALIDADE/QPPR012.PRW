@@ -24,7 +24,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR012
+User Function QPPR012
 
 Local cPecaRev	:= ""
 Local lPergunte	:= .F.
@@ -104,7 +104,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR012PROC(cPecaRev,lEquipe,lJPEG)
+Static Function QPPR012PROC(cPecaRev,lEquipe,lJPEG)
 
 Local nQtde		:= 0
 Local aCarac 	:= {}
@@ -214,14 +214,14 @@ ProcRegua(nQtde)
 If mv_par04 == 1 .or. mv_par03 == 1		// Cronograma
 	IncProc(STR0001+STR0002) //"Imprimindo "###"Cronograma"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR110(Nil,cPecaRev,IIF(lJPEG,cArqTmp,"")) 
+	U_QPPR110(Nil,cPecaRev,IIF(lJPEG,cArqTmp,"")) 
 	QPPR012ATT(cArqTmp," - QPPR110 - "+STR0002)
 Endif
 
 If mv_par05 == 1 .or. mv_par03 == 1		// Viabilidade
 	IncProc(STR0001+STR0003) //"Imprimindo "###"Viabilidade"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR140(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR140(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR140 - "+STR0003)
 Endif
 
@@ -229,7 +229,7 @@ If mv_par06 == 1 .or. mv_par03 == 1		// Estudo de RR
 	IncProc(STR0001+STR0004) //"Imprimindo "###"RR"
 	For nCont := 1 To Len(aCarac)
 		cArqTmp := CriaTrab(,.F.)
-		QMTR150(Nil,cPecaRev+aCarac[nCont,1],IIF(lJPEG,cArqTmp+Alltrim(Str(nCont)),""))
+		U_QMTR150(Nil,cPecaRev+aCarac[nCont,1],IIF(lJPEG,cArqTmp+Alltrim(Str(nCont)),""))
 		QPPR012ATT(cArqTmp+Alltrim(Str(nCont))," - QMTR150 - "+STR0004)
 	Next nCont
 Endif
@@ -239,7 +239,7 @@ If mv_par07 == 1 .or. mv_par03 == 1		// Capabilidade
 	For nCont := 1 To Len(aCarac)
 		For nSeq := 0 To Val(aCarac[nCont,2])
 			cArqTmp := CriaTrab(,.F.)
-			QPPR170(Nil,Nil,cPecaRev+aCarac[nCont,1]+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nCont))+Alltrim(Str(nSeq)),""))
+			U_QPPR170(Nil,Nil,cPecaRev+aCarac[nCont,1]+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nCont))+Alltrim(Str(nSeq)),""))
 			QPPR012ATT(cArqTmp+Alltrim(Str(nCont))+Alltrim(Str(nSeq))," - QPPR170 - "+STR0005)
 		Next nSeq
 	Next nCont
@@ -251,7 +251,7 @@ If mv_par08 == 1 .or. mv_par03 == 1		// Ensaio Dimensional
 	IncProc(STR0001+STR0006) //"Imprimindo "###"Ensaio Dimensional"	
 	For nSeq := 0 To Val(cSeqQKB)
 		cArqTmp := CriaTrab(,.F.)
-		QPPR180(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
+		U_QPPR180(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
 		QPPR012ATT(cArqTmp+Alltrim(Str(nSeq))," - QPPR180 - "+STR0006)
 	Next nSeq
 	Pergunte("PPR012",.F.)
@@ -261,7 +261,7 @@ If mv_par09 == 1 .or. mv_par03 == 1		// Ensaio Material
 	IncProc(STR0001+STR0007) //"Imprimindo "###"Ensaio Material"
 	For nSeq := 0 To Val(cSeqQKD)
 		cArqTmp := CriaTrab(,.F.)
-		QPPR190(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
+		U_QPPR190(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
 		QPPR012ATT(cArqTmp+Alltrim(Str(nSeq))," - QPPR190 - "+STR0007)
 	Next nSeq
 Endif
@@ -270,7 +270,7 @@ If mv_par10 == 1 .or. mv_par03 == 1		// Ensaio Desempenho
 	IncProc(STR0001+STR0008) //"Imprimindo "###"Ensaio Desempenho"
 	For nSeq := 0 To Val(cSeqQKC)
 		cArqTmp := CriaTrab(,.F.)
-		QPPR200(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
+		U_QPPR200(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
 		QPPR012ATT(cArqTmp+Alltrim(Str(nSeq))," - QPPR200 - "+STR0008)
 	Next nSeq
 Endif
@@ -278,21 +278,21 @@ Endif
 If mv_par11 == 1 .or. mv_par03 == 1		// Aprovac. Aparencia
 	IncProc(STR0001+STR0009) //"Imprimindo "###"Aprovacao de Aparencia"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR210(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR210(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR210 - "+STR0009)
 Endif
 
 If mv_par12 == 1 .or. mv_par03 == 1 	// Certif. Submissao
 	IncProc(STR0001+STR0010) //"Imprimindo "###"Certificado de Submissao"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR220(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR220(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR220 - "+STR0010)
 Endif
 
 If mv_par13 == 1 .or. mv_par03 == 1		// Plano de Controle
 	IncProc(STR0001+STR0011) //"Imprimindo "###"Plano de Controle"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR160(Nil,cPecaRev+AllTrim(STR(mv_par24-1)),IIF(lJPEG,cArqTmp,""))
+	U_QPPR160(Nil,cPecaRev+AllTrim(STR(mv_par24-1)),IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR160 - "+STR0011)
 Endif
 
@@ -300,10 +300,10 @@ If mv_par14 == 1 .or. mv_par03 == 1 	// FMEA Projeto
 	IncProc(STR0001+STR0012) //"Imprimindo "###"FMEA de Projeto"
 	cArqTmp := CriaTrab(,.F.)
 	If lFMEA4a
-		QPPR370(Nil,IIf(mv_par25 == 2,.T.,.F.),cPecaRev,IIF(lJPEG,cArqTmp,.F.),IIf(mv_par25 == 2,.T.,.F.))
+		U_QPPR370(Nil,IIf(mv_par25 == 2,.T.,.F.),cPecaRev,IIF(lJPEG,cArqTmp,.F.),IIf(mv_par25 == 2,.T.,.F.))
 		QPPR012ATT(cArqTmp," - QPPR370 - "+STR0012)
 	Else
-		QPPR120(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+		U_QPPR120(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 		QPPR012ATT(cArqTmp," - QPPR120 - "+STR0012)
 	Endif
 Endif
@@ -312,10 +312,10 @@ If mv_par15 == 1 .or. mv_par03 == 1 	// FMEA Processo
 	IncProc(STR0001+STR0013) //"Imprimindo "###"FMEA de Processo"
 	cArqTmp := CriaTrab(,.F.)        
 	If lFMEA4a
-		QPPR380(Nil,IIf(mv_par25 == 2,.T.,.F.),cPecaRev,IIF(lJPEG,cArqTmp,.F.),IIf(mv_par25 == 2,.T.,.F.))
+		U_QPPR380(Nil,IIf(mv_par25 == 2,.T.,.F.),cPecaRev,IIF(lJPEG,cArqTmp,.F.),IIf(mv_par25 == 2,.T.,.F.))
 		QPPR012ATT(cArqTmp," - QPPR380 - "+STR0013)
 	Else
-		QPPR130(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+		U_QPPR130(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 		QPPR012ATT(cArqTmp," - QPPR130 - "+STR0013)
 	Endif
 Endif
@@ -323,21 +323,21 @@ Endif
 If mv_par16 == 1 .or. mv_par03 == 1		// Sumario e APQP
 	IncProc(STR0001+STR0014) //"Imprimindo "###"Sumario e APQP"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR230(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR230(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR230 - "+STR0014)
 Endif
 
 If mv_par17 == 1 .or. mv_par03 == 1		// Diagrama de Fluxo
 	IncProc(STR0001+STR0015) //"Imprimindo "###"Diagrama de Fluxo"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR150(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR150(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR150 - "+STR0015)
 Endif
 
 If mv_par18 == 1 .or. mv_par03 == 1 	// Aprovacao Interina-GM
 	IncProc(STR0001+STR0016) //"Imprimindo "###"Aprovacao Interina-GM"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR240(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR240(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR240 - "+STR0016)
 Endif
 
@@ -345,76 +345,76 @@ If mv_par19 == 1 .or. mv_par03 == 1		// Checklist APQP A1 A8
 	IncProc(STR0001+STR0017) //"Imprimindo "###"Checklist APQP A1 A8"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR250(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR250(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR250 - "+STR0022) //"Checklist APQP A1"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR260(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR260(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR260 - "+STR0023) //"Checklist APQP A2"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR270(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR270(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR270 - "+STR0024) //"Checklist APQP A3"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR280(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR280(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR280 - "+STR0025) //"Checklist APQP A4"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR290(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR290(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR290 - "+STR0026) //"Checklist APQP A5"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR300(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR300(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR300 - "+STR0027) //"Checklist APQP A6"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR310(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR310(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR310 - "+STR0028) //"Checklist APQP A7"
 	
 	cArqTmp := CriaTrab(,.F.)
-	QPPR320(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR320(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR320 - "+STR0029) //"Checklist APQP A8"
 Endif
 
 If mv_par20 == 1 .or. mv_par03 == 1		// Checklist Granel
 	IncProc(STR0001+STR0018) //"Imprimindo "###"Checklist Granel"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR330(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR330(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR330 - "+STR0018)
 Endif
 
 If mv_par21 == 1 .or. mv_par03 == 1		// PSA
 	IncProc(STR0001+STR0019) //"Imprimindo "###"PSA"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR340(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR340(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR340 - "+STR0019)
 Endif
 
 If mv_par22 == 1 .or. mv_par03 == 1  	// VDA
 	IncProc(STR0001+STR0020) //"Imprimindo "###"VDA"
 	cArqTmp := CriaTrab(,.F.)
-	QPPR350(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR350(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR350 - "+STR0020)
 	cArqTmp := CriaTrab(,.F.)
-	QPPR360(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR360(Nil,cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR360 - "+STR0020)
 	
 	For nSeq := 0 To Val(cSeqQKB)
 			cArqTmp := CriaTrab(,.F.)
-			QPPR180V(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
+			U_QPPR180V(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
 			QPPR012ATT(cArqTmp+Alltrim(Str(nSeq))," - QPPR180V - "+STR0020)
 	Next nSeq
 
 	For nSeq := 0 To Val(cSeqQKD)
 			cArqTmp := CriaTrab(,.F.)
-			QPPR190V(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,"QPPR190V"+Alltrim(Str(nSeq)),""))
+			U_QPPR190V(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,"QPPR190V"+Alltrim(Str(nSeq)),""))
 			QPPR012ATT(cArqTmp+Alltrim(Str(nSeq))," - QPPR190V - "+STR0020)
 	Next nSeq
 	
 	For nSeq := 0 To Val(cSeqQKC)
 			cArqTmp := CriaTrab(,.F.)
-			QPPR200V(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
+			U_QPPR200V(Nil,cPecaRev+StrZero(nSeq,3),IIF(lJPEG,cArqTmp+Alltrim(Str(nSeq)),""))
 			QPPR012ATT(cArqTmp+Alltrim(Str(nSeq))," - QPPR200V - "+STR0020)
 	Next nSeq
 Endif
@@ -422,7 +422,7 @@ Endif
 If lEquipe
 	IncProc(STR0001+STR0021)	//"Imprimindo "###"Equipe Multifuncional" 
 	cArqTmp := CriaTrab(,.F.)
-	QPPR040(.F., cPecaRev,IIF(lJPEG,cArqTmp,""))
+	U_QPPR040(.F., cPecaRev,IIF(lJPEG,cArqTmp,""))
 	QPPR012ATT(cArqTmp," - QPPR040 - "+STR0021)
 Endif
 
@@ -446,7 +446,7 @@ Return Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QPPR012ATT(cNome,cTexto)
+Static Function QPPR012ATT(cNome,cTexto)
 
 Local aArqAux  := {}
 Local nY       := 0
@@ -477,10 +477,10 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QPPR012MAIL() 
+Static Function QPPR012MAIL() 
 
 Local aArq    := {}  
-Local aDados  := QPPR012TO() 
+Local aDados  := U_QPPR012TO() 
 Local cBody   := "" 
 Local aUsrMat := QA_USUARIO() 
 Local nY      := 0 
@@ -532,7 +532,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QPPR012TO()
+User Function QPPR012TO()
             
 Local cEmail := ""    
 Local cCorpo := ""  

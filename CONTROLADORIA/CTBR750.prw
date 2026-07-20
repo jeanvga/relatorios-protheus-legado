@@ -8,7 +8,7 @@ Relatório de movimentos de apuração contábil.
 @since 12/02/2015
 @version 1.0
 /*/
-Function CTBR750()
+User Function CTBR750()
 	//MV_PAR01 - Apuração de?
 	//MV_PAR02 - Apuração até?
 	//MV_PAR03 - Tipo de Saldo.
@@ -235,7 +235,7 @@ Static Function PrintReport(oReport,cAliasMov,aFilial)
 	EndIf
 Return
 
-Function CBR750Total(cAliasMov)
+Static Function CBR750Total(cAliasMov)
 Local cOcor :=  (cAliasMov)->CQI_OCOR
 
 Do Case

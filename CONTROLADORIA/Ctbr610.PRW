@@ -20,7 +20,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbR610()          
+User Function CtbR610()          
 
 Private dFinalA
 Private dFinal
@@ -42,7 +42,7 @@ Private cCalend		:= ""
 Private cRetSX5SL 	:= ""  
 
 If TRepInUse() 
-	CTBR610R4()
+	U_CTBR610R4()
 Else
 	MsgAlert( OemToAnsi(STR0030) )//"Relatorio disponível apenas em TReport."
 EndIf
@@ -74,7 +74,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR610R4()                           
+User Function CTBR610R4()                           
 
 Private lImpSeg2	:= .F.
 Private lImpSeg3	:= .F.

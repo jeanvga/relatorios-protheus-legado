@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Matr918 ()
+User Function Matr918 ()
 	Local	lRet	:=	.T.
 	Private lEnd		:=.F.
 	Private lAbortPrint :=.F.
@@ -73,7 +73,7 @@ Return (lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function ImpConfDnf ()
+Static Function ImpConfDnf ()
 	Local 	aArea		:= 	GetArea ()
 	Local 	cPerg		:= 	"MTA977"
 	Local 	nOpca		:=	0
@@ -628,7 +628,7 @@ Return (cDec)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */         
 
-Function ApagTempor(cAls)
+Static Function ApagTempor(cAls)
 
 If cAls=="R00"
 	dbSelectArea("R00")

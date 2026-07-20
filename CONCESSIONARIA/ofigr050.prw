@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function OFIGR050()
+User Function OFIGR050()
 
 Local aOrd           := {}
 Local cDesc1         := STR0001 //"Este programa tem como objetivo imprimir as garantias"
@@ -167,7 +167,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function OFIG050IMP(lEnd,wnrel,cString)
+Static Function OFIG050IMP(lEnd,wnrel,cString)
 
 Local nCntFor
 Local nTotSrv 	:= 0 , nTotPOsv := 0 , nIte := 0
@@ -522,7 +522,7 @@ Return( nLin )
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                            
-Function FS_LEVRES(aResumo,dDataRef,nDataValid)
+Static Function FS_LEVRES(aResumo,dDataRef,nDataValid)
 
 Local bFound := {|cStr| ( cStrx := cStr , Ascan(aResumo,{|x| x[1] == cStrx }) ) } , nColVet := 0
 
@@ -706,7 +706,7 @@ Return(aResumo)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */                           
-Function FS_IMPRES(aResumo,dDataRef)
+Static Function FS_IMPRES(aResumo,dDataRef)
 
 Local nContRes := 0
 

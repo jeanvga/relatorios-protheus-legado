@@ -16,7 +16,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function VEIVR230
+User Function VEIVR230
 
 Local cDesc1	 := STR0016 //Movimento de Entrada e Saida de Veiculos
 Local cDesc2	 := ""
@@ -70,7 +70,7 @@ nLivro := MV_PAR03
 nFolha := MV_PAR04
 
 SetDefault(aReturn,cAlias)
-RptStatus( { |lEnd| ImpVVR230(@lEnd,cNomeRel,cAlias) } , cTitulo )
+RptStatus( { |lEnd| U_ImpVVR230(@lEnd,cNomeRel,cAlias) } , cTitulo )
 If aReturn[5] == 1
 	OurSpool( cNomeRel )
 EndIf
@@ -88,7 +88,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ImpVVR230(lEnd,wNRel,cAlias)
+User Function ImpVVR230(lEnd,wNRel,cAlias)
 Local ni := 1
 Local j:=1
 Local cNomMOT2 := ""

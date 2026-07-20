@@ -12,7 +12,7 @@ Relatório do Livro Diário - chamada do Pergunte
 @since 18/04/2014
 @version P120
 */
-Function CTBR811()
+User Function CTBR811()
 	
 	Local lContinua := .T.
 	
@@ -542,7 +542,7 @@ Validação parametros do agrupador
 @version P120
 
 */
-Function CTBR811V(nTipo)
+User Function CTBR811V(nTipo)
 
 	Local lRet    := .T.
 	Default nTipo := 0
@@ -573,7 +573,7 @@ MarkBrowse com os Modulos que podem ser impressos.
 @version P120
 
 */
-Function C811Mark(lDest)
+Static Function C811Mark(lDest)
 
 	Local aArea		:= GetArea()
 	Local aStruct	:= {}
@@ -664,7 +664,7 @@ Faz gravação no campo OK com a marcação.
 @since  30/04/2014
 @version 12
 */
-Function C811bMark(oMrkBrowse,cArqTrab)
+Static Function C811bMark(oMrkBrowse,cArqTrab)
 	
 	Local cMarca := oMrkBrowse:Mark()
 
@@ -693,7 +693,7 @@ Grava em um array os Modulos Selecionados.
 @since  30/04/2014
 @version 12
 */
-Function C811Grava(cArqTrab, aMod)
+Static Function C811Grava(cArqTrab, aMod)
 	
 	Local lRet		:= .T.
 	Local nRecNo	:= 0
@@ -718,7 +718,7 @@ Funcion utilizada para deshabilitar o habilitar campos de diferentes modulos.
 @since  30/04/2014
 @version 12
 */
-Function C811Disable(nX, oSection1, oSection2, oSection3, oSection4)
+Static Function C811Disable(nX, oSection1, oSection2, oSection3, oSection4)
 
 	If aMod[nX][1] $ '02|06'
 		//Habilita os campos do Compras / Financeiro	

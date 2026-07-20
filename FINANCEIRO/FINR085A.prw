@@ -19,7 +19,7 @@
 				 |        |           |el rango de ordenes de pago - Argentina
 				 |        |           |*/
 				 
-Function FINR085A()
+User Function FINR085A()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Declaracao de Variaveis                                             ³
@@ -45,7 +45,7 @@ Local aStru 		:= {}
 Local nLoop 		:= 0 
 Local cPosReg 		:= ""
 Local nTamFil		:= TamSX3("EK_FILIAL")[1]
-Local lTRepAndin	:= (cPaisLoc $ "EQU" .And. FunName() == "FINR085A" .And. TRepInUse())
+Local lTRepAndin	:= (cPaisLoc $ "EQU" .And. FunName() == "U_FINR085A" .And. TRepInUse())
 Private tamanho		:= "P"
 Private limite		:= 80
 Private titulo		:= OemToAnsi(STR0002)  //Impressao das Ordens de Pagamento
@@ -414,7 +414,7 @@ Local cTcMoeda    := ""
 Local nTxMoeda    := 0
 Local cTipoRet	  := ""
 Local lCBU		  := .F.
-Local lTRepAndin  := (cPaisLoc $ "EQU" .And. FunName() == "FINR085A" .And. TRepInUse())
+Local lTRepAndin  := (cPaisLoc $ "EQU" .And. FunName() == "U_FINR085A" .And. TRepInUse())
 Local nRow		  := 0
 Local nCol		  := 0
 Local cPictVal	  := GetSx3Cache("EK_VALOR", "X3_PICTURE")

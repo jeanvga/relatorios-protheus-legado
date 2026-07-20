@@ -18,7 +18,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PMSR340()
+User Function PMSR340()
 	Local oReport
 	If PMSBLKINT()
 		Return Nil
@@ -560,7 +560,7 @@ Do Case
 	  	dDataAnt := AFP->AFP_DTCALC
 	  	
 	  	oProjeto:Cell("AF8_PROJET"):SetBlock({||AFP->AFP_PROJET})
-	  	oProjeto:Cell("AF8_DESCRI"):SetBlock({||Substr(GetProjDesc(AFP->AFP_PROJET), 1, 30)})
+	  	oProjeto:Cell("AF8_DESCRI"):SetBlock({||Substr(U_GetProjDesc(AFP->AFP_PROJET), 1, 30)})
 	  	
 	  	oEdt:Cell("AFC_EDT"):SetBlock({||AFP->AFP_EDT})
 	  	oEdt:Cell("AFC_DESCRI"):SetBlock({||GetEDTDesc(AFC->AFC_EDT)})
@@ -642,7 +642,7 @@ Do Case
 		dDataAnt := AFP->AFP_DTATU
 		
 	  	oProjeto:Cell("AF8_PROJET"):SetBlock({||AFP->AFP_PROJET})
-	  	oProjeto:Cell("AF8_DESCRI"):SetBlock({||Substr(GetProjDesc(AFP->AFP_PROJET), 1, 30)})
+	  	oProjeto:Cell("AF8_DESCRI"):SetBlock({||Substr(U_GetProjDesc(AFP->AFP_PROJET), 1, 30)})
 	  	
 	  	oEdt:Cell("AFC_EDT"):SetBlock({||AFP->AFP_EDT})
 	  	oEdt:Cell("AFC_DESCRI"):SetBlock({||GetEDTDesc(AFP->AFP_EDT)})
@@ -739,7 +739,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function GetEDTDesc(cCode)
+Static Function GetEDTDesc(cCode)
 Local aAreaAFC := GetArea("AFC")
 Local cBuffer  := ""
 
@@ -768,7 +768,7 @@ Return cBuffer
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function GetTaskDesc(cCode)
+Static Function GetTaskDesc(cCode)
 	Local aAreaAF9 := GetArea("AF9")
 	Local cBuffer  := ""
 

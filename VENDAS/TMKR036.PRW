@@ -55,7 +55,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/  
-Function TMKR036()
+User Function TMKR036()
 Local oReport	//Objeto relatorio TReport (Release 4)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -612,7 +612,7 @@ Else
 								
 								cAuxObs := ""
 								For nW := 1 To Len(aScripts[nScripts][3][nPosResp][9])
-									aLinhas := TkMemo(aScripts[nScripts][3][nPosResp][9][nW],999)
+									aLinhas := U_TkMemo(aScripts[nScripts][3][nPosResp][9][nW],999)
 									For nI := 1 to Len(aLinhas)
 										cAuxObs += aLinhas[nI] + " " + CRLF
 									Next nI

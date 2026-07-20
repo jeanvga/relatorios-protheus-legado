@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function ctbr047()
+User Function ctbr047()
 Private titulo		:= ""
 Private nomeprog	:= "CTBR047"
 Private oReport		:= Nil
@@ -64,7 +64,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function ReportDf()
+Static Function ReportDf()
 
 Local cReport		:= "CTBR047"
 Local cDesc			:= OemToAnsi(STR0001) + OemToAnsi(STR0002) + OemToAnsi(STR0003)//' Este programa imprimira el Balance Parcial de Verificacion (MODO HORIZONTAL), la' ##  'cuenta se imprime limitando a 20 caracteres y su descripcion esta limitada a 40 caracteres.' ## 'BALANCE PARCIAL DE VERIFICACION'

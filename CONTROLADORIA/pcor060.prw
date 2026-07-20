@@ -22,7 +22,7 @@ Static _oPCOR0602
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PCOR060( lCallPrg, aPerg, lPerg)
+User Function PCOR060( lCallPrg, aPerg, lPerg)
 
 Local oDlg
 Local oListBox
@@ -76,7 +76,7 @@ Default aPerg 		:= {}
 			EndIf
 			
 			If lOk
-				bPrintRel := { || PCOR060(.T.,,.T.) }
+				bPrintRel := { || U_PCOR060(.T.,,.T.) }
 				aPerVisao := {Str(MV_PAR02,1), MV_PAR03, MV_PAR04}
 				PCO180EXE("AKN", AKN->(Recno()), 2,,, aPerVisao, .T., bPrintRel)
 				DelPCOA180()
@@ -164,7 +164,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function PCOR060Proc()
+Static Function PCOR060Proc()
 
 Local aEstrutAKO	:= {}
 Local aEstrutTOT	:= {}
@@ -347,7 +347,7 @@ Return oReport
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR060Prt( oReport )
+Static Function PCOR060Prt( oReport )
 
 Local oVisao		:= oReport:Section(1)
 Local oContaOG	:= oReport:Section(1):Section(1)
@@ -420,7 +420,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR060_It( cVisGer, cCO )
+Static Function PCOR060_It( cVisGer, cCO )
 Local aArea		:= GetArea()
 Local aAreaAKO	:= AKO->(GetArea())
                   
@@ -653,7 +653,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function PCOR060It(cVisGer,cCO)
+User Function PCOR060It(cVisGer,cCO)
 Local aArea		:= GetArea()
 Local aAreaAKO	:= AKO->(GetArea())
                   
@@ -669,7 +669,7 @@ dbSelectArea("AKO")
 dbSetOrder(2)
 If MsSeek(xFilial()+cVisGer+cCO)
    	While !Eof() .And. AKO->AKO_FILIAL+AKO->AKO_CODIGO+AKO->AKO_COPAI==xFilial("AKO")+cVisGer+cCO
-		PCOR060It(AKO_CODIGO,AKO_CO)
+		U_PCOR060It(AKO_CODIGO,AKO_CO)
 		dbSelectArea("AKO")
 		dbSkip()
 	End

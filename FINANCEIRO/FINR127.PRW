@@ -8,7 +8,7 @@
 @author Clovis Magenta
 @since 16/06/10
 -----------------------------------------------------------------*/
-Function FINR127()
+User Function FINR127()
 
 	Local oReport
 
@@ -99,13 +99,13 @@ Static Function PrintReport(oReport)
 		cQuery += " AND SE1.E1_TIPOFAT = ' ' "
 		cQuery += " AND SE1.E1_TIPO NOT IN ('RA ', 'NCC') "
 		cQuery += " AND SE1.E1_TIPO NOT IN ('AB-','IR-', 'IN-','IS-','PI-','CF-','CS-','FU-','FE-','PR') "
-		cQuery += " AND SE5.E5_MOTBX NOT IN ('DSD','LIQ','FAT','REN')
+		cQuery += " AND SE5.E5_MOTBX NOT IN ('DSD','LIQ','FAT','REN'
 		cQuery += " AND SE5.E5_TIPODOC NOT IN ( 'DC' , 'JR' , 'MT' , 'CM' , 'CX' , 'DB' ) "
 		cQuery += " AND SE5.E5_SITUACA <> 'C' "
 		cQuery += " AND SE1.D_E_L_E_T_ = ' ' "
 		cQuery += " AND SA1.D_E_L_E_T_ = ' ' "
 		cQuery += " AND SE5.D_E_L_E_T_ = ' ' "  
-			cQuery += " AND (SE1.E1_CLIENTE || SE1.E1_LOJA) NOT IN (
+			cQuery += " AND (SE1.E1_CLIENTE || SE1.E1_LOJA) NOT IN 
 			cQuery += " SELECT "
 			cQuery += " A.E1_CLIENTE || A.E1_LOJA "
 			cQuery += " FROM " + RetSqlName('SE1') + " A " 
@@ -156,7 +156,7 @@ Static Function PrintReport(oReport)
 		cQuery += " AND SE1.D_E_L_E_T_ = ' ' "
 		cQuery += " AND SA1.D_E_L_E_T_ = ' ' "
 		cQuery += " AND SE5.D_E_L_E_T_ = ' ' "
-		cQuery += " AND SE1.E1_CLIENTE || SE1.E1_LOJA NOT IN (
+		cQuery += " AND SE1.E1_CLIENTE || SE1.E1_LOJA NOT IN 
 			cQuery += " SELECT "
 			cQuery += " A.E1_CLIENTE || A.E1_LOJA "
 			cQuery += " FROM " + RetSqlName('SE1') + " A " 

@@ -17,7 +17,7 @@ Relatorio de Anexo de Fatura
 @version	P12   
 /*/
 //------------------------------------------------------------------------------//
-Function TECR930A()
+User Function TECR930A()
 
 Local oReport
 

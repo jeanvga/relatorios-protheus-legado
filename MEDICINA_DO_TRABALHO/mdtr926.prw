@@ -15,7 +15,7 @@ Impressao da folha de comprovante de votacao CIPA
 @since 09/10/2006
 /*/
 //---------------------------------------------------------------------
-Function MDTR926(cCodMandato,cCliente,cLoja)
+User Function MDTR926(cCodMandato,cCliente,cLoja)
 
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()

@@ -20,7 +20,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR045()
+User Function TMKR045()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -507,22 +507,22 @@ For nX := 1 To Len(aResult)
 	//³ Imprime o cabecalho da secao (somente no primeiro item) ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	If nX == 1
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,050 PSay STR0011 //"Posição atual por Regra de Seleção"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,040 PSay STR0012 //"(Informa títulos da Telecobrança não pagos, que não foram alocados p/ nenhum operador e agrupados por Regra de Seleção)"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,000 PSay __PrtFatLine()
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,002 PSay STR0013 //"Nome da Regra"
 		@ nLi,060 PSay STR0014 //"Total de Títulos"
 		@ nLi,090 PSay STR0015 //"Total de Clientes"
 		@ nLi,120 PSay STR0016 //"Valor (R$)"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 		@ nLi,000 PSay __PrtThinLine()
 	EndIf
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 	@ nLi,002 PSay aResult[nX][1] 
 	@ nLi,060 PSay PadL(TransForm(aResult[nX][2], '@E 999999999'),16)		// Total de Titulos
 	@ nLi,090 PSay PadL(TransForm(aResult[nX][3], '@E 999999999'),17)		// Total de Clientes
@@ -545,23 +545,23 @@ For nX := 1 To Len(aNaoAcionados)
 	//³ Imprime o cabecalho da secao (somente no primeiro item) ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	If nX == 1
-		TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,040 PSay STR0017 //"Quantidade de títulos não acionados por Regra de Seleção"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)			
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)			
 		@ nLi,020 PSay STR0018 //"(Títulos da Telecobr. não pagos, não alocados p/ nenhum operador, mas que o cliente possua títulos na pendência de um operador)"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,000 PSay __PrtFatLine()
 		
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)
 		@ nLi,002 PSay STR0013	//"Nome da Regra"
 		@ nLi,060 PSay STR0014	//"Total de Títulos"
 		@ nLi,090 PSay STR0015	//"Total de Clientes"
 		@ nLi,120 PSay STR0016	//"Valor (R$)"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 		@ nLi,000 PSay __PrtThinLine()
 	EndIf
 	
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 	@ nLi,002 PSay aNaoAcionados[nX][1] 
 	@ nLi,060 PSay PadL(TransForm(aNaoAcionados[nX][2], '@E 999999999'),16)		// Total de Titulos
 	@ nLi,090 PSay PadL(TransForm(aNaoAcionados[nX][3], '@E 999999999'),17)		// Total de Clientes
@@ -579,7 +579,7 @@ Next nX
 For nX := 1 To Len(aTotais)
 
 	If lEnd
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@nLi,000 PSay STR0010	//"CANCELADO PELO OPERADOR"
 		Exit
 	EndIf
@@ -588,16 +588,16 @@ For nX := 1 To Len(aTotais)
 	//³ Imprime o cabecalho da secao (somente no primeiro item) ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	If nX == 1
-		TkIncLine(@nLi,4,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,4,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,002 PSay STR0019	//"Indicadores"
 		@ nLi,060 PSay STR0014	//"Total de Títulos"
 		@ nLi,090 PSay STR0015	//"Total de Clientes"
 		@ nLi,120 PSay STR0016	//"Valor (R$)"
-		TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+		U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 		@ nLi,000 PSay __PrtThinLine()
 	EndIf
 
-	TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
+	U_TkIncLine(@nLi,1,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)	
 	@ nLi,002 PSay aTotais[nX][1] 
 	@ nLi,060 PSay PadL(TransForm(aTotais[nX][2], '@E 999999999'),16)		// Total de Titulos
 	@ nLi,090 PSay PadL(TransForm(aTotais[nX][3], '@E 999999999'),17)		// Total de Clientes
@@ -606,9 +606,9 @@ For nX := 1 To Len(aTotais)
 Next nX
 	                                                   
 nDiasAtraso := dDataBase - dMaiorAtraso	
-TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+U_TkIncLine(@nLi,3,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 @ nLi,002 PSay STR0020 + StrZero(nDiasAtraso,6)  //"Número de dias em atraso do título com maior atraso fora da fila de cobrança => "
-TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
+U_TkIncLine(@nLi,2,nMax,titulo,cCabec1,cCabec2,nomeprog,tamanho)		
 @ nLi,002 PSay STR0021 + SuperGetMV("MV_TMKSK1") //"Data em que a rotina de seleção foi executada pela última vez => "
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿

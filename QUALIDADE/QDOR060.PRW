@@ -8,7 +8,7 @@ Descricao: Protocolo de Entrega de Documentos
 (Versao Relatorio Personalizavel)
 Uso QDOR060
 */
-Function QDOR060(lBat)
+User Function QDOR060(lBat)
 Local oReport := Nil
 
 //	Variavel utiLizada para verificar se o relatorio foi iniciado
@@ -455,7 +455,7 @@ Função genérica para validar o tipo de distribuição
 @param cTPDIST, character, param_description
 @return return_type, return_description
 /*/
-Function QDORSTR60(cTPDIST)
+Static Function QDORSTR60(cTPDIST)
 
 	Local cSTRDIST := ""
 

@@ -18,7 +18,7 @@ Registro da CIPA na DRT
 @param   cLoja, Caractere, Parâmetro usado em modo de prestador
 /*/
 //-------------------------------------------------------------------
-Function MDTR930(cCodMandato,cCliente,cLoja)
+User Function MDTR930(cCodMandato,cCliente,cLoja)
 	// Armazena variaveis p/ devolucao (NGRIGHTCLICK)
 	Local aNGBEGINPRM := NGBEGINPRM()
 
@@ -171,7 +171,7 @@ Static Function MDTA930IMP()
 		//Ata da Eleição
 		oPrint01  := FwMsPrinter():New( OemToAnsi(STR0009)) //"Ata de Eleição"
 		cAnexo01 := ""
-		MDTR927(Mv_par03,.t.,Mv_par01,Mv_par02,.F.)
+		U_MDTR927(Mv_par03,.t.,Mv_par01,Mv_par02,.F.)
 
 		If Valtype(cAnexo01) == "L"
 			Return
@@ -180,7 +180,7 @@ Static Function MDTA930IMP()
 		//Ata de Instalação e Posse do novo mandato CIPA
 		oPrint02  := FwMSPrinter():New( OemToAnsi(IIf( lMdtMin, STR0071, IIf( lCipatr, STR0061, STR0010 )))) //"Ata de Instalacao e Posse da CIPATR" //"Ata de Instalacao e Posse da CIPA"
 		cAnexo02 := ""
-		MDTR928(Mv_par03,.t.,Mv_par01,Mv_par02,.F.)
+		U_MDTR928(Mv_par03,.t.,Mv_par01,Mv_par02,.F.)
 
 		If Valtype(cAnexo02) == "L"
 			Return
@@ -189,7 +189,7 @@ Static Function MDTA930IMP()
 		//Calendário de reuniões ordinárias CIPA
 		oPrint03  := FwMSPrinter():New( OemToAnsi(STR0011)) //"Calendário Anual das Reuniões Ordinárias da CIPA"
 		cAnexo03 := ""
-		MDTR929(Mv_par03,.t.,Mv_par01,Mv_par02,.F.)
+		U_MDTR929(Mv_par03,.t.,Mv_par01,Mv_par02,.F.)
 
 		If Valtype(cAnexo03) == "L"
 			Return
@@ -265,7 +265,7 @@ Static Function MDTA930IMP()
 		cPAtaElei 	:= NoAcento( StrTran( STR0009, " ", ""))+Alltrim(Mv_par01)+"_"+DTOS(dDatabase)+"_"+STRZERO(HTOM(time()),4) //"Ata de Eleição"
 		oPrint01  	:= FwMSPrinter():New( OemToAnsi(cPAtaElei+".pdf") , IMP_PDF , .T. , , .T.,,,"PDF",,,,.F.)
 		cAnexo01    := ""
-		MDTR927(Mv_par01,.T.,,,.F.,cPAtaElei)
+		U_MDTR927(Mv_par01,.T.,,,.F.,cPAtaElei)
 
 		If Valtype(cAnexo01) == "L"
 			Return
@@ -276,7 +276,7 @@ Static Function MDTA930IMP()
 		cPAtaInst 	:= NoAcento( StrTran( IIf( lMdtMin, STR0071, IIf( lCipatr, STR0061, STR0010 )), " ", ""))+Alltrim(Mv_par01)+"_"+DTOS(dDatabase)+"_"+STRZERO(HTOM(time()),4)
 		oPrint02  	:= FwMSPrinter():New( OemToAnsi(cPAtaInst+".pdf"), IMP_PDF , .T. , , .T.,,,"PDF",,,,.F.) //"Ata de Instalacao e Posse da CIPATR" //"Ata de Instalacao e Posse da CIPA"
 		cAnexo02 := ""
-		MDTR928(Mv_par01,.T.,,,.F.,cPAtaInst)
+		U_MDTR928(Mv_par01,.T.,,,.F.,cPAtaInst)
 
 		If Valtype(cAnexo02) == "L"
 			Return
@@ -287,7 +287,7 @@ Static Function MDTA930IMP()
 		cPCalend 	:= NoAcento( StrTran( STR0011, " ", ""))+Alltrim(Mv_par01)+"_"+DTOS(dDatabase)+"_"+STRZERO(HTOM(time()),4)
 		oPrint03  	:= FwMSPrinter():New( OemToAnsi(cPCalend+".pdf"), IMP_PDF , .T. , , .T.,,,"PDF",,,,.F.) //"Calendário Anual das Reuniões Ordinárias"
 		cAnexo03 := ""
-		MDTR929(Mv_par01,.T.,,,.F.,cPCalend)
+		U_MDTR929(Mv_par01,.T.,,,.F.,cPCalend)
 
 		If Valtype(cAnexo03) == "L"
 			Return
@@ -387,7 +387,7 @@ Validacao dos campos obrigatorios
 @since   12/08/2004
 /*/
 //-------------------------------------------------------------------
-Function fValCpo930()
+Static Function fValCpo930()
 
 	If 	Empty(cEmailTo)
 		Aviso(OemToAnsi(STR0027),OemToAnsi(STR0028),{"Ok"}) //"Atenção"###"Não foi informado o email do destinatário."
@@ -415,7 +415,7 @@ Monta mensagem de envio ao sindicato
 @return  Caractere, String com a mensagem para o sindicato
 /*/
 //-------------------------------------------------------------------
-Function MDTR930MSG()
+Static Function MDTR930MSG()
 	Local cMensR930 := ""
 	Local aAreaSA1 := SA1->(GetArea())
 	Local lCipatr := SuperGetMv("MV_NG2NR31" , .F. , "2") == "1"
@@ -542,7 +542,7 @@ Funcao de impressao dos dados do email
 @since   17/10/2006
 /*/
 //-------------------------------------------------------------------
-Function MDTR930IMP()
+Static Function MDTR930IMP()
 
 	Private oPrint  := FwMsPrinter():New( OemToAnsi(titulo))
 	Private oFont11 := TFont():New("VERDANA",11,11,,.F.,,,,.F.,.F.)
@@ -631,7 +631,7 @@ Atualiza a variavel cCliMdtps
 @return  Lógico, Sempre .T.
 /*/
 //-------------------------------------------------------------------
-Function MDT930CLI(_nDeCC,_nAteCC)
+Static Function MDT930CLI(_nDeCC,_nAteCC)
 	Private xVarDe  := "Mv_par"
 	Private xVarAte := "Mv_par"
 

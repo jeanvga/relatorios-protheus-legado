@@ -16,7 +16,7 @@ Relatorio de Admitidos - GESP
 /*/
 //----------------------------------------------------------------------------------------------------------------------
 
-Function TECR850()
+User Function TECR850()
 
 Local cPerg := "TECR850"
 Local oReport
@@ -256,7 +256,7 @@ Retorna a função do atendente
 @return cFuncao,Descrição da função do atendente
 /*/
 //----------------------------------------------------------------------------------------------------------------------
-Function At850Funcao()
+Static Function At850Funcao()
 Local cFuncao := ""
 
 cFuncao := Posicione("SRJ",1,xFilial("SRJ") + (cAliasSRA)->RA_CODFUNC, "RJ_DESC")

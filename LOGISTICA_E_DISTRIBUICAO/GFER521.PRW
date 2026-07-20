@@ -11,7 +11,7 @@ Relátorio de Indicadores por Usuário
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER521()
+User Function GFER521()
 	Local oReport
 	Private cTabTotMD
 	Private cAliasIU 		// Registros referente a consultaSQL

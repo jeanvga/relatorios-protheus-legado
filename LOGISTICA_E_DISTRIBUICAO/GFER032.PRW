@@ -11,7 +11,7 @@ Relatório de Ocorrencias por Tipo
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function GFER032()
+User Function GFER032()
 
 Local oReport
 Local aArea := GetArea()

@@ -8,7 +8,7 @@ Produtos a distribuir
 @version 1.0
 /*/
 //------------------------------------------------------------
-Function WMSR457()
+User Function WMSR457()
 Local oReport
 
 	// Permite efetuar validações, apresentar mensagem e abortar o programa quando desejado

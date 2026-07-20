@@ -13,7 +13,7 @@
 @version		P12   
 /*/
 //------------------------------------------------------------------------------
-Function TECR060()
+User Function TECR060()
 Local oReport				//Objeto do relatorio personalizavel
 Local aArea := GetArea()	//Guarda a area atual
 

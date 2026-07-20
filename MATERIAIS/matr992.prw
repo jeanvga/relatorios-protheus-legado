@@ -41,7 +41,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function MatR992(alDados)
+User Function MatR992(alDados)
 
 	Local olReport	:= NIL
 	
@@ -134,7 +134,7 @@ Static Function PrintReport(olReport,alDados)
 	For nlI	:= 1 to Len(alDados)
 	    	    	    
 		clData	:= SubStr(DtoS(dDataBase),7,2)+"."+SubStr(DtoS(dDataBase),5,2)+"."+SubStr(DtoS(dDataBase),1,4)
-		olReport:SayBitmap(olReport:Row()+50,olReport:Col()+1050,FLgEmp(),330,170)
+		olReport:SayBitmap(olReport:Row()+50,olReport:Col()+1050,U_FLgEmp(),330,170)
 		olReport:Box(0300,0050,3050,nColMax)
 		
 		If cPaisLoc == 'COL'

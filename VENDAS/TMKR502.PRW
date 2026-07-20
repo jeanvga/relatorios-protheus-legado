@@ -14,7 +14,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function TMKR502()
+User Function TMKR502()
 Local oReport	//Objeto relatorio TReport (Release 4)
                  
 	//ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
@@ -161,7 +161,7 @@ Local cWhereESql:= ""						//Predicados utilizados na query Embedded SQL
 Local aSintetic	:= {}
 Local nPos		:= 0						//Indica a posicao do array encontrado
 Local cSQLFields := ""						//Campos que serão selecionados na query 
-Local cListSU0  := FormatIn( Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
+Local cListSU0  := FormatIn( U_Tkr501SelGp(Mv_Par05, Mv_Par06), ",")
 Local cListSU0E := ""       
 Local cField	:= "" // Campos a serem incluidos no Select da query
 

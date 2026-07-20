@@ -20,7 +20,7 @@
 */
 
 
-Function FINR471(cBanco, ldecide1, ldecide2)          
+User Function FINR471(cBanco, ldecide1, ldecide2)          
 
 Private nomeprog	:= "FINR471"    
 Private cBancomov := cBanco
@@ -29,11 +29,11 @@ Private lconc2 := ldecide2
 
 pergunte("AFI470",.F.)
 
-	FINR471R4()
+	U_FINR471R4()
 	
 Return
 
-Function FINR471R4()                           
+User Function FINR471R4()                           
 
 Local aTRB := {}
 Local oReport  

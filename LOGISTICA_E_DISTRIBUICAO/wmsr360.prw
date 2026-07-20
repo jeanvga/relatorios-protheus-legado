@@ -9,10 +9,10 @@ Relatorio de rastreamento de produto
 @version 1.0
 /*/
 //---------------------------------------------------------------------------
-Function WmsR360()
+User Function WmsR360()
 Local oReport
 	If SuperGetMv("MV_WMSNEW",.F.,.F.)
-		Return WMSR361()
+		Return U_WMSR361()
 	EndIf	
 
 	// Interface de impressao

@@ -21,7 +21,7 @@ Static lFWCodFil := FindFunction("FWCodFil")
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function FinR355()
+User Function FinR355()
 
 #IFNDEF CDX
 	Alert("Relatório disponivel apenas para versões TOTVSDBACCESS")

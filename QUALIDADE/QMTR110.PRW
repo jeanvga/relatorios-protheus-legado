@@ -18,7 +18,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QMTR110()
+User Function QMTR110()
 Local oReport       
 Private cAliasQM2 	:= "QM2" 
 Private cInstrAnt 	:= "" 
@@ -30,7 +30,7 @@ If TRepInUse()
 	oReport := ReportDef()
  	oReport:PrintDialog()
 Else
-	QMTR110R3()
+	U_QMTR110R3()
 EndIf
 
 Return
@@ -235,7 +235,7 @@ While !(cAliasQM2)->(Eof())
 		If !Empty(aMov2[nCntFor][08])
 			cDados += " "+aMov2[nCntFor][08]
 		Endif   
-		oSection1:Cell("M02"):cTitle += PADC(aMeses[MONTH(AddMes(MV_PAR03,1))]+"/"+Str(Year(AddMes(MV_PAR03,1)),4), 30, "_")  + CRLF + STR0035
+		oSection1:Cell("M02"):cTitle += PADC(aMeses[MONTH(U_AddMes(MV_PAR03,1))]+"/"+Str(Year(U_AddMes(MV_PAR03,1)),4), 30, "_")  + CRLF + STR0035
 		oSection1:Cell("M02"):SetValue(cDados)
 		
 		cDados := " "
@@ -256,7 +256,7 @@ While !(cAliasQM2)->(Eof())
 		If !Empty(aMov2[nCntFor][12])
 			cDados += " "+aMov2[nCntFor][12]
 		Endif     
-		oSection1:Cell("M03"):cTitle +=  PADC(aMeses[MONTH(AddMes(MV_PAR03,2))]+"/"+Str(Year(AddMes(MV_PAR03,2)),4), 30, "_") + CRLF + STR0035
+		oSection1:Cell("M03"):cTitle +=  PADC(aMeses[MONTH(U_AddMes(MV_PAR03,2))]+"/"+Str(Year(U_AddMes(MV_PAR03,2)),4), 30, "_") + CRLF + STR0035
 		oSection1:Cell("M03"):SetValue(cDados)
 				
 		cDados := " "
@@ -277,7 +277,7 @@ While !(cAliasQM2)->(Eof())
 		If !Empty(aMov2[nCntFor][16])
 			cDados += " "+aMov2[nCntFor][16]
 		Endif         
-		oSection1:Cell("M04"):cTitle +=  PADC(aMeses[MONTH(AddMes(MV_PAR03,3))]+"/"+Str(Year(AddMes(MV_PAR03,3)),4), 30, "_") + CRLF + STR0035
+		oSection1:Cell("M04"):cTitle +=  PADC(aMeses[MONTH(U_AddMes(MV_PAR03,3))]+"/"+Str(Year(U_AddMes(MV_PAR03,3)),4), 30, "_") + CRLF + STR0035
 		oSection1:Cell("M04"):SetValue(cDados)
 
 		oSection1:PrintLine()	
@@ -308,7 +308,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR110_CON()
+Static Function MTR110_CON()
 Local lRet 		:= .T.
 Local nMes 		:= 0
 Local nMov2 	:= 0
@@ -565,7 +565,7 @@ Return lRet
 
 /*/
 
-Function QMTR110R3()
+User Function QMTR110R3()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Define Variaveis                                                        ³
@@ -1115,7 +1115,7 @@ Return(.T.)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QMR110Dias()
+Static Function QMR110Dias()
 Local lRet := .T.
 Local IsBissexto := .f.
 Local dDataRet	 

@@ -9,7 +9,7 @@
 | Data      : 24/03/2016                                                                          | 
 +=================================================================================================+                                                                           |  
 */
-Function OGR400()
+User Function OGR400()
 	Local aArAt		:= GetArea()
 	Private oReport	:= Nil
 	Private cPerg	:= "OGR400"
@@ -54,7 +54,7 @@ Return oReport
 | Referência: OGR400,OGR500,OGR600,OGR700                                                         | 
 +=================================================================================================+                                                                           |  
 */
-Function OGRSALDOPRI(oReport,cTipo)
+Static Function OGRSALDOPRI(oReport,cTipo)
 	Local nx,ny := 0
 	Local vCabR,vCaPc := {}
 	Local aPicture := AGRGerPic(16,TamSX3("NJR_QTDCTR")[2])
@@ -373,7 +373,7 @@ Return
 | Referência: OGR400,OGR500,OGR600,OGR700                                                         | 
 +=================================================================================================+                                                                           |  
 */
-Function OGRSALDOPER()
+Static Function OGRSALDOPER()
 	Local aPergRel :=	{{STR0001,'C',TamSX3("NJR_FILIAL")[1],0,"AGRDECOD('SM0',MV_PAR01,MV_PAR02)" ,'XM0'	,'G','033','',,,,,,,"@!"},;	
                          {STR0002,'C',TamSX3("NJR_FILIAL")[1],0,"AGRATECOD('SM0',MV_PAR01,MV_PAR02)",'XM0'	,'G','033','',,,,,,,"@!","Z"},;
                          {STR0003,'C',TamSX3("NJR_CODENT")[1],0,"AGRDECOD('NJ0',MV_PAR03,MV_PAR05)","NJ0"		,'G','001','',,,,,,,"@!"},;	
@@ -397,7 +397,7 @@ Return aPergRel
 | Referência: OGR400,OGR500,OGR600,OGR700                                                         | 
 +=================================================================================================+                                                                           |  
 */ 
-Function OGRSALDOTRB(cProg,cTipo)
+Static Function OGRSALDOTRB(cProg,cTipo)
 	Local nTamCp := 16 //tamanho padrão para os campos numericos DE QUANTIDADE
 	lOCAL nTamDec := TamSX3("NJR_QTDCTR")[2] //tamano padrão para o campo decimal 
 	Local aPicture := AGRGerPic(nTamCp,TamSX3("NJR_QTDCTR")[2]) //gera picture 
@@ -472,7 +472,7 @@ Return
 | Data      : 24/03/2016                                                                          | 
 +=================================================================================================+    
 */ 
-Function OGRSALDOCOL(oReport,cTitulo,cTipo)
+Static Function OGRSALDOCOL(oReport,cTitulo,cTipo)
 	Local nTamCp := 16 //tamanho padrão para os campos numericos DE QUANTIDADE
 	Local aPicture := AGRGerPic(nTamCp,TamSX3("NJR_QTDCTR")[2])
 	Local cPict := IIF((Len(aPicture) > 2 .and. aPicture[1] == .T.) , aPicture[2], PesqPict("NJR","NJR_QTDCTR"))   
@@ -562,7 +562,7 @@ Return oReport
 | Data      : 24/03/2016                                                                          | 
 +=================================================================================================+                                                                           |
 */
-Function OGRSALDOCAB(oReport)	
+Static Function OGRSALDOCAB(oReport)	
 	Local nx	
 	Local cPict := ""	 	
 	oReport:SkipLine()

@@ -14,7 +14,7 @@ Static aRetBox  := RetSx3Box( Posicione('SX3', 2, 'AAM_TIPFRE', 'X3CBox()' ),,, 
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TMSR550(lTela,aContrt)
+User Function TMSR550(lTela,aContrt)
 
 Local oReport
 Local aArea := GetArea()
@@ -287,7 +287,7 @@ Return
 @since 		13/05/2020
 @return 	*/
 //-----------------------------------------------------------------------------------------------------------
-Function TMR550Prc(aContrt)
+Static Function TMR550Prc(aContrt)
 Local nCount0   := 0
 Local nCount1   := 0
 Local nTaxas    := 0

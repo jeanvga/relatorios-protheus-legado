@@ -13,7 +13,7 @@
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TMSR300()
+User Function TMSR300()
 
 Local oReport
 Local aArea := GetArea()
@@ -136,11 +136,11 @@ TRCell():New(oDocumento,"DT6_PESO"  ,"DT6",STR0040,/*Picture*/,/*Tamanho*/,/*lPi
 TRCell():New(oDocumento,"PESDIR"    ,""   ,STR0041,PesqPict("DT6","DT6_PESO"),TamSx3("DT6_PESO")[1]+TamSx3("DT6_PESO")[2],/*lPixel*/, {|| (cAliasQry3)->PESDIR     })
 TRCell():New(oDocumento,"PESFRAC"   ,""   ,STR0042,PesqPict("DT6","DT6_PESO"),TamSx3("DT6_PESO")[1]+TamSx3("DT6_PESO")[2],/*lPixel*/, {|| (cAliasQry3)->PESFRAC    })
 TRCell():New(oDocumento,"DT6_PESCOB","DT6",STR0043,/*Picture*/,/*Tamanho*/,/*lPixel*/, {|| (cAliasQry3)->DT6_PESCOB })
-TRCell():New(oDocumento,"PESPAG"    ,""   ,STR0044,PesqPict("DT6","DT6_PESO"  ),TamSx3("DT6_PESO"  )[1]+TamSx3("DT6_PESO"  )[2],/*lPixel*/, {|| ((cAliasQry3)->DT6_PESO / TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM)[1] ) * TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM,,.T.)[11] })
+TRCell():New(oDocumento,"PESPAG"    ,""   ,STR0044,PesqPict("DT6","DT6_PESO"  ),TamSx3("DT6_PESO"  )[1]+TamSx3("DT6_PESO"  )[2],/*lPixel*/, {|| ((cAliasQry3)->DT6_PESO / U_TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM)[1] ) * U_TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM,,.T.)[11] })
 TRCell():New(oDocumento,"FREDIR"    ,""   ,STR0045,PesqPict("DT6","DT6_VALTOT"),TamSx3("DT6_VALTOT")[1]+TamSx3("DT6_VALTOT")[2],/*lPixel*/, {|| (cAliasQry3)->FREDIR     })
 TRCell():New(oDocumento,"FREFRAC"   ,""   ,STR0046,PesqPict("DT6","DT6_VALTOT"),TamSx3("DT6_VALTOT")[1]+TamSx3("DT6_VALTOT")[2],/*lPixel*/, {|| (cAliasQry3)->FREFRAC    })
-TRCell():New(oDocumento,"CARDIR"    ,""   ,STR0047,PesqPict("DT6","DT6_VALTOT"),TamSx3("DT6_VALTOT")[1]+TamSx3("DT6_VALTOT")[2],/*lPixel*/, {|| ((cAliasQry3)->PESDIR  / TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM)[1] ) * TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM,.T.,)[10] })
-TRCell():New(oDocumento,"CARFRAC"   ,""   ,STR0048,PesqPict("DT6","DT6_VALTOT"),TamSx3("DT6_VALTOT")[1]+TamSx3("DT6_VALTOT")[2],/*lPixel*/, {|| ((cAliasQry3)->PESFRAC / TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM)[1] ) * TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM,.T.,)[10] })
+TRCell():New(oDocumento,"CARDIR"    ,""   ,STR0047,PesqPict("DT6","DT6_VALTOT"),TamSx3("DT6_VALTOT")[1]+TamSx3("DT6_VALTOT")[2],/*lPixel*/, {|| ((cAliasQry3)->PESDIR  / U_TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM)[1] ) * U_TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM,.T.,)[10] })
+TRCell():New(oDocumento,"CARFRAC"   ,""   ,STR0048,PesqPict("DT6","DT6_VALTOT"),TamSx3("DT6_VALTOT")[1]+TamSx3("DT6_VALTOT")[2],/*lPixel*/, {|| ((cAliasQry3)->PESFRAC / U_TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM)[1] ) * U_TmsTotVge((cAliasQry)->DTQ_FILORI,(cAliasQry)->DTQ_VIAGEM,.T.,)[10] })
 
 TRFunction():New(oDocumento:Cell("QTDCTR"    ),/*cId*/,"SUM",/*oBreak*/,/*cTitle*/,/*cPicture*/,/*uFormula*/,.T./*lEndSection*/,.F./*lEndReport*/,.F./*lEndPage*/)
 TRFunction():New(oDocumento:Cell("DT6_PESO"  ),/*cId*/,"SUM",/*oBreak*/,/*cTitle*/,/*cPicture*/,/*uFormula*/,.T./*lEndSection*/,.F./*lEndReport*/,.F./*lEndPage*/)
@@ -334,7 +334,7 @@ Return
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function TmsTotVge(cFilOri,cViagem,lContrato,lCapac)
+User Function TmsTotVge(cFilOri,cViagem,lContrato,lCapac)
 
 Local aTotViag    := {}
 Local cAliasQry   := GetNextAlias()

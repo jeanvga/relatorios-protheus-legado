@@ -11,7 +11,7 @@ Relatório com todos os processos que estão cadastrados para receber andamentos d
 @version 1.0
 /*/
 //-------------------------------------------------------------------
-Function JURR223()
+User Function JURR223()
 
 	Local oReport := ReportDef()
 	

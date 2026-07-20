@@ -31,7 +31,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function PMSR070()
+User Function PMSR070()
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³Define Variaveis                                                        ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -136,7 +136,7 @@ EndIf
 PmrAddPropO("PROPRIEDADESIMPRESSAO",,;
 			{ { "CRONOGRAMAFISICO", 000 } })
 PmrAddPropO("LIMITEPREVISTO",, mv_par09)
-PmrAddPropO("ROTINADETALHE",, "PMRPer070")
+PmrAddPropO("ROTINADETALHE",, "U_PMRPer070")
 PmrAddPropO("TODA_MATRIZ_PROJETO",, .T.)
 PmrAddPropO("ESTRUTURA_PROJETO",, {})
 PmrAddPropO("IMPRIME_RODAPE",, STR0008) //"Projetos impressos"
@@ -170,7 +170,7 @@ Return(.T.)
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function PMRPer070(NomeProg, nLi, aEstrutura)
+User Function PMRPer070(NomeProg, nLi, aEstrutura)
 
 Local nIndice, nPeriodo
 

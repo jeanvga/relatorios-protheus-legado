@@ -14,7 +14,7 @@
 @version	P12   
 /*/
 //------------------------------------------------------------------------------
-Function TECR806()
+User Function TECR806()
 Local aArea := GetArea()	//Guarda a area atual
 Local oReport	
 Local oSection1

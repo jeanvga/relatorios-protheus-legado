@@ -24,7 +24,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR011(lBrow)
+User Function QPPR011(lBrow)
 
 Local cPecaRev	:= ""
 Local lPergunte	:= .F.
@@ -88,7 +88,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR011PROC(cPecaRev,lEquipe)
+Static Function QPPR011PROC(cPecaRev,lEquipe)
 
 Local nQtde
 Local aCarac := {}
@@ -195,34 +195,34 @@ ProcRegua(nQtde)
 If QKI->QKI_FLNISU$"3"
 	IncProc(STR0001+STR0002) //"Imprimindo "###"FMEA de Projeto"
 	If lFMEA4a
-		QPPR370(Nil,Nil,cPecaRev)	
+		U_QPPR370(Nil,Nil,cPecaRev)	
 	Else
-		QPPR120(Nil,cPecaRev)
+		U_QPPR120(Nil,cPecaRev)
 	Endif
 
 	IncProc(STR0001+STR0003) //"Imprimindo "###"FMEA de Processo"
 	If lFMEA4a
-		QPPR380(Nil,cPecaRev)
+		U_QPPR380(Nil,cPecaRev)
 	Else
-		QPPR130(Nil,cPecaRev)
+		U_QPPR130(Nil,cPecaRev)
 	Endif	
 	
 	IncProc(STR0001+STR0004) //"Imprimindo "###"Diagrama de Fluxo"
-	QPPR150(Nil,cPecaRev)
+	U_QPPR150(Nil,cPecaRev)
 
 	IncProc(STR0001+STR0005) //"Imprimindo "###"Plano de Controle"
-	QPPR160(Nil,cPecaRev)
+	U_QPPR160(Nil,cPecaRev)
 
 	IncProc(STR0001+STR0006) //"Imprimindo "###"Capabilidade"
 	For nCont := 1 To Len(aCarac)
 		For nSeq := 0 To Val(aCarac[nCont,2])
-			QPPR170(Nil,Nil,cPecaRev+aCarac[nCont,1]+StrZero(nSeq,3))
+			U_QPPR170(Nil,Nil,cPecaRev+aCarac[nCont,1]+StrZero(nSeq,3))
 		Next nSeq
 	Next nCont
 
 	IncProc(STR0001+STR0007) //"Imprimindo "###"RR"
 	For nCont := 1 To Len(aCarac)
-		QMTR150(Nil,cPecaRev+aCarac[nCont,1])
+		U_QMTR150(Nil,cPecaRev+aCarac[nCont,1])
 	Next nCont
 
 Endif
@@ -231,42 +231,42 @@ If QKI->QKI_FLNISU$"23"
 	IncProc(STR0001+STR0008) //"Imprimindo "###"Ensaio Dimensional"
 	If !EMPTY(cSeqQKB)
 		For nSeq := 0 To Val(cSeqQKB)
-			QPPR180(Nil,cPecaRev+StrZero(nSeq,3))
+			U_QPPR180(Nil,cPecaRev+StrZero(nSeq,3))
 		Next nSeq
 	Else
-		QPPR180(Nil,cPecaRev)
+		U_QPPR180(Nil,cPecaRev)
 	Endif
 
 	IncProc(STR0001+STR0009) //"Imprimindo "###"Ensaio Material"
 	If !EMPTY(cSeqQKD)
 		For nSeq := 0 To Val(cSeqQKD)
-			QPPR190(Nil,cPecaRev+StrZero(nSeq,3))
+			U_QPPR190(Nil,cPecaRev+StrZero(nSeq,3))
 		Next nSeq
 	Else
-		QPPR190(Nil,cPecaRev)
+		U_QPPR190(Nil,cPecaRev)
 	Endif
 
 	IncProc(STR0001+STR0010) //"Imprimindo "###"Ensaio Desempenho"
 	If !EMPTY(cSeqQKC)
 		For nSeq := 0 To Val(cSeqQKC)
-			QPPR200(Nil,cPecaRev+StrZero(nSeq,3))
+			U_QPPR200(Nil,cPecaRev+StrZero(nSeq,3))
 		Next nSeq
 	Else
-		QPPR200(Nil,cPecaRev)
+		U_QPPR200(Nil,cPecaRev)
 	Endif
 Endif
 
 If QKI->QKI_FLNISU$"123"
 	IncProc(STR0001+STR0011) //"Imprimindo "###"Aprovacao de Aparencia"
-	QPPR210(Nil,cPecaRev)
+	U_QPPR210(Nil,cPecaRev)
 Endif
 
 IncProc(STR0001+STR0012) //"Imprimindo "###"Certificado de Submissao"
-QPPR220(Nil,cPecaRev)
+U_QPPR220(Nil,cPecaRev)
 
 If lEquipe
 	IncProc(STR0001+STR0013)	//"Imprimindo "###"Equipe Multifuncional"
-	QPPR040(.F., cPecaRev)  	// Imprime a Equipe Multifuncional
+	U_QPPR040(.F., cPecaRev)  	// Imprime a Equipe Multifuncional
 Endif
 
 Return Nil

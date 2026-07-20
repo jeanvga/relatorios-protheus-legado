@@ -12,7 +12,7 @@ Função do relatório de Processos de Ajuste Valor Positivo/Negativo Societario
 /*/
 //-------------------------------------------------------------------
 
-Function ATFR385( aParamAuto )
+User Function ATFR385( aParamAuto )
 
 Local lRet      := .T.
 Local oReport	:= Nil

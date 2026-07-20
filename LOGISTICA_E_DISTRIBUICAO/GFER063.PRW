@@ -6,7 +6,7 @@ Relatório para a análise e verificação dos valores de frete entre cidades
 @Since 15/10/2014
 @Version 1.0
 /*/
-Function GFER063()
+User Function GFER063()
 	Local oReport
 
 	Private cTransp    := ""
@@ -44,7 +44,7 @@ Static Function ReportDef()
 	ExpC5 : Descricao 
 	*/
 	oReport := TReport():New("GFER063","Relatório de Tarifas por Cidade de Destino",;
-								"GFER063",{|oReport| Iif(GFR63VLPER("GFER063",.F.),ReportPrint(oReport),oReport:CancelPrint())},"")
+								"GFER063",{|oReport| Iif(U_GFR63VLPER("GFER063",.F.),ReportPrint(oReport),oReport:CancelPrint())},"")
 	oReport:SetLandscape()
 	oReport:HideParamPage()
 	oReport:SetTotalInLine(.F.)
@@ -486,7 +486,7 @@ Consulta padrão FRTGV7
 @Since 15/10/2014
 @Version 1.0
 /*/
-Function GFER63ZOOM()
+Static Function GFER63ZOOM()
 	Local cTitulo  := "Faixa/ Tipo Veículo"
 	Local lRet     := .F.
 	Local nItem    := 0
@@ -547,7 +547,7 @@ Function GFER63ZOOM()
 	EndIf 
 Return lRet
 
-Function GFR63VLPER(cPergunte,lNotMsg)
+User Function GFR63VLPER(cPergunte,lNotMsg)
 	
 	Local cMsg
 	Local aCmps

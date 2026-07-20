@@ -17,7 +17,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QADR015()
+User Function QADR015()
 Local oReport
 Private cPerg   := "QUN015    "
 
@@ -26,7 +26,7 @@ If TRepInUse()
 	oReport := ReportDef()
 	oReport:PrintDialog()
 Else
-	Return QADR015R3()	// Executa versão anterior do fonte
+	Return U_QADR015R3()	// Executa versão anterior do fonte
 Endif                
 
 Return
@@ -146,7 +146,7 @@ Return NIL
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
 
-Function QADR015R3()
+User Function QADR015R3()
 
 Local cTitulo   := OemToAnsi(STR0001) // "Lista de Transferência das Pendencias de Auditorias"
 Local cDesc1    := OemToAnsi(STR0002) // "Este programa ir  imprimir uma rela‡ao de transferencias"

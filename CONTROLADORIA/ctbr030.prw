@@ -25,7 +25,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr030()
+User Function Ctbr030()
 
 Local oReport
 
@@ -108,7 +108,7 @@ TRCell():New( oSecaoCTD, "CTD_BLOQ"		,"CTD",AllTrim(Right(STR0009,5))									,/
 *³Add por Icaro Queiroz em 24 de Agosto de 2010                  ³
 *³Caso seja chamado do CTBR015, imprime as calunas de tipificacao³
 *ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
-If Upper( FunName() ) == 'CTBR015'
+If Upper( FunName() ) == 'U_CTBR015'
 	If MV_TPO01 > 0
 		cTitCpo := Eval( bTitulo, ( "CTD_TPO" + StrZero( MV_TPO01, 2 ) ) )
 		TRCell():New( oSecaoCTD, "CTD_TPO01"		,"CTD" , cTitCpo,/*Picture*/,/*Tamanho*/,/*lPixel*/, { || &( "CTD->CTD_TPO" + StrZero( MV_TPO01, 2 ) ) } )

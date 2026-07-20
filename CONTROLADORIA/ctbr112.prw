@@ -25,7 +25,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR112()
+User Function CTBR112()
 
 Private NVALTD		:= 0
 Private NVALTC		:= 0
@@ -37,7 +37,7 @@ Private nomeprog	:= "CTBR112"
 Private NMESDEB 	:= 0
 Private NMESCRED  	:= 0
 
-CTBR112R4()
+U_CTBR112R4()
 
 
 Return
@@ -57,7 +57,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTBR112R4()                                                       
+User Function CTBR112R4()                                                       
 PRIVATE oReport
 
 lImpSX1 := ( GetMv("MV_IMPSX1") == "S" )
@@ -412,7 +412,7 @@ EndIf
 //³ Impressão do Plano de Contas                                 ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 If mv_par11 == 1
-	Ctbr010R4( mv_par03 )
+	U_CTBR00R4( mv_par03 )
 Endif
 
 If lImpTermos 							// Impressao dos Termos
@@ -679,7 +679,7 @@ Return cRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr112Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo)
+User Function Ctbr112Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo)
 
 oMeter:nTotal := CT2->(RecCount())
 
@@ -696,11 +696,11 @@ While !Eof() .And. CT2->CT2_FILIAL == xFilial() .And. ;
 	EndIF
 
 	If CT2->CT2_DC == "1"
-		Ctbr420Grv(cMoeda,cSaldo,"1","4")
+		U_Ctbr420Grv(cMoeda,cSaldo,"1","4")
 	ElseIf CT2->CT2_DC == "2"
-		Ctbr420Grv(cMoeda,cSaldo,"2","4")
+		U_Ctbr420Grv(cMoeda,cSaldo,"2","4")
 	ElseIf CT2->CT2_DC == "3"     
-		Ctbr420Grv(cMoeda,cSaldo,"3","4")
+		U_Ctbr420Grv(cMoeda,cSaldo,"3","4")
 	EndIf
 	
 	dbSelectArea("CT2")

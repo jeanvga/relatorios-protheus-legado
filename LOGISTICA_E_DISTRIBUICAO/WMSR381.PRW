@@ -9,10 +9,10 @@ Geração e impressão do mapa de separação fracionado
 @since   03/05/06 - revisão 15/09/14
 /*/
 //-----------------------------------------------------------
-Function WMSR381()
+User Function WMSR381()
 Local oReport
 	If !SuperGetMV("MV_WMSNEW", .F., .F.)
-		Return WmsR380()
+		Return U_WmsR380()
 	EndIf
 	//  Interface de impressão
 	oReport := ReportDef()
@@ -42,7 +42,7 @@ Local cAliasRel  := GetNextAlias()
 	If WmsX312118("D0T","D0T_DESUNI",.T.)
 		TRCell():New(oSection1,'D0T_DESUNI' ,'D0T',/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 	EndIf
-	TRCell():New(oSection1,'DA3_PLACA'  ,'DA3', STR0025  ,/*Picture*/,/*Tamanho*/,/*lPixel*/,  {|| W381Placa()             }  ) // Placa do Veiculo
+	TRCell():New(oSection1,'DA3_PLACA'  ,'DA3', STR0025  ,/*Picture*/,/*Tamanho*/,/*lPixel*/,  {|| U_W381Placa()             }  ) // Placa do Veiculo
 	TRCell():New(oSection1,'D12_CLIFOR' ,'D12', STR0018  ,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 	TRCell():New(oSection1,'D12_LOJA'   ,'D12',/*Titulo*/,/*Picture*/,/*Tamanho*/,/*lPixel*/,/*{|| code-block de impressao }*/)
 
@@ -155,7 +155,7 @@ Local bSeekQry  := {||.T.}
 
 		// Busca código e descrição do unitizador
 		If WmsArmUnit((cAliasRel)->D12_LOCORI)
-			W381DesUni((cAliasRel)->D12_LOCORI,(cAliasRel)->D12_ENDORI,(cAliasRel)->D12_PRODUT,@cCodUni,@cDesUni)
+			U_W381DesUni((cAliasRel)->D12_LOCORI,(cAliasRel)->D12_ENDORI,(cAliasRel)->D12_PRODUT,@cCodUni,@cDesUni)
 		EndIf
 
 		oSection1:Init()
@@ -234,7 +234,7 @@ Return
 // Busca a placa do caminhão que fará o transporte da carga
 // pertencente ao mapa de separação
 //-----------------------------------------------------------
-Function W381Placa()
+User Function W381Placa()
 Local aAreaAnt  := GetArea()
 Local cPlaca    := ''
 Local cQuery    := ''
@@ -261,7 +261,7 @@ Return cPlaca
 // cCodUni  Código do unitizador
 // cDesUni  Descrição do unitizador
 //-----------------------------------------------------------
-Function W381DesUni(cArmazem,cEndereco,cProduto,cCodUni,cDesUni,lUsaPar)
+User Function W381DesUni(cArmazem,cEndereco,cProduto,cCodUni,cDesUni,lUsaPar)
 Local aAreaAnt  := GetArea()
 Local cQuery    := ''
 Local cAliasNew := ''

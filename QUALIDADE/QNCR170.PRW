@@ -15,7 +15,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCR170()
+User Function QNCR170()
 Local oReport
 Local cPerg    := "QNC170    "
 
@@ -288,7 +288,7 @@ Return NIL
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Q170DAcao(cAcao)                     
+Static Function Q170DAcao(cAcao)                     
 Local cDesc := ""
 cDesc := Posicione('QID',1,xFilial('QID')+cAcao,'QID_DESCTP')
 Return cDesc
@@ -304,7 +304,7 @@ Return cDesc
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Q170DOcor(cOcorrencia)                     
+Static Function Q170DOcor(cOcorrencia)                     
 Local cDesc := ""
 
 DO CASE
@@ -333,7 +333,7 @@ Return cDesc
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Q170DExe(cStatus)                     
+Static Function Q170DExe(cStatus)                     
 Local cPercExec
     Do case 
        case cStatus = "1"
@@ -361,7 +361,7 @@ Return cPercExec
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Q170GESP(cCodigo)
+Static Function Q170GESP(cCodigo)
 Local ctexto := ""
 If mv_par35 = 1
 	ctexto := MSMM(cCodigo)
@@ -380,7 +380,7 @@ Return  ctexto
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Q170GMET(cCodigo)
+Static Function Q170GMET(cCodigo)
 Local ctexto := ""
 If mv_par36 = 1
 	cTexto := MSMM(cCodigo)
@@ -399,7 +399,7 @@ Return  ctexto
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function Q170GPRO(cCodigo)
+Static Function Q170GPRO(cCodigo)
 Local ctexto := ""
 If mv_par37 = 1
 	cTexto := MSMM(cCodigo)
@@ -417,7 +417,7 @@ Return  ctexto
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QValProd(cCodigo)
+Static Function QValProd(cCodigo)
 Local lRet  := .T.    
 Local cTam  := TamSx3("QI2_CODPRO")[1]  
 Local cVal1 := "" 
@@ -449,7 +449,7 @@ Return  lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QValQI0(cTipo,cCodigo)
+Static Function QValQI0(cTipo,cCodigo)
 Local lRet  := .T.    
 Local cTam  := TamSx3("QI0_CODIGO")[1]  
 Local cVal1 := "" 
@@ -481,7 +481,7 @@ Return  lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QValQID(cCodigo)
+Static Function QValQID(cCodigo)
 Local lRet  := .T.    
 Local cTam  := TamSx3("QID_TPACAO")[1]  
 Local cVal1 := "" 
@@ -513,7 +513,7 @@ Return  lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QValQI2(cCodigo)
+Static Function QValQI2(cCodigo)
 Local lRet  := .T.    
 Local cTam  := TamSx3("QI2_FNC")[1]  
 Local cVal1 := "" 
@@ -546,7 +546,7 @@ Return  lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QValQAD(cCodigo)
+Static Function QValQAD(cCodigo)
 Local lRet  := .T.    
 Local cTam  := TamSx3("QAD_CUSTO")[1]  
 Local cVal1 := "" 
@@ -580,7 +580,7 @@ Return  lRet
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QValQAA(cCodDe,nPos)
+Static Function QValQAA(cCodDe,nPos)
 
 Local lRet   := .T.
 Local nOrdQAA:= QAA->(IndexOrd())
@@ -625,7 +625,7 @@ Return(lRet)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCDAcaa(cAcao)                     
+Static Function QNCDAcaa(cAcao)                     
 Local cDesc := ""
 cDesc := Posicione('QID',1,xFilial('QID')+cAcao,'QID_DESCTP')
 Return cDesc
@@ -640,7 +640,7 @@ Return cDesc
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function QNCDExx(cStatus)                     
+Static Function QNCDExx(cStatus)                     
 Local cPercExec
     Do case 
        case cStatus = "1"

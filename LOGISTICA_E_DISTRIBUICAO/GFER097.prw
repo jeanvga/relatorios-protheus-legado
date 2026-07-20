@@ -9,7 +9,7 @@ Relatório de Contabilização de Fretes Consolidados.
 @author Elynton Fellipe Bazzo
 @since 27/12/16
 --------------------------------------------------------------------------------------------------/*/
-Function GFER097()
+User Function GFER097()
 
 	Local oReport
 	

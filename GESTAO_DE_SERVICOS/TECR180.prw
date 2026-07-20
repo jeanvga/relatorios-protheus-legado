@@ -14,7 +14,7 @@
 /*/
 //------------------------------------------------------------------------------
 
-Function TECR180()
+User Function TECR180()
 Local aArea := GetArea()	//Guarda a area atual
 Local oReport	
 Local oSecPai

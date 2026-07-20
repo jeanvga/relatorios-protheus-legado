@@ -33,7 +33,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Qier090()
+User Function Qier090()
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Salva a Integridade dos dados de Entrada                     ³
@@ -171,7 +171,7 @@ Local cImpLinha := ""
 Local cTexto    := ""
 Local cArqTxt   := ""
 Local cData     := ""
-Local cAcentos  := "€ú‡úú?ú…ú†úƒú ú?úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+Local cAcentos  := "€ú‡úú?úú†úƒú ú?úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 Local aMeses    := {	STR0011,STR0012,STR0013,STR0014,STR0015,STR0016,STR0017,STR0018,STR0019,STR0020,STR0021,STR0022}		//"Janeiro"###"Fevereiro"###"Marco"###"Abril"###"Maio"###"Junho"###"Julho"###"Agosto"###"Setembro"###"Outubro"###"Novembro"###"Dezembro"
 Local aTxt      := {}
@@ -730,7 +730,7 @@ DEFINE SBUTTON FROM 85, 145 TYPE 2 ACTION (nOpca:=2,oDlgGet:End()) ENABLE OF oDl
 ACTIVATE MSDIALOG oDlgGet CENTERED
 
 If nOpca == 1
-	QIER090() 		//Janela Principal
+	U_QIER090() 		//Janela Principal
 EndIf
 	
 Return

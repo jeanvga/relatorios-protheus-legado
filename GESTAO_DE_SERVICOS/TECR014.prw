@@ -7,7 +7,7 @@ Static cPerg := "TECR014"
 Static aHeader := {}
 Static cRetPesq := ""	
 
-Function TECR014()
+User Function TECR014()
 	U_TECR014()
 Return
 
@@ -117,7 +117,7 @@ Return
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function At014Cons()
+Static Function At014Cons()
 
 Local lRet           := .F.
 Local oBrowse        := Nil
@@ -191,7 +191,7 @@ Return lRet
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function At014Ret()
+Static Function At014Ret()
 
 Return cRetPesq 
 
@@ -204,7 +204,7 @@ Return cRetPesq
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function At014VldTb()
+Static Function At014VldTb()
 Local lRet 		:= .F.
 Local cTab		:=  MV_PAR01
 Local cTmpQry	:= GetNextAlias()
@@ -232,7 +232,7 @@ Return lRet
 @return 
 /*/
 //-------------------------------------------------------------------------------------
-Function GetMemo(cTab,nRecno,cCampo)
+Static Function GetMemo(cTab,nRecno,cCampo)
 Local cMemo := ""
 Local nX	:= 0
 Local nLinhas := 0

@@ -27,7 +27,7 @@ Static lIsRedStor := FindFunction("IsRedStor") .and. IsRedStor() //Used to check
 ±±ÀÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß*/
-Function CTBR420( cContaIni, cContaFim, dDataIni, dDataFim, cMoeda, cSaldo, cBook,;
+User Function CTBR420( cContaIni, cContaFim, dDataIni, dDataFim, cMoeda, cSaldo, cBook,;
 				   nDocBranco,lSaltLin,aSelFil)
 
 Local aArea := GetArea()
@@ -400,7 +400,7 @@ If lImpLivro
 	//³ Monta Arquivo Temporario para Impressao   					 ³
 	//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 	MsgMeter({|	oMeter, oText, oDlg, lEnd | ;
-				CTBR420Raz(	oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
+				U_CTBR420Raz(	oMeter,oText,oDlg,lEnd,@cArqTmp,cContaIni,cContaFim,;
 								cMoeda,dDataIni,dDataFim,aSetOfBook,lNoMov,cSaldo,"1",,,,,,,,cFiltCT1,aSelFil)},;
 				 STR0014,;		// "Criando Arquivo Tempor rio..."
 				 STR0006)		// "Emissao do Razao"
@@ -775,7 +775,7 @@ Consulta do plano de contas em formato de TREE e os saldos
 */
 //-------------------------------------------------------------------
 
-Function Ctbr420Raz(oMeter,oText,oDlg,lEnd,cArqTmp,cContaIni,cContaFim,cMoeda,;
+User Function Ctbr420Raz(oMeter,oText,oDlg,lEnd,cArqTmp,cContaIni,cContaFim,cMoeda,;
 					dDataIni,dDataFim,aSetOfBook,lNoMov,cSaldo,cTpRel,lAnalitico,;
 					cLoteIni,cLoteFim,cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,cFiltCT1,aSelFil)
 
@@ -904,12 +904,12 @@ If cTpRel $ "1/3/7" .Or. (cTpRel == "2" .And. lAnalitico)
 				aSetOfBook,lNoMov,cSaldo,cTpRel,lAnalitico,cLoteIni,cLoteFim,;
 				cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,cFiltCT1,aSelFil)
 ElseIf cTpRel == "2" .And. !lAnalitico
-	Ctbr075Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,lAnalitico,;
+	U_Ctbr075Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,lAnalitico,;
 		cLoteIni,cLoteFim,cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,cFiltCT1)
 ElseIf cTpRel == "4"		
-	Ctbr112Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,cFiltCT1)				
+	U_Ctbr112Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,cFiltCT1)				
 ElseIf cTpRel == "6"		
-	Ctbr114Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,cFiltCT1)					
+	U_Ctbr114Flt(oMeter,oText,oDlg,lEnd,cMoeda,dDataIni,dDataFim,cSaldo,cFiltCT1)					
 EndIf
 
 RestArea(aSaveArea)
@@ -948,7 +948,7 @@ Return cArqTmp
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr420Flt(oMeter,oText,oDlg,lEnd,cContaIni,cContaFim,cMoeda,dDataIni,dDataFim,;
+Static Function Ctbr420Flt(oMeter,oText,oDlg,lEnd,cContaIni,cContaFim,cMoeda,dDataIni,dDataFim,;
 					  aSetOfBook,lNoMov,cSaldo,cTpRel,lAnalitico,cLoteIni,cLoteFim,;
 					  cSbLoteIni,cSbLoteFim,cDocIni,cDocFim,cFiltCT1,aSelFil)
 
@@ -1019,7 +1019,7 @@ While CT1->CT1_FILIAL == xFilial("CT1") .And. CT1->CT1_CONTA <= cContaF .And.	CT
 				EndIf
 			EndIf
 	
-			Ctbr420Grv(cMoeda,cSaldo,"1",cTpRel,lAnalitico)
+			U_Ctbr420Grv(cMoeda,cSaldo,"1",cTpRel,lAnalitico)
 			lNoMovDeb := .F.
 	
 			dbSelectArea("CT2")
@@ -1059,7 +1059,7 @@ While CT1->CT1_FILIAL == xFilial("CT1") .And. CT1->CT1_CONTA <= cContaF .And.	CT
 			EndIf
 			
 	
-			Ctbr420Grv(cMoeda,cSaldo,"2",cTpRel,lAnalitico)
+			U_Ctbr420Grv(cMoeda,cSaldo,"2",cTpRel,lAnalitico)
 			lNoMovCrd := .F.
 	
 			dbSelectArea("CT2")
@@ -1110,7 +1110,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr420Grv(cMoeda,cSaldo,cTipo,cTpRel,lAnalitico)
+User Function Ctbr420Grv(cMoeda,cSaldo,cTipo,cTpRel,lAnalitico)
 
 Local cConta := ""
 Local cChave := ""
@@ -1189,7 +1189,7 @@ If !MsSeek(cChave,.F.)
 	   Replace CORRELATO	With CT2->CT2_SEGOFI   
 	EndIf
 	If cPaisLoc $ "ARG" .AND. lUseDocHis
-		cHistor := CTBR080HCL()
+		cHistor := U_CTBR080HCL()
 		Replace DOCHIS With cHistor   
 	EndIf
 Else

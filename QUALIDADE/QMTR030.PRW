@@ -34,7 +34,7 @@ Static aSM0Data1 := Nil
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Qmtr030(aImpCer)
+User Function Qmtr030(aImpCer)
 
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define variaveis                                             ³
@@ -296,7 +296,7 @@ Return .T.
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030IMP(aImpCer)
+Static Function R030IMP(aImpCer)
 //ÚÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¿
 //³ Define Variaveis                                             ³
 //ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
@@ -473,7 +473,7 @@ Return
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Mtr030Imp(	lEnd, wnRel, cString, nTxtFin, nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer,nIResum,nIItb,nImpH)
+Static Function Mtr030Imp(	lEnd, wnRel, cString, nTxtFin, nInfCom, nInfCIn, nIncs, nIOBS, nILaudo,aImpCer,nIResum,nIItb,nImpH)
 
 Local aArray        := {}
 Local aMetrNom      := {}
@@ -910,7 +910,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 						For nCntFor := 1 to Len(aArray)
 							If li > 55
 								If li > 55
-									R030Cab()
+									U_R030Cab()
 								EndIf
 								li+= 2
 //          1         2         3         4         5         6         7         8         9         0         1         2         3
@@ -941,7 +941,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 //					For nCntFor := 1 to Len(aArray)
 						If li > 55 .or. lCab
 							If li > 55
-								R030Cab()
+								U_R030Cab()
 							EndIf
 							li+= 2
 							@ li  ,000 PSAY __PrtFatLine()
@@ -1004,7 +1004,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 			Do while !QM7->(Eof()) .and. QM6->QM6_INSTR+QM6->QM6_REVINS+dtos(QM6->QM6_DATA)+cSeql ==;
 					QM7->QM7_INSTR+QM7->QM7_REVINS+DtoS(QM7->QM7_DATA)+QM7->QM7_CSEQ
 				If li > 55
-					R030Cab()
+					U_R030Cab()
 					lImpCabec := .T.
 					Loop
 				Endif
@@ -1055,7 +1055,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 									QM7->QM7_ESCALA+QM7->QM7_REVESC
 
 								If li > 55
-									R030Cab()
+									U_R030Cab()
 									li++
 									lCab := .t.
 								EndIf
@@ -1155,7 +1155,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 								If QMG->(DbSeek(xFilial("QMG")+QM6->QM6_INSTR+QM6->QM6_REVINS+QM7->QM7_PONTO))
 									If li > 55
-										R030Cab()
+										U_R030Cab()
 										li++
 										lCab := .t.
 									EndIf
@@ -1222,7 +1222,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 										QM7->QM7_PONTO))
 
 									If li > 55
-										R030Cab()
+										U_R030Cab()
 										li++
 										lCab := .t.
 									EndIf
@@ -1457,14 +1457,14 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 											If aMedicoes[nCntFor,nPosGer,1,6] $ "1|2" // Se houver medicoes com incerteza
 
 												If li > 55
-													R030Cab()
+													U_R030Cab()
 													li++
 													lCab := .t.
 												EndIf
 
 												If lCab
 													If li > 49
-														R030Cab()
+														U_R030Cab()
 														li++
 														MTR030CInc(cText,nCntFor)  // Imprime cabecalho de
 														// Medicoes com Incerteza
@@ -1475,7 +1475,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 														EndIf
 													EndIf
 													If li > 53
-														R030CAB()
+														U_R030CAB()
 														li++
 														MTR030CInc(cText,nCntFor)  // Imprime cabecalho de
 														// Medicoes com Incerteza
@@ -1488,7 +1488,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 														li++
 														lCab := .f.
 														If li > 55
-															R030CAB()
+															U_R030CAB()
 															li++
 															MTR030CInc(cText,nCntFor)  // Imprime cabecalho de
 															// Medicoes com Incerteza
@@ -1619,7 +1619,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 														li++
 														If li > 54
 															@li,000 PSAY __PrtThinLine()
-															R030CAB()
+															U_R030CAB()
 															li++
 															MTR030CInc(cText,nCntFor)	// Imprime cabecalho de
 															// Medicoes com Incerteza
@@ -1684,7 +1684,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																				aMedicoes[nCntFor,nPosGer,1,3] $ "O$S$M"
 
 																			@li,000 PSAY __PrtThinLine()
-																			R030CAB()
+																			U_R030CAB()
 																			li++
 																			MTR030CInc(cText,nCntFor)  // Imprime cabecalho de
 																			// Medicoes com Incerteza
@@ -1732,7 +1732,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 																	Else  // Medicoes em relacao ao especificado/limite
 																		If li > 55
-																			R030CAB()
+																			U_R030CAB()
 																			li++
 																			lCab := .t.
 																		EndIf
@@ -1740,7 +1740,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																			MTR030CEsp(nCntFor,nCntForM) // Imprime cabecalho de Medicoes sem Incerteza
 																			lCab := .f.
 																			If li > 55
-																				R030CAB()
+																				U_R030CAB()
 																				li++
 																				MTR030CEsp(nCntFor,nCntforM) // Imprime cabecalho de Medicoes sem Incerteza
 																			EndIf
@@ -1762,7 +1762,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 																		For nCntFor3 := 1 to aMedicoes[nCntFor,nPosGer,1,1]
 																			If li > 55
-																				R030CAB()
+																				U_R030CAB()
 																				li++
 																				lCab := .t.
 																			EndIf
@@ -1770,7 +1770,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																				MTR030CEsp(nCntFor,nCntForM) // Imprime cabecalho de Medicoes sem Incerteza
 																				lCab := .f.
 																				If li > 55
-																					R030CAB()
+																					U_R030CAB()
 																					li++
 																					MTR030CEsp(nCntFor,nCntforM) // Imprime cabecalho de Medicoes sem Incerteza
 																				EndIf
@@ -1871,7 +1871,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																				If aMedicoes[nCntFor,nPosGer,1,6] $ "1|2" // Se houver medicoes com incerteza
 																					If li > 54
 																						@li,000 PSAY __PrtThinLine()
-																						R030CAB()
+																						U_R030CAB()
 																						li++
 																						If nCntForM == 1
 																							MTR030CInc(cText,nCntFor)  // Imprime cabecalho de
@@ -1882,7 +1882,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																					EndIf
 																				Else
 																					If li > 56
-																						R030CAB()
+																						U_R030CAB()
 																						li++
 																						MTR030CEsp(nCntFor,nCntforM) // Imprime cabecalho de Medicoes sem Incerteza
 																					EndIf
@@ -1898,7 +1898,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																					If aMedicoes[nCntFor,nPosGer,1,6] $ "1|2" // Se houver medicoes com incerteza
 																						If li > 55
 																							@li,000 PSAY __PrtThinLine()
-																							R030CAB()
+																							U_R030CAB()
 																							li++
 																							If nCntForM == 1
 																								MTR030CInc(cText,nCntFor)  // Imprime cabecalho de
@@ -1908,7 +1908,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																							li++
 																						Else
 																							If li > 55
-																								R030CAB()
+																								U_R030CAB()
 																								li++
 																								MTR030CEsp(nCntFor,nCntforM) // Imprime cabecalho de Medicoes sem Incerteza
 																							EndIf
@@ -1946,13 +1946,13 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																If cEscala <> aMedicoes[nCntFor,nPosEsc]
 																	If aMedicoes[If(nCntFor>1,nCntFor-1,1),nPosGer,1,2] = "3" // Imprime o Rodape da Escala para Tipo de Calibracao = Pressao (3)
 																		If li > 52
-																			R030Cab()
+																			U_R030Cab()
 																			li++
 																		EndIf
 																		MTR030REsP(aRelResu,cEscala,If(nCntFor>1,nCntFor-1,1))
 																	ElseIf aMedicoes[If(nCntFor>1,nCntFor-1,1),nPosGer,1,2] = "9" // Imprime o Rodape da Escala para Tipo de Calibracao = Relogio (9)
 																		If li > 45
-																			R030Cab()
+																			U_R030Cab()
 																			li++
 																		EndIf
 																		MTR030REsc(aRelResu,cEscala,If(nCntFor>1,nCntFor-1,1))
@@ -1965,14 +1965,14 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																If aMedicoes[If(nCntFor>1,nCntFor-1,1),nPosGer,1,2] = "3"
 																	// Imprime o Rodape da Escala para Tipo de Calibracao = Pressao (3)
 																	If li > 52
-																		R030Cab()
+																		U_R030Cab()
 																		li++
 																	EndIf
 																	MTR030REsP(aRelResu,cEscala,If(nCntFor>1,nCntFor-1,1))
 																ElseIf aMedicoes[If(nCntFor>1,nCntFor-1,1),nPosGer,1,2] = "9"
 																	// Imprime o Rodape da Escala para Tipo de Calibracao = Relogio (9)
 																	If li > 45
-																		R030Cab()
+																		U_R030Cab()
 																		li++
 																	EndIf
 																	MTR030REsc(aRelResu,cEscala,If(nCntFor>1,nCntFor-1,1))
@@ -1995,7 +1995,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 															For ni := 1 To Len(axTex)
 																If li > 55
-																	R030Cab()
+																	U_R030Cab()
 																	li++
 																Endif
 																If lFirst
@@ -2011,13 +2011,13 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																	li++
 																	@ li  ,000 PSAY "|"
 																	If li > 55
-																		R030Cab()
+																		U_R030Cab()
 																	Endif
 																	@ li  ,005 PSAY "(*)N/A - "
 																	lFirst := .F.
 																Endif
 																If li > 55
-																	R030Cab()
+																	U_R030Cab()
 																Endif
 
 																If lFirst
@@ -2048,7 +2048,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																cPonto  := " "
 																For nCntFor2 := 1 to len(aMedicoes[nCntFor,nPosIns])
 																	If li > 55
-																		R030Cab()
+																		U_R030Cab()
 																		li++
 																		lCab := .t.
 																	EndIf
@@ -2227,7 +2227,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																cPonto  := " "
 																For nCntFor2 := 1 to len(aMedicoes[nCntFor,nPosSec])
 																	If li > 53
-																		R030Cab()
+																		U_R030Cab()
 																		li++
 																		lCab := .t.
 																	EndIf
@@ -2235,7 +2235,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																		CabPadInst("S") // Imprime cabecalho de padroes secundarios
 																		lCab := .f.
 																		If li > 53
-																			r030Cab()
+																			U_r030Cab()
 																			li++
 																			CabPadInst("S")
 																		EndIf
@@ -2388,15 +2388,15 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																	cPonto  := " "
 																	For nCntFor2 := 1 to Len(aMedicoes[nCntFor,nPosNco])
 																		If li > 55
-																			R030Cab()
+																			U_R030Cab()
 																			li++
 																			lCab := .t.
 																		EndIf
 																		If lCab
-																			CabNaoConf() // Imprime cabecalho de Nao Conformidade
+																			U_CabNaoConf() // Imprime cabecalho de Nao Conformidade
 																			lCab := .f.
 																			If li > 55
-																				R030Cab()
+																				U_R030Cab()
 																				li++
 																				lCab := .t.
 																			EndIf
@@ -2421,7 +2421,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																		@ li  ,053 PSAY "|"
 																		@ li  ,055 PSAY aMedicoes[nCntFor,nPosNco,nCntFor2,2]
 																		@ li  ,096 PSAY "|"
-																		@ li  ,099 PSAY MTR030QNC(nCntFor,nPosNco,nCntFor2)
+																		@ li  ,099 PSAY U_MTR030QNC(nCntFor,nPosNco,nCntFor2)
 																		@ li  ,131 PSAY "|"
 
 																		li++
@@ -2513,14 +2513,14 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 														If nIItb == 1
 															li+= 2
 															If li > 53
-																r030Cab()
+																U_r030Cab()
 																li+= 2
 															EndIf
 															nCnt := ( 120 - Len(STR0143)) / 2 //Legenda Incerteza do Tipo B
 															@ li,4 PSAY repl("=",112)
 															li++
 															If li > 53
-																r030Cab()
+																U_r030Cab()
 																li+= 2
 															EndIf
 															@ li,4 PSAY "|"
@@ -2528,7 +2528,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 															@ li,115 PSAY "|"
 															li++
 															If li > 53
-																r030Cab()
+																U_r030Cab()
 																li+= 2
 															EndIf
 
@@ -2536,7 +2536,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 															li++
 															If li > 53
-																r030Cab()
+																U_r030Cab()
 																li+= 2
 															EndIf
 
@@ -2550,7 +2550,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 																If !Empty(aItbBox[nx][1])
 																	li++
 																	If li > 53
-																		r030Cab()
+																		U_r030Cab()
 																		li+= 2
 																	EndIf
 																	@ li,4 PSAY "|"
@@ -2569,7 +2569,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 															//³ Imprime laudo (e justificativa, se houver)                   	  ³
 															//ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ
 															If li > 55
-																R030Cab()
+																U_R030Cab()
 																li+=2
 															EndIf
 
@@ -2619,7 +2619,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 																		If nInfCIn == 1 // Se impressao da inform.compl.instr. == 1
 																			If li > 55
-																				R030Cab()
+																				U_R030Cab()
 																				li+=2
 																			EndIf
 
@@ -2646,7 +2646,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 																		If nInfCom == 1 // Se impressao de Inf.Compl. == Sim
 																			If li > 55
-																				R030Cab()
+																				U_R030Cab()
 																				li+=2
 																			EndIf
 																			cArqTxt := "R303"+cEmpAnt+cFilAnt+".TXT"
@@ -2688,7 +2688,7 @@ Do While QM6->(!Eof()) .and. QM6_FILIAL == xFilial("QM6") .and. QM6->QM6_INSTR <
 
 																		If nTxtFin == 1 // Se impressao de Texto Final == Sim
 																			If li > 55
-																				R030Cab()
+																				U_R030Cab()
 																				li+=2
 																			EndIf
 																			cArqTxt := "R302"+cEmpAnt+cFilAnt+".TXT"
@@ -2790,7 +2790,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR030Carg(aRelResu,aImpCer)
+Static Function MTR030Carg(aRelResu,aImpCer)
 Local 	nRelResu
 Local	aArea := GetArea()
 Local   nCntFor2 := 1
@@ -2939,12 +2939,12 @@ Return(aResult)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030IMPTXT(cArq,nTipo)
+Static Function R030IMPTXT(cArq,nTipo)
 
 	Local Tamanho := " "
 	Local nCntFor
 	Local nCount
-	Local cAcentos  := "€ú‡úŽú"+chr(65533)+"ú…ú†úƒú ú"+chr(65533)+"úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
+	Local cAcentos  := "€ú‡úŽú"+chr(65533)+"úú†úƒú ú"+chr(65533)+"úˆú‚ú¡ú“ú”ú¢ú™ú£ú"
 	Local cAcSubst  := "C,c,A~A'a`a~a^a'E'e^e'i'o^o~o'O~U'"
 
 	If File(cArq)
@@ -2990,7 +2990,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030CAB()
+User Function R030CAB()
 
 	Local Tamanho := " "
 
@@ -3021,7 +3021,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CabPadInst(cOpc)
+Static Function CabPadInst(cOpc)
 
 	li++
 	@li,00 PSAY __PrtFatLine()
@@ -3073,7 +3073,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CabNaoConf()
+User Function CabNaoConf()
 
 //          1         2         3         4         5         6         7         8         9         0         1         2         3
 //0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012
@@ -3112,7 +3112,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CabConfMet()
+Static Function CabConfMet()
 
 	li++
 	@li,000 PSAY __PrtFatLine()
@@ -3165,7 +3165,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030CM()
+Static Function R030CM()
 
 /*
    ================================================================================================================
@@ -3244,7 +3244,7 @@ Function R030CM()
 				Next nCntFor
 
 				If li > 55
-					R030Cab()
+					U_R030Cab()
 					li++
 					lCab := .t.
 				EndIf
@@ -3345,7 +3345,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR030CInc(cText,nLin)
+Static Function MTR030CInc(cText,nLin)
 
 	Local nOrd := 0
 
@@ -3435,7 +3435,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR030CEsp(nLin,nCntForM)
+Static Function MTR030CEsp(nLin,nCntForM)
 
 /*
    Escala            Rev  Padrao            Rev       V.Inicial      Dif.         %        V.Final       Dif.         %
@@ -3531,7 +3531,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030Min(nLin)
+Static Function R030Min(nLin)
 
 	Local nVal := 0
 
@@ -3580,7 +3580,7 @@ Return(nVal)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030Max(nLin)
+Static Function R030Max(nLin)
 
 	Local nVal := 0
 
@@ -3630,7 +3630,7 @@ Return(nVal)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030Dif(nVal,nLin,nMin,nMax)
+Static Function R030Dif(nVal,nLin,nMin,nMax)
 
 	Local nValor    := 0
 	Local nRegistro := QM9->(recno())
@@ -3685,7 +3685,7 @@ return(nValor)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030PerDif(nVal,nLin,nMin,nMax)
+Static Function R030PerDif(nVal,nLin,nMin,nMax)
 
 	Local nValor := 0
 	Local nOrdem := QM9->(Indexord())
@@ -3738,7 +3738,7 @@ return(nValor)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030NumCol(nCntFor)
+Static Function R030NumCol(nCntFor)
 
 	Local nTotCol := 1
 
@@ -3777,7 +3777,7 @@ Return(nTotCol)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030AnaUP()
+Static Function R030AnaUP()
 
 	Local cArqTxt := "R304"+cEmpAnt+cFilAnt+".TXT"
 	Local cTitulo := TITULO
@@ -3876,7 +3876,7 @@ Static Function r030ITB()
 
 				li++
 				If li > 55
-					r030Cab()
+					U_r030Cab()
 					lCab := .T.
 					li+= 2
 				EndIf
@@ -3956,7 +3956,7 @@ Static Function r030ITB()
 			Endif	
 			@ li,131 PSAY "|"
 			If li > 55
-				r030Cab()
+				U_r030Cab()
 				lCab := .T.
 				li+= 2
 			EndIf
@@ -3992,7 +3992,7 @@ Static Function r030ITB()
 				EndIf
 				li++
 				If li > 53
-					r030Cab()
+					U_r030Cab()
 					li+= 2
 				EndIf
 				@li,00 PSAY __PrtThinLine()
@@ -4110,7 +4110,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function R030InsEsc(cInstr,cEscala)
+Static Function R030InsEsc(cInstr,cEscala)
 	Local cOldAlias := Select()
 	Local nOrdem := IndexOrd()
 	Local nRegistro := Recno()
@@ -4151,7 +4151,7 @@ Return(cInsEsc)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR030REsc(aRelResu,cEscala,nCntFor)
+Static Function MTR030REsc(aRelResu,cEscala,nCntFor)
 	Local nIndice
 
 	If !EMPTY(cEscala)
@@ -4228,7 +4228,7 @@ Return(Nil)
 	±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 	ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function MTR030REsP(aRelResu,cEscala,nCntFor)
+Static Function MTR030REsP(aRelResu,cEscala,nCntFor)
 	Local nIndice
 
 	If !EMPTY(cEscala)
@@ -4268,7 +4268,7 @@ Return(Nil)
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-Function MTR030QNC(nCntFor,nPosNco,nCntFor2)
+User Function MTR030QNC(nCntFor,nPosNco,nCntFor2)
 	Local aArea   := GetArea()
 	Local cQNC    := ""
 	Local cIdioma := __LANGUAGE //__LANGUAGE ultilizada no QAXFUN

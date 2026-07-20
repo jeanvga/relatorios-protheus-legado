@@ -8,7 +8,7 @@
 	@author Andre Luis Almeida
 	@since 26/01/2021
 /*/
-Function VEIR001( cGruNeg , cCodCli , cLojCli , cRegPAg , cMunPAg , cUFMPAg , cCodPAg )
+User Function VEIR001( cGruNeg , cCodCli , cLojCli , cRegPAg , cMunPAg , cUFMPAg , cCodPAg )
 Local oReport
 Local aArea   := GetArea()
 Local cAnoIni := strzero(year(dDatabase)-1,4) // Ano corrente e anterior
@@ -27,8 +27,8 @@ Private cP_MunPAg := cMunPAg // Parametros para filtro
 Private cP_UFMPAg := cUFMPAg // Parametros para filtro
 Private cP_CodPAg := cCodPAg // Parametros para filtro
 Private lFazPerg  := Empty( cP_GruNeg + cP_CodCli + cP_LojCli + cP_RegPAg + cP_MunPAg + cP_UFMPAg + cP_CodPAg ) // Se não passou parametro, faz a pergunte
-Private aCulturas := VR0000021_Levanta("VK1",cAnoIni) // Culturas do ano corrente e anterior
-Private aEspecies := VR0000021_Levanta("VK2",cAnoIni) // Especies do ano corrente e anterior
+Private aCulturas := U_VR0000021_Levanta("VK1",cAnoIni) // Culturas do ano corrente e anterior
+Private aEspecies := U_VR0000021_Levanta("VK2",cAnoIni) // Especies do ano corrente e anterior
 //
 If lFazPerg
 	Pergunte("VEIR000",.f.)
@@ -81,7 +81,7 @@ Local cQAlias   := "SQLVJY"
 Local cQuebReg  := "INICIAL"
 Local cQuebUFM  := "INICIAL"
 Local cQuebMun  := "INICIAL"
-Local cTitRel   := VR0000051_CarregaVariaveisFiltros()
+Local cTitRel   := U_VR0000051_CarregaVariaveisFiltros()
 Private nPosTOT := 0
 Private nPosReg := 0
 Private nPosUFM := 0
@@ -101,7 +101,7 @@ cQuery := "SELECT VJY.VJY_REGIAO , VAM.VAM_ESTADO , VAM.VAM_DESCID , "
 cQuery += "       VJY.VJY_CODIGO , VJY.VJY_AREPRO , VJY.VJY_AREARR , VJY.VJY_ARETOT "
 cQuery += "  FROM "+RetSqlName("VJY")+" VJY "
 cQuery += "  JOIN "+RetSqlName("VAM")+" VAM ON VAM.VAM_FILIAL='"+xFilial("VAM")+"' AND VAM.VAM_IBGE=VJY.VJY_IBGE AND VAM.D_E_L_E_T_=' '"
-cQuery += VR0000061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Propriedades Agricolas
+cQuery += U_VR0000061_Monta_WHERE_SQL() // Monta WHERE com Filtros no SQL de levantamento das Propriedades Agricolas
 cQuery += " ORDER BY VJY.VJY_REGIAO , VAM.VAM_ESTADO , VAM.VAM_DESCID , VJY.VJY_CODIGO"
 dbUseArea( .T., "TOPCONN", TcGenQry( ,, cQuery ), cQAlias, .F., .T. )
 oReport:SetMeter((cQAlias)->(RecCount()))
@@ -147,8 +147,8 @@ TRCell():New(oSection,"TOT_QTDPRO",,STR0017,"@E 9999999",7,, {|| nTOT_QTDPRO } )
 TRCell():New(oSection,"TOT_AREPRO",,GetSX3Cache("VJY_AREPRO","X3_TITULO"),GetSX3Cache("VJY_AREPRO","X3_PICTURE"),GetSX3Cache("VJY_AREPRO","X3_TAMANHO"),, {|| nTOT_AREPRO } )
 TRCell():New(oSection,"TOT_AREARR",,GetSX3Cache("VJY_AREARR","X3_TITULO"),GetSX3Cache("VJY_AREARR","X3_PICTURE"),GetSX3Cache("VJY_AREARR","X3_TAMANHO"),, {|| nTOT_AREARR } )
 TRCell():New(oSection,"TOT_ARETOT",,GetSX3Cache("VJY_ARETOT","X3_TITULO"),GetSX3Cache("VJY_ARETOT","X3_PICTURE"),GetSX3Cache("VJY_ARETOT","X3_TAMANHO"),, {|| nTOT_ARETOT } )
-VR0000031_MontaColunas(@oSection,aCulturas,"C","VK1_ARECUL",.f.) // Culturas
-VR0000031_MontaColunas(@oSection,aEspecies,"E","VK2_QTDANI",.f.) // Especies Pecuaria
+U_VR0000031_MontaColunas(@oSection,aCulturas,"C","VK1_ARECUL",.f.) // Culturas
+U_VR0000031_MontaColunas(@oSection,aEspecies,"E","VK2_QTDANI",.f.) // Especies Pecuaria
 
 Return
 

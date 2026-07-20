@@ -23,7 +23,7 @@
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function QPPR110(lBrow,cPecaAuto,cJPEG)
+User Function QPPR110(lBrow,cPecaAuto,cJPEG)
 
 Local oPrint
 Local lPergunte := .F. 
@@ -165,9 +165,9 @@ Do While !Eof() .and. QKP->QKP_PECA+QKP->QKP_REV == cPecaRev
 		oPrint:Say(lin,0630,Subs(QAA->QAA_NOME,1,25),oFontCou08)
 	Endif
 
-	oPrint:Say(lin,1110,Dt4To2(QKP->QKP_DTINI),oFontCou08)
-	oPrint:Say(lin,1260,Dt4To2(QKP->QKP_DTFIM),oFontCou08)
-	oPrint:Say(lin,1410,Dt4To2(QKP->QKP_DTPRA),oFontCou08)
+	oPrint:Say(lin,1110,U_Dt4To2(QKP->QKP_DTINI),oFontCou08)
+	oPrint:Say(lin,1260,U_Dt4To2(QKP->QKP_DTFIM),oFontCou08)
+	oPrint:Say(lin,1410,U_Dt4To2(QKP->QKP_DTPRA),oFontCou08)
 
 	Do Case
 		Case QKP->QKP_PCOMP == "0"; oPrint:Say(lin,1560,"  0.00 %",oFontCou08)
@@ -300,7 +300,7 @@ oPrint:Say(170,0040,STR0004,oFont08)  //"Numero da Peca(Cliente)"
 oPrint:Say(200,0040,Subs(QK1->QK1_PCCLI,1,28),oFontCou08)
 
 oPrint:Say(170,0520,STR0005,oFont08) //"Rev/Data do Desenho"
-oPrint:Say(200,0520,AllTrim(QK1->QK1_REVDES)+" "+Dt4To2(QK1->QK1_DTRDES),oFontCou08)
+oPrint:Say(200,0520,AllTrim(QK1->QK1_REVDES)+" "+U_Dt4To2(QK1->QK1_DTRDES),oFontCou08)
 
 oPrint:Say(170,1030,STR0006,oFont08) //"Nome da Peca"
 oPrint:Say(200,1030,AllTrim(Subs(QK1->QK1_DESC,1,55)),oFontCou08)
@@ -325,7 +325,7 @@ oPrint:Say(250,2020,STR0011,oFont08) //"Numero/Rev Peca(Fornecedor)"
 oPrint:Say(280,2020,AllTrim(QKG->QKG_PECA)+" "+QKG->QKG_REV,oFontCou08)
 
 oPrint:Say(250,2810,STR0012,oFont08) //"Data"
-oPrint:Say(280,2810,Dt4To2(QKG->QKG_DATA),oFontCou08)
+oPrint:Say(280,2810,U_Dt4To2(QKG->QKG_DATA),oFontCou08)
                                     
 oPrint:SayBitmap(330,40, "ENABLE_OCEAN.BMP",40,40)
 oPrint:Say(330,100,STR0020,oFont08) //"Atividade em dia"
@@ -379,7 +379,7 @@ Return Nil
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function Dt4To2(dData)
+User Function Dt4To2(dData)
 
 Local cData := DtoC(dData)
 

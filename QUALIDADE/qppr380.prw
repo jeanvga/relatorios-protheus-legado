@@ -22,7 +22,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function QPPR380(oprint,lBrow,cPecaAuto,cJPEG)
+User Function QPPR380(oprint,lBrow,cPecaAuto,cJPEG)
 Local lPergunte  := .F.
 Local aLayout	 := {"A","B","C","D","E","F","G","H"}
 Local aPergs     := {}
@@ -283,7 +283,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 			//Recupera texto da chave
 	
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130A",1,17,"QKO", axTextos,.F.)
-			cxTextos := QADIVFRA( QExclEnter(cxTextos), 17)
+			cxTextos := QADIVFRA( U_QExclEnter(cxTextos), 17)
 			axTextos := QuebraTXT(cxTextos,15)  
 	
 	        nLinha := 1
@@ -310,7 +310,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 			axTextos := {}
 			//Recupera texto da chave
 			   	cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130I",1,17,"QKO",axTextos,.F.)
-				cxTextos := QExclEnter(cxTextos)
+				cxTextos := U_QExclEnter(cxTextos)
 //				cxTextos := QADIVFRA (cxTextos,17)
 				axTextos := QuebraTXT(cxTextos,18)  
 
@@ -339,7 +339,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130B",1,17,"QKO",axTextos,.F.)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 //			cxTextos := QADIVFRA (cxTextos, 17)
 			axTextos := QuebraTXT(cxTextos,18)  
         nLinha := 1
@@ -365,7 +365,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130C",1,17,"QKO",axTextos,.F.)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 //			cxTextos := QADIVFRA (cxTextos,17)
 			axTextos := QuebraTXT(cxTextos,18)  
         nLinha := 1
@@ -391,7 +391,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130D",1,17,"QKO",axTextos,.F.)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 //			cxTextos := QADIVFRA (cxTextos,17)
 			axTextos := QuebraTXT(cxTextos,18)  
         nLinha := 1
@@ -417,7 +417,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130E",1,17,"QKO",axTextos,.F.)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 //			cxTextos := QADIVFRA (cxTextos,17)
 			axTextos := QuebraTXT(cxTextos,9)  
         nLinha := 1
@@ -443,7 +443,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130H",1,17,"QKO",axTextos,.F.)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 //			cxTextos := QADIVFRA (cxTextos,17)
 			axTextos := QuebraTXT(cxTextos,9)  
         nLinha := 1
@@ -469,7 +469,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
         axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130J",1,17,"QKO",axTextos)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 			cxTextos := QADIVFRA    (cxTextos,11)
 			axTextos := JustificaTXT(cxTextos,8,.F.,.T.)  
         nLinha := 1
@@ -495,7 +495,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
         axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130K",1,17,"QKO",axTextos)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 			cxTextos := QADIVFRA(cxTextos, 11)
 			axTextos := JustificaTXT(cxTextos,8,.F.,.T.)  
         nLinha := 1
@@ -522,7 +522,7 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
 		axTextos := {}
 		//Recupera texto da chave
 			cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130F",1,17,"QKO",axTextos,.F.)
-			cxTextos := QExclEnter(cxTextos)
+			cxTextos := U_QExclEnter(cxTextos)
 //			cxTextos := QADIVFRA( cxTextos, 17)
 			axTextos := QuebraTXT(cxTextos,18)  
         nLinha := 1
@@ -545,12 +545,12 @@ Do While !Eof() .and. QK8->(QK8_PECA+QK8_REV) == cPecaRev
         axTextos := {}
         If cLayout =='F'
 				cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130G",1,13,"QKO",axTextos,.F.)
-				cxTextos := QExclEnter(cxTextos)
+				cxTextos := U_QExclEnter(cxTextos)
 //				cxTextos := QADIVFRA( QExclEnter(cxTextos), 13)
 				axTextos := QuebraTXT(cxTextos,11)  
 		Else
 				cxTextos := QO_Rectxt(QK8->QK8_CHAVE1,"QPPA130G",1,21,"QKO",axTextos,.F.)
-				cxTextos := QExclEnter(cxTextos)
+				cxTextos := U_QExclEnter(cxTextos)
 //				cxTextos := QADIVFRA( QExclEnter(cxTextos), 21)
 				axTextos := QuebraTXT(cxTextos,18)  
 		Endif

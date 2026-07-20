@@ -13,7 +13,7 @@ Relatório de Ocupação de Veículos por Transportador,
 Mostra o aproveitamento da capacidade dos veículos por Transportador pela carga embarcada
 
 -------------------------------------------------------------*/
-Function GFER151()
+User Function GFER151()
 	Local oReport
 	Local aArea := GetArea()
 

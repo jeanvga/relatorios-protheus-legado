@@ -20,7 +20,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 */
-Function PCOR035(lCallPrg, aPerg)
+User Function PCOR035(lCallPrg, aPerg)
 Local aArea			:= GetArea()
 Local aAreaAK1TMP
 Local aAreaAKO
@@ -48,7 +48,7 @@ Else
 			cR1 := NIL
 			cR2 := NIL
 			lPrintRel := .T.
-			bPrintRel := {||PCOR035(.T.)}
+			bPrintRel := {||U_PCOR035(.T.)}
 			aPerVisao := {Str(MV_PAR02,1), MV_PAR03, MV_PAR04}
 			PCO180EXE("AKN", AKN->(Recno()), 2, cR1, cR2, aPerVisao, lPrintRel, bPrintRel)
 		EndIf

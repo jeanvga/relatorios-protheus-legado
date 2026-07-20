@@ -13,7 +13,7 @@ Relatório de Documento de Carga em Trânsito,
 Apresenta os Documento de Carga em Trânsito, mostrando situação de entrega
 
 -------------------------------------------------------------*/
-Function GFER051()
+User Function GFER051()
 	Local oReport
 	Local aArea := GetArea()
 	

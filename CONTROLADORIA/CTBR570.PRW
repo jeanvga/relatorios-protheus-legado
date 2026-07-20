@@ -24,7 +24,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CtbR570()
+User Function CtbR570()
 
 Local lRet        := .T.
 Private cRetSX5SL := ""
@@ -73,7 +73,7 @@ Endif
 
 //Se passou pelas perguntas e validacoes chama funcao de impressao do relatorio
 If lRet
-	CTBR570R3()
+	U_CTBR570R3()
 EndIf
 
 Return
@@ -94,7 +94,7 @@ Return
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
 
-Function CTBR570R3()
+User Function CTBR570R3()
 
 Local cDescMoeda  := AllTrim(aCtbMoeda[3])
 Local lMovPeriodo := mv_par06 == 1
@@ -154,7 +154,7 @@ Else
 	Endif
 EndIf
 
-MsgRun(	STR0009,"",{|| CursorWait(), Ctr500Cfg(@cTitulo, "Ctr570Det", STR0001, .F.) ,CursorArrow()}) //"Gerando relatorio, aguarde..."##"DEMONSTRACAO DO VALOR ADICONADO"
+MsgRun(	STR0009,"",{|| CursorWait(), Ctr500Cfg(@cTitulo, "U_Ctr570Det", STR0001, .F.) ,CursorArrow()}) //"Gerando relatorio, aguarde..."##"DEMONSTRACAO DO VALOR ADICONADO"
 
 Return
 
@@ -179,7 +179,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctr570Det(oPrint,i,cTitulo,cProcesso,lLandScape)
+User Function Ctr570Det(oPrint,i,cTitulo,cProcesso,lLandScape)
 
 Local cArqTmp
 Local nTraco      := 0
@@ -507,7 +507,7 @@ Return
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function CTR570Esp(oPrint,cDescMoeda,aPosCol,nTamLin)
+Static Function CTR570Esp(oPrint,cDescMoeda,aPosCol,nTamLin)
 
 Local nPosCol
 

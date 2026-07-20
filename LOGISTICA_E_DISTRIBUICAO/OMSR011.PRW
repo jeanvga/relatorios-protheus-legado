@@ -11,7 +11,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 */
-FUNCTION OMSR011()
+USER FUNCTION OMSR011()
 Local cString  := "SB1"
 Local wnrel    := "OMSR011"
 Local cDesc1   := "Este programa ira emitir o Relatorio da Posicao de Estoque Diariamente."
@@ -78,7 +78,7 @@ Return Nil
 ±±ÀÄÄÄÄÄÄÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÁÄÄÄÄÄÄÁÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÙ±±
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 /*/
-Function R011Imp(lEnd,wnRel)
+Static Function R011Imp(lEnd,wnRel)
 Local oTempTable	:= Nil
 Local c 			:= 0
 Local n 			:= 0

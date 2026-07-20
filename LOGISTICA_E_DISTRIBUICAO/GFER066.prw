@@ -12,7 +12,7 @@ GFER066()
 @since 13/01/2016
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER066()
+User Function GFER066()
 Local oReport := NIL                   //objeto que contem o relatorio
 Local aArea   := GetArea()
  

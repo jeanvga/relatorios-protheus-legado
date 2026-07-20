@@ -11,7 +11,7 @@ Relatorio de Documentos Pagos no Período
 @obs uso SigaMNT
 /*/
 //---------------------------------------------------------------------
-Function MNTR980()
+User Function MNTR980()
 
 	Local WNREL       := "MNTR980"
 	Local cDESC1      :=	STR0001+; //"O relatório permitirá filtrar por documento, filial, período e UF. Totalizará os valores "
@@ -79,7 +79,7 @@ Chamada do Relatório
 @obs uso MNTR980
 /*/
 //---------------------------------------------------------------------
-Function MNTR980Imp(lEND,WNREL,TITULO,TAMANHO)
+Static Function MNTR980Imp(lEND,WNREL,TITULO,TAMANHO)
 
 	Local nAcu := 0
 	Local nI   := 1
@@ -180,7 +180,7 @@ Function MNTR980Imp(lEND,WNREL,TITULO,TAMANHO)
 			
 	EndIf
 
-	aPosic := NGCabec( aCabec )
+	aPosic := U_NGCabec( aCabec )
 	Cabec1 := aPosic[ 1 ]
 	Cabec2 := ""
 
@@ -255,7 +255,7 @@ Geracao do arquivo temporario
 @obs MNTA980
 /*/
 //---------------------------------------------------------------------
-Function MNTR980TMP()
+Static Function MNTR980TMP()
 
 	Local cAlsTS2 := GetNextAlias()
 	Local cJoin   := '% ' + NGMODCOMP( 'ST9', 'TS2' ) + ' AND %'
@@ -399,7 +399,7 @@ Valida o parametro filial
 @obs uso MNTR980
 /*/
 //---------------------------------------------------------------------
-Function MNT980FL(nOpc)
+Static Function MNT980FL(nOpc)
 
 	If Empty(mv_par03) .And. mv_par04 = 'ZZ'
 		Return .t.

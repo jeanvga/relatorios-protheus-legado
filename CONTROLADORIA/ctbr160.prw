@@ -24,7 +24,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function Ctbr160(wnRel)
+User Function Ctbr160(wnRel)
 
 Local oReport
 
@@ -369,7 +369,7 @@ If lImpLivro
 Endif
 
 If lImpTermos 							// Impressao dos Termos
-	Ctr150Termos("CTR160", Limite, oReport)
+	U_Ctr150Termos("CTR160", Limite, oReport)
 Endif
 
 Return .T.

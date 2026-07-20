@@ -10,7 +10,7 @@ Relatorio de Despesa de Frete por Representante e Destinatário
 @since 18/04/13
 @version 1.0
 --------------------------------------------------------------------------------------------------/*/
-Function GFER087()
+User Function GFER087()
 	Local oReport
 
 	If TRepInUse() // teste padrão 

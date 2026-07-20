@@ -20,7 +20,7 @@
 北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北北
 哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌哌
 */
-Function PCOR015(aPerg)
+User Function PCOR015(aPerg)
 Local aArea	:= GetArea()
 Local lOk	:= .F.
 Local oPrint

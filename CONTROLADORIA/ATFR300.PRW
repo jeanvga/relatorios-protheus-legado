@@ -17,7 +17,7 @@
 ±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
 ßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßßß
 /*/
-Function ATFR300 (cApolIni,cApolFim,cCodSegIni,cCodSegFim)
+User Function ATFR300 (cApolIni,cApolFim,cCodSegIni,cCodSegFim)
 Local oReport
 Pergunte( "AFR300" , .F. )
 
