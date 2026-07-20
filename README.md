@@ -5,7 +5,7 @@ Fontes dos relatórios do TOTVS Protheus **descontinuados na release 12.1.2510**
 ## Como usar — só compilar e trocar no menu
 
 1. **Compile** os fontes do(s) módulo(s) que você precisa (TDS ou extensão TOTVS no VS Code), incluindo os arquivos `.ch` e `.tres` das mesmas pastas no projeto/include path.
-2. **Troque a rotina no menu** do Protheus (Configurador — SIGACFG, "Menus"): no item do relatório, altere o programa de `MATR460` para `U_MATR460` (prefixo `U_` + nome original) e o tipo para **Função de Usuário**.
+2. **Troque o tipo da rotina no menu** do Protheus (Configurador — SIGACFG, "Menus"): no item do relatório, altere o tipo de **Função Protheus** para **Função de Usuário**. O nome do programa continua o mesmo (ex.: `MATR460`) — o Protheus passa a chamar `U_MATR460` automaticamente.
 3. Pronto — o relatório volta a funcionar exatamente como antes (mesmas perguntas/SX1, mesmos parâmetros).
 
 > ⚠️ **Encoding:** os fontes estão em **Windows-1252 (CP1252)**. Não converta para UTF-8 ao editar/compilar, ou os acentos serão corrompidos.
@@ -25,7 +25,7 @@ Grupos de perguntas (SX1), títulos, nomes de arquivo de impressão e demais ide
 
 ## Funções renomeadas (colisão de nomes)
 
-O ADVPL considera apenas os **10 primeiros caracteres** de um símbolo. Com o prefixo `U_`, alguns nomes longos passariam a colidir entre si; estes foram renomeados (no menu, use `U_` + nome novo):
+O ADVPL considera apenas os **10 primeiros caracteres** de um símbolo. Com o prefixo `U_`, alguns nomes longos passariam a colidir entre si; estes foram renomeados (no menu, informe o **nome novo** como Função de Usuário):
 
 | Nome original | Nome novo |
 |---|---|
